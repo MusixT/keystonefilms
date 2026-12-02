@@ -136,7 +136,7 @@ export function VideoPlayer({
       const isCancelled = () => cancelled;
       if (useFile && videoRef.current) adapter = await createFileAdapter(videoRef.current, sources, isCancelled);
       else if (useVimeo && vimeoRef.current)
-        adapter = await createVimeoAdapter(vimeoRef.current, { url: playableVimeoUrl(source.url) }, isCancelled);
+        adapter = await createVimeoAdapter(vimeoRef.current, { url: playableVimeoUrl(source.url), title }, isCancelled);
       if (!adapter || cancelled) return adapter?.destroy();
 
       const a = adapter;

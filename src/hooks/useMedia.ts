@@ -48,3 +48,32 @@ export function usePreviewsAllowed() {
   );
   return !reduce && !saveData;
 }
+
+/**
+ * True once the page has finished loading and the browser has had an idle moment.
+ * Video embeds wait for this so they never compete with the LCP image for bandwidth.
+ */
+let afterLoad = false;
+const afterLoadListeners = new Set<() => void>();
+function markAfterLoad() {
+  if (afterLoad) return;
+  afterLoad = true;
+  afterLoadListeners.forEach((l) => l());
+}
+function subscribeAfterLoad(cb: () => void) {
+  afterLoadListeners.add(cb);
+  if (!afterLoad) {
+    const idle = () =>
+      (window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 300)))(markAfterLoad, { timeout: 2500 });
+    if (document.readyState === "complete") idle();
+    else window.addEventListener("load", idle, { once: true });
+  }
+  return () => afterLoadListeners.delete(cb);
+}
+export function useAfterLoad() {
+  return useSyncExternalStore(
+    subscribeAfterLoad,
+    () => afterLoad,
+    () => false,
+  );
+}

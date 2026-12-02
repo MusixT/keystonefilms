@@ -121,7 +121,7 @@ export async function createFileAdapter(
 /** Vimeo SDK with its UI hidden. Needs a Vimeo plan that allows `controls: false`. */
 export async function createVimeoAdapter(
   el: HTMLElement,
-  opts: { url: string; muted?: boolean; loop?: boolean },
+  opts: { url: string; muted?: boolean; loop?: boolean; title?: string },
   isCancelled: () => boolean = () => false,
 ): Promise<PlaybackAdapter | null> {
   const { default: Player } = await import("@vimeo/player");
@@ -142,6 +142,22 @@ export async function createVimeoAdapter(
   });
 
   const state = { time: 0, duration: 0, buffered: 0, paused: true, muted: opts.muted ?? false };
+  // The SDK's iframe has no title: give it one for screen readers as soon as it is inserted.
+  const label = opts.title ? `Video: ${opts.title}` : "Video";
+  const titleFrame = () => {
+    const frame = el.querySelector("iframe");
+    if (frame && !frame.title) {
+      frame.title = label;
+      frame.tabIndex = -1; // our controls drive playback; the hidden iframe is never a Tab stop
+    }
+    return Boolean(frame);
+  };
+  if (!titleFrame()) {
+    const mo = new MutationObserver(() => titleFrame() && mo.disconnect());
+    mo.observe(el, { childList: true, subtree: true });
+  }
+  // A video that refuses to embed (e.g. the domain lock on localhost) rejects ready(): handle it quietly.
+  player.ready().catch(() => {});
 
   player.on("timeupdate", (d: { seconds: number; duration: number }) => {
     state.time = d.seconds;

@@ -45,7 +45,7 @@ export function WorkIndex({ works, columns = true, headingLevel: H = "h2" }: Pro
           const expanded = !fine && open === w.slug;
           const panelId = `idx-${w.slug}`;
           return (
-            <li key={w.slug} data-reveal className="border-b border-line">
+            <li key={w.slug} data-reveal className={`border-b border-line ${i >= 12 ? "cv-auto-row" : ""}`}>
               <Link
                 href={`/works/${w.slug}/`}
                 data-cursor="play"

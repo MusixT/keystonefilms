@@ -341,3 +341,13 @@ html[data-theater] footer {
   text-decoration: underline 2px var(--color-orange);
   text-underline-offset: 0.12em;
 }
+
+/* Long lists: skip rendering work far below the fold (big win on /commercials/ with 89 cards). */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 520px;
+}
+.cv-auto-row {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 96px;
+}

@@ -57,7 +57,17 @@ export function ListBehaviour() {
       else io.observe(el);
     }
     root.classList.add("reveal-ready");
+    // Keyboard users: an item that receives focus appears at once, never focused while transparent.
+    const onFocus = (e: FocusEvent) => {
+      const item = (e.target as Element | null)?.closest?.<HTMLElement>("[data-reveal]:not([data-revealed])");
+      if (!item) return;
+      item.style.transition = "none";
+      item.dataset.revealed = "";
+      io.unobserve(item);
+    };
+    document.addEventListener("focusin", onFocus);
     return () => {
+      document.removeEventListener("focusin", onFocus);
       io.disconnect();
       root.classList.remove("reveal-ready");
     };

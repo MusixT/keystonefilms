@@ -12,27 +12,39 @@ export function IntroStatement({ paragraphs }: { paragraphs: string[] }) {
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let revert = () => {};
     let cancelled = false;
-    void loadSplitText().then(({ gsap, SplitText }) => {
-      if (cancelled) return;
-      const splits = Array.from(el.querySelectorAll("p")).map((p) =>
-        SplitText.create(p, {
-          type: "lines",
-          mask: "lines",
-          autoSplit: true,
-          onSplit: (self) =>
-            gsap.from(self.lines, {
-              yPercent: 110,
-              duration: 0.7,
-              ease: "power3.out",
-              stagger: 0.08,
-              scrollTrigger: { trigger: p, start: "top 85%", once: true },
+    // GSAP and SplitText load only when the statement approaches the viewport.
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        void loadSplitText().then(({ gsap, SplitText }) => {
+          if (cancelled) return;
+          const splits = Array.from(el.querySelectorAll("p")).map((p) =>
+            SplitText.create(p, {
+              type: "lines",
+              mask: "lines",
+              autoSplit: true,
+              // The lines stay real text; no aria-label on <p> (prohibited there).
+              aria: "none",
+              onSplit: (self) =>
+                gsap.from(self.lines, {
+                  yPercent: 110,
+                  duration: 0.7,
+                  ease: "power3.out",
+                  stagger: 0.08,
+                  scrollTrigger: { trigger: p, start: "top 85%", once: true },
+                }),
             }),
-        }),
-      );
-      revert = () => splits.forEach((s) => s.revert());
-    });
+          );
+          revert = () => splits.forEach((s) => s.revert());
+        });
+      },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(el);
     return () => {
       cancelled = true;
+      io.disconnect();
       revert();
     };
   }, []);

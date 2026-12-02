@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PreviewVideo } from "@/components/video/PreviewVideo";
-import { useDocumentHidden, useReducedMotion } from "@/hooks/useMedia";
+import { useAfterLoad, useDocumentHidden, useReducedMotion } from "@/hooks/useMedia";
 import type { CardWork } from "@/lib/card";
 import { loadGsap } from "@/lib/gsap";
 
@@ -19,6 +19,7 @@ export function HeroReel({ slides }: { slides: CardWork[] }) {
   const windowRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const hidden = useDocumentHidden();
+  const loaded = useAfterLoad();
   const [index, setIndex] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const [inView, setInView] = useState(true);
@@ -52,7 +53,8 @@ export function HeroReel({ slides }: { slides: CardWork[] }) {
   useEffect(() => {
     const win = windowRef.current;
     const section = sectionRef.current;
-    if (!win || !section || reduce) return;
+    // GSAP loads after the page has (the hero starts at --p: 0, so nothing changes until then).
+    if (!win || !section || reduce || !loaded) return;
     let kill = () => {};
     let cancelled = false;
     void loadGsap().then(({ gsap }) => {
@@ -76,7 +78,7 @@ export function HeroReel({ slides }: { slides: CardWork[] }) {
       cancelled = true;
       kill();
     };
-  }, [reduce]);
+  }, [reduce, loaded]);
 
   const current = slides[index];
   // Mount only the slides that can be seen: current, the one fading out, and the next (poster preload).

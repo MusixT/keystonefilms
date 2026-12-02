@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- next/og renders <img>, not next/image */
 import { ImageResponse } from "next/og";
 import { offices } from "@/content/offices";
 import { OG_COLORS, OG_SIZE, OgWordmark, jpegDataUrl, ogFonts, publicFile } from "@/lib/og";
@@ -12,8 +13,7 @@ export async function GET() {
   return new ImageResponse(
     <div style={{ display: "flex", width: "100%", height: "100%", background: OG_COLORS.ink, position: "relative" }}>
       {strips.map((src, i) => (
-        // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
-        <img key={i} src={src} width={300} height={630} style={{ objectFit: "cover" }} />
+        <img key={i} alt="" src={src} width={300} height={630} style={{ objectFit: "cover" }} />
       ))}
       <div
         style={{

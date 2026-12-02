@@ -21,7 +21,12 @@ export function WorkGrid({
         {works.map((w, i) => {
           const wide = i % 5 === 4;
           return (
-            <li key={w.slug} data-reveal className={wide ? "md:col-span-2" : undefined}>
+            <li
+              key={w.slug}
+              data-reveal
+              // Cards beyond the first screen skip rendering until they approach the viewport.
+              className={`${wide ? "md:col-span-2" : ""} ${i >= 4 ? "cv-auto" : ""}`}
+            >
               <WorkCard work={w} wide={wide} priority={i < priorityCount} headingLevel={headingLevel} />
             </li>
           );

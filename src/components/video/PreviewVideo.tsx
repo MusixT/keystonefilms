@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { WorkImage } from "@/lib/types";
 import { playableVimeoUrl } from "@/lib/video-source";
-import { useDocumentHidden, usePreviewsAllowed } from "@/hooks/useMedia";
+import { useAfterLoad, useDocumentHidden, usePreviewsAllowed } from "@/hooks/useMedia";
 
 /**
  * Muted looping preview for cards. Only one preview plays (and only one embed is mounted) at a time.
@@ -62,7 +62,8 @@ export function PreviewVideo({
   const videoRef = useRef<HTMLVideoElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const stopRef = useRef<() => void>(() => {});
-  const allowed = usePreviewsAllowed();
+  const ready = useAfterLoad();
+  const allowed = usePreviewsAllowed() && ready;
   const hidden = useDocumentHidden();
   const [inView, setInView] = useState(false);
   const [visible, setVisible] = useState(false);

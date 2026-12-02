@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- next/og renders <img>, not next/image */
 import { ImageResponse } from "next/og";
 import { OG_COLORS, OG_SIZE, OgWordmark, jpegDataUrl, ogFonts } from "@/lib/og";
 import { typeLabel } from "@/lib/seo";
@@ -21,9 +22,14 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
 
   return new ImageResponse(
     <div style={{ display: "flex", width: "100%", height: "100%", background: OG_COLORS.ink, position: "relative" }}>
-      {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
       {bg && (
-        <img src={bg} width={1200} height={630} style={{ position: "absolute", top: 0, left: 0, objectFit: "cover" }} />
+        <img
+          alt=""
+          src={bg}
+          width={1200}
+          height={630}
+          style={{ position: "absolute", top: 0, left: 0, objectFit: "cover" }}
+        />
       )}
       <div
         style={{

@@ -23,6 +23,7 @@ const serif = Instrument_Serif({
   style: "italic",
   variable: "--font-instrument-serif",
   display: "swap",
+  preload: false, // one italic word per heading: not worth a preload on every page
 });
 
 export const metadata: Metadata = {
