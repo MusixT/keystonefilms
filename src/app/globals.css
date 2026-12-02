@@ -225,3 +225,44 @@ html[data-theater] footer {
   opacity: 0.35;
   filter: grayscale(1);
 }
+
+/* Reveal on scroll (list pages). Visible without JS; ListBehaviour adds .reveal-ready. */
+.reveal-ready [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(32px);
+}
+[data-reveal] {
+  transition:
+    opacity 700ms var(--ease-out-expo),
+    transform 700ms var(--ease-out-expo);
+}
+
+/* Index rows: shift right in sand on hover/focus (fine pointers). */
+@media (hover: hover) and (pointer: fine) {
+  .index-row__title {
+    transition:
+      translate 400ms var(--ease-out-expo),
+      color 300ms;
+  }
+  .index-row:hover .index-row__title,
+  .index-row:focus-visible .index-row__title {
+    translate: 12px 0;
+    color: var(--color-sand);
+  }
+}
+.index-expand {
+  animation: menu-item-in 400ms var(--ease-out-expo) both;
+}
+
+/* View transitions: card thumbnail morphs into the player stage. */
+::view-transition-group(.morph) {
+  animation-duration: 500ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { PreviewVideo } from "@/components/video/PreviewVideo";
 import type { CardWork } from "@/lib/card";
 import { useWorkList } from "./WorkListContext";
@@ -32,6 +33,7 @@ export function WorkCard({ work, wide = false, priority = false, headingLevel: H
     >
       <Link
         href={`/works/${work.slug}/`}
+        transitionTypes={["nav-forward"]}
         data-cursor="play"
         className="group block outline-offset-4"
         onPointerEnter={(e) => e.pointerType === "mouse" && finePointer && activate(work.slug)}
@@ -39,14 +41,19 @@ export function WorkCard({ work, wide = false, priority = false, headingLevel: H
         onFocus={() => activate(work.slug)}
         onBlur={() => deactivate(work.slug)}
       >
-        <PreviewVideo
-          poster={work.image}
-          vimeoUrl={work.vimeoUrl}
-          src={work.previewMp4}
-          active={active}
-          priority={priority}
-          sizes={wide ? "(min-width: 768px) calc(100vw - 4rem), 100vw" : "(min-width: 768px) 50vw, 100vw"}
-        />
+        {/* Morphs into the player stage on the work page (View Transitions, where supported). */}
+        <ViewTransition name={`work-${work.slug}`} share="morph" default="none">
+          <div>
+            <PreviewVideo
+              poster={work.image}
+              vimeoUrl={work.vimeoUrl}
+              src={work.previewMp4}
+              active={active}
+              priority={priority}
+              sizes={wide ? "(min-width: 768px) calc(100vw - 4rem), 100vw" : "(min-width: 768px) 50vw, 100vw"}
+            />
+          </div>
+        </ViewTransition>
         <H className="display mt-4 text-[clamp(1.75rem,5vw,2.25rem)] text-balance transition-colors duration-300 group-hover:text-sand group-focus-visible:text-sand">
           {work.title}
         </H>

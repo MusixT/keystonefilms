@@ -12,19 +12,30 @@ type Props = {
   source: VideoSource;
   sources: PlaybackSources;
   poster: WorkImage | null;
-  autoPlay?: boolean;
+  /** true: muted autoplay (always allowed). "try-sound": try with sound first (after a user gesture, e.g. auto-next), fall back to muted. */
+  autoPlay?: boolean | "try-sound";
   /** Fires when the film ends. Pair with useCountdown for auto-next. */
   onEnded?: () => void;
   /** N key. */
   onNext?: () => void;
+  /** Esc when not in theater mode (the work page closes). */
+  onEscape?: () => void;
+  onPlay?: () => void;
   /** Listen for shortcuts on the whole page (the work page), not only while the player has focus. */
   globalShortcuts?: boolean;
   /** Fill the parent instead of keeping a 16:9 box (full-viewport stage). */
   fill?: boolean;
   posterSizes?: string;
   className?: string;
+  /** The overlay shows its own play label on desktop (md+): hide the centred one there. */
+  overlayHasPlayLabel?: boolean;
   /** Rendered above the video while the controls are visible (CLOSE / title / NEXT on the work page). */
-  overlay?: (state: { started: boolean; controlsVisible: boolean; paused: boolean }) => React.ReactNode;
+  overlay?: (state: {
+    started: boolean;
+    controlsVisible: boolean;
+    paused: boolean;
+    duration: string;
+  }) => React.ReactNode;
 };
 
 const IDLE_MS = 2500;
@@ -58,11 +69,14 @@ export function VideoPlayer({
   autoPlay = false,
   onEnded,
   onNext,
+  onEscape,
+  onPlay,
   globalShortcuts = false,
   fill = false,
   posterSizes = "100vw",
   className = "",
   overlay,
+  overlayHasPlayLabel = false,
 }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -71,14 +85,16 @@ export function VideoPlayer({
   const adapterRef = useRef<PlaybackAdapter | null>(null);
   const hideTimer = useRef<number | undefined>(undefined);
   const pendingPlay = useRef(false);
+  const ready_ = useRef(false);
+  const pendingAutoplay = useRef<(() => void) | null>(null);
   // Adapter setups run one after another, so a superseded setup has fully torn down before the next starts.
   const initChain = useRef<Promise<unknown>>(Promise.resolve());
   const lastTap = useRef<{ t: number; side: "left" | "right" } | null>(null);
   const singleTapTimer = useRef<number | undefined>(undefined);
-  const callbacks = useRef({ onEnded, onNext });
+  const callbacks = useRef({ onEnded, onNext, onEscape, onPlay });
   useEffect(() => {
-    callbacks.current = { onEnded, onNext };
-  }, [onEnded, onNext]);
+    callbacks.current = { onEnded, onNext, onEscape, onPlay };
+  }, [onEnded, onNext, onEscape, onPlay]);
 
   const finePointer = useFinePointer();
   const [ready, setReady] = useState(false);
@@ -128,6 +144,9 @@ export function VideoPlayer({
       offs = [
         a.on("ready", () => {
           setReady(true);
+          ready_.current = true;
+          pendingAutoplay.current?.();
+          pendingAutoplay.current = null;
           setDuration(a.duration || sources.duration || 0);
           if (pendingPlay.current) {
             pendingPlay.current = false;
@@ -148,6 +167,7 @@ export function VideoPlayer({
           setPaused(false);
           setStarted(true);
           showControls(); // starts the idle timer
+          callbacks.current.onPlay?.();
         }),
         a.on("pause", () => setPaused(true)),
         a.on("waiting", () => setWaiting(true)),
@@ -159,10 +179,19 @@ export function VideoPlayer({
         }),
       ];
       if (autoPlay) {
-        // Browsers allow autoplay only when muted. Start muted, offer "Sound on".
-        a.setMuted(true);
-        setMuted(true);
-        a.play().catch(() => setPaused(true));
+        const muted = () => {
+          // Browsers always allow muted autoplay. Start muted, offer "Sound on".
+          a.setMuted(true);
+          setMuted(true);
+          return a.play().catch(() => setPaused(true));
+        };
+        if (autoPlay === "try-sound") {
+          setStarted(true);
+          setWaiting(true);
+          const go = () => void a.play().catch(muted);
+          if (ready_.current) go();
+          else pendingAutoplay.current = go;
+        } else void muted();
       }
     };
 
@@ -182,6 +211,8 @@ export function VideoPlayer({
       offs.forEach((off) => off());
       adapterRef.current?.destroy();
       adapterRef.current = null;
+      ready_.current = false;
+      pendingAutoplay.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [source.url, sources.hls, sources.mp4]);
@@ -288,6 +319,7 @@ export function VideoPlayer({
       else if (k === "end") seekTo(duration);
       else if (k === "n" && callbacks.current.onNext) callbacks.current.onNext();
       else if (k === "escape" && theater) setTheater(false);
+      else if (k === "escape" && callbacks.current.onEscape && !fullscreenElement()) callbacks.current.onEscape();
       else handled = false;
       if (handled) {
         e.preventDefault();
@@ -302,8 +334,8 @@ export function VideoPlayer({
     if (!globalShortcuts) return;
     const onDoc = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
-      // Outside the player, only react when nothing interactive has focus.
-      if (t && t !== document.body && !rootRef.current?.contains(t)) return;
+      // Outside the player, only react when nothing interactive has focus (Esc always works).
+      if (e.key !== "Escape" && t && t !== document.body && !rootRef.current?.contains(t)) return;
       handleKey(e);
     };
     document.addEventListener("keydown", onDoc);
@@ -444,7 +476,9 @@ export function VideoPlayer({
           className="absolute inset-0 grid place-items-center bg-ink/25 text-paper transition-colors hover:bg-ink/5"
           aria-label={`Play ${title}${duration ? `, ${fmt(duration)}` : ""}`}
         >
-          <span className="label flex items-center gap-3 border border-paper/60 bg-ink/30 px-5 py-3 backdrop-blur-sm">
+          <span
+            className={`label flex items-center gap-3 border border-paper/60 bg-ink/30 px-5 py-3 backdrop-blur-sm ${overlayHasPlayLabel ? "md:hidden" : ""}`}
+          >
             <svg width="12" height="14" viewBox="0 0 14 16" aria-hidden>
               <path d="M0 0L14 8L0 16Z" fill="currentColor" />
             </svg>
@@ -459,7 +493,7 @@ export function VideoPlayer({
         </div>
       )}
 
-      {overlay?.({ started, controlsVisible: chromeVisible, paused })}
+      {overlay?.({ started, controlsVisible: chromeVisible, paused, duration: duration ? fmt(duration) : "" })}
 
       {/* Muted autoplay: one clear way to get sound */}
       {started && muted && (
