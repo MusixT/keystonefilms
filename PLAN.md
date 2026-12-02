@@ -217,3 +217,6 @@ Do these in order on launch day. Nothing here is reversible in a hurry, so check
 3. Rename the `test-project` slugs and fix "Marcel Worlwide".
 4. Is "hope" (the YouTube work) available on Vimeo? Then it gets the custom player too.
 5. Approval of the new logo direction (keystone mark + wordmark) before launch.
+6. "NEO QLED" (`/works/neo-qled/`, Vimeo 906786002) is set to Private on Vimeo, so it can't play anywhere. Make it embeddable or replace the link. (Found in Phase 2.)
+7. Work types: "Hyundai Together We Stand" has no work type in WordPress (it only shows under All works), and "HANHWA What color for tomorrow?" is tagged both Animation and Commercial (we treat it as a commercial). Confirm or fix the tags. (Found in Phase 2.)
+8. Optional: no thumbnail in the Media Library has alt text. The site uses the work title, but real descriptions would help image search.

@@ -119,6 +119,17 @@ async function getMediaMap(ids: number[]): Promise<Map<number, WorkImage>> {
   return map;
 }
 
+/**
+ * WordPress returns term IDs in arbitrary order, and one work (Hanhwa) is tagged both animation and
+ * commercial. Pick the primary type by priority so it lands in the right list, and fall back to
+ * commercial for the one untagged work (Hyundai Together We Stand). Both flagged for the client.
+ */
+const TYPE_PRIORITY: WorkTypeSlug[] = ["commercial", "feature-films", "animation"];
+
+export function pickPrimaryType(types: WorkTypeSlug[]): WorkTypeSlug {
+  return TYPE_PRIORITY.find((t) => types.includes(t)) ?? "commercial";
+}
+
 function toWork(raw: RawWork, termsById: Map<number, WorkTypeSlug>, media: Map<number, WorkImage>): Work {
   const acf = Array.isArray(raw.acf) ? {} : raw.acf;
   const title = decodeEntities(acf.project_name || raw.title.rendered);
@@ -126,7 +137,7 @@ function toWork(raw: RawWork, termsById: Map<number, WorkTypeSlug>, media: Map<n
     const value = typeof acf[key] === "string" ? decodeEntities(acf[key] as string) : "";
     return value ? [{ label, value }] : [];
   });
-  const types = raw.work_type.map((id) => termsById.get(id)).filter((t): t is WorkTypeSlug => Boolean(t));
+  const types = TYPE_PRIORITY.filter((t) => raw.work_type.some((id) => termsById.get(id) === t));
   const imageId = typeof acf.featured_image_ === "number" ? acf.featured_image_ : 0;
   const image = media.get(imageId) ?? null;
 
@@ -135,7 +146,7 @@ function toWork(raw: RawWork, termsById: Map<number, WorkTypeSlug>, media: Map<n
     slug: raw.slug,
     title,
     types,
-    primaryType: types[0] ?? "commercial",
+    primaryType: pickPrimaryType(types),
     date: raw.date,
     modified: raw.modified,
     credits,
@@ -148,14 +159,12 @@ function toWork(raw: RawWork, termsById: Map<number, WorkTypeSlug>, media: Map<n
 /** All works, newest first. ~100 items, so we fetch everything once and filter in memory. */
 export async function getAllWorks(): Promise<Work[]> {
   const fields = "id,slug,date,modified,title,work_type,acf";
-  const first = await wpFetch<RawWork[]>(`/works?per_page=100&page=1&orderby=date&order=desc&_fields=${fields}`);
-  let raws = first.data;
-  for (let page = 2; page <= first.totalPages; page++) {
-    const next = await wpFetch<RawWork[]>(`/works?per_page=100&page=${page}&orderby=date&order=desc&_fields=${fields}`);
-    raws = raws.concat(next.data);
-  }
+  const page = (n: number) =>
+    wpFetch<RawWork[]>(`/works?per_page=100&page=${n}&orderby=date&order=desc&_fields=${fields}`);
+  const [first, terms] = await Promise.all([page(1), getWorkTypes()]);
+  const rest = await Promise.all(Array.from({ length: Math.max(0, first.totalPages - 1) }, (_, i) => page(i + 2)));
+  const raws = first.data.concat(...rest.map((r) => r.data));
 
-  const terms = await getWorkTypes();
   const termsById = new Map(terms.map((t) => [t.id, t.slug as WorkTypeSlug]));
   const mediaIds = raws.map((r) => (Array.isArray(r.acf) ? 0 : Number(r.acf.featured_image_) || 0));
   const media = await getMediaMap(mediaIds);
