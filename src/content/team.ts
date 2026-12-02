@@ -1,5 +1,5 @@
 // Transcribed verbatim from https://keystonefilms.com/about/ (December 2026).
-// Photos: copy each <img> src from the live About page in Phase 6 (three are filled in already).
+// Photos: the <img> src values from the live About page, matched by order and name.
 
 export type TeamMember = {
   name: string;
@@ -24,23 +24,38 @@ export const team: TeamMember[] = [
     photo: `${U}/Pascal-Siegel.webp`,
   },
   { name: "Nathalie Siegel", role: "Line Producer", quote: "Playback from catering!", photo: `${U}/Rectangle-1.webp` },
-  { name: "Mogg-In Son", role: "Project Manager", quote: "no soul = no problem", photo: null },
+  { name: "Mogg-In Son", role: "Project Manager", quote: "no soul = no problem", photo: `${U}/Mogg-in-Son.webp` },
   {
     name: "Sungwoo (Cema) Kim",
     role: "Partner & Executive Producer",
     quote: "Well done is better than well said.",
-    photo: null,
+    photo: `${U}/Sungwoo-Cema-Kim.webp`,
   },
-  { name: "Laura Dulea", role: "Partner & Executive Producer", quote: "Speaks fluent sarcasm.", photo: null },
-  { name: "Tena Lee", role: "Production Coordinator", quote: "My sleep is deeper than yours", photo: null },
+  {
+    name: "Laura Dulea",
+    role: "Partner & Executive Producer",
+    quote: "Speaks fluent sarcasm.",
+    photo: `${U}/Laura-Dulea.webp`,
+  },
+  {
+    name: "Tena Lee",
+    role: "Production Coordinator",
+    quote: "My sleep is deeper than yours",
+    photo: `${U}/Tena-Lee.webp`,
+  },
   {
     name: "Dongsik Kim",
     role: "Production Assistant & Accountant",
     quote: "Pain that doesn't kill you is deadly painful!",
-    photo: null,
+    photo: "https://keystonefilms.com/wp-content/uploads/2025/08/WhatsApp-Slika-2025-08-25-u-17.44.53_49b7091d.jpg",
   },
-  { name: "Seunghui Choi", role: "Accountant", quote: "Please keep your receipts.", photo: null },
-  { name: "Daniel Choi", role: "Videographer", quote: "Every cloud has a silver lining.", photo: null },
-  { name: "Noisette Siegel", role: "Office Guard", quote: "I bark, you bleed!", photo: null },
-  { name: "Luna Kim", role: "Office Guard", quote: "I bark, you don't bleed!", photo: null },
+  { name: "Seunghui Choi", role: "Accountant", quote: "Please keep your receipts.", photo: `${U}/Seunghui-Choi.webp` },
+  {
+    name: "Daniel Choi",
+    role: "Videographer",
+    quote: "Every cloud has a silver lining.",
+    photo: `${U}/Daniel-Choi.webp`,
+  },
+  { name: "Noisette Siegel", role: "Office Guard", quote: "I bark, you bleed!", photo: `${U}/Noisette-Siegel.webp` },
+  { name: "Luna Kim", role: "Office Guard", quote: "I bark, you don't bleed!", photo: `${U}/Luna-Kim.webp` },
 ];

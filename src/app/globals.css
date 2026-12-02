@@ -319,3 +319,25 @@ html[data-theater] footer {
 .office-panel {
   transition: flex-grow 700ms var(--ease-out-expo);
 }
+
+/* Team: black and white, colour on hover or when centred on touch */
+.team-card__photo {
+  filter: grayscale(1) contrast(1.05);
+  transition:
+    filter 600ms var(--ease-out-expo),
+    scale 900ms var(--ease-out-expo);
+}
+.team-card[data-active] .team-card__photo {
+  filter: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .team-card:hover .team-card__photo {
+    filter: none;
+    scale: 1.03;
+  }
+}
+/* Contact: the office linked from the home panels gets a brief orange mark */
+.office-block:target h2 {
+  text-decoration: underline 2px var(--color-orange);
+  text-underline-offset: 0.12em;
+}
