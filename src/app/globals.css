@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0e0e0e;
+  --color-ink-2: #171717;
+  --color-paper: #f3efe9;
+  --color-mute: #8c8a86;
+  --color-orange: #d15e14;
+  --color-sand: #dba178;
+  --color-line: rgb(243 239 233 / 0.14);
+
+  --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Huge condensed titles */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.86;
+    letter-spacing: -0.01em;
+  }
+  /* Mono UI labels, credits, bracket buttons */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  /* The keystone trapezoid: wider at the top. Used for the hero mask and the play cursor. */
+  .keystone-clip {
+    clip-path: polygon(0% 0%, 100% 0%, 82% 100%, 18% 100%);
+  }
+}
+
+/* Header: a soft gradient keeps text legible over video until it turns solid. */
+.site-header {
+  background: linear-gradient(to bottom, rgb(14 14 14 / 0.55), rgb(14 14 14 / 0));
+}
+.site-header[data-solid] {
+  background: var(--color-ink);
+  box-shadow: 0 1px 0 var(--color-line);
+}
+
+/* [ LABEL ] links: orange underline on hover and keyboard focus, kept while active. */
+.bracket-link {
+  color: var(--color-paper);
+  transition: color 200ms var(--ease-out-expo);
+}
+.bracket-link__label {
+  background: linear-gradient(var(--color-orange), var(--color-orange)) no-repeat left bottom / 0% 1px;
+  padding-bottom: 2px;
+  transition: background-size 300ms var(--ease-out-expo);
+}
+.bracket-link:hover .bracket-link__label,
+.bracket-link:focus-visible .bracket-link__label,
+.bracket-link[data-active] .bracket-link__label {
+  background-size: 100% 1px;
+}
+.bracket-link:focus-visible {
+  outline-offset: 4px;
+}
+
+/* Mobile menu: staggered reveal, 400ms in total. */
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.site-menu[data-open] .site-menu__item {
+  animation: menu-item-in 400ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Custom cursor (fine pointers only, see Cursor.tsx). */
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+.cursor {
+  will-change: transform;
+}
+.cursor__dot,
+.cursor__play {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  transition:
+    opacity 200ms var(--ease-out-expo),
+    transform 300ms var(--ease-out-expo),
+    width 300ms var(--ease-out-expo),
+    height 300ms var(--ease-out-expo);
+}
+.cursor__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-paper);
+  mix-blend-mode: difference;
+}
+.cursor[data-mode="link"] .cursor__dot {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-paper);
+}
+.cursor__play {
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 38px;
+  color: var(--color-orange);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  backdrop-filter: blur(6px);
+  clip-path: polygon(0% 0%, 100% 0%, 88% 100%, 12% 100%);
+}
+.cursor[data-mode="play"] .cursor__dot {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+.cursor[data-mode="play"] .cursor__play {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Footer wordmark fills the width: 8 condensed glyphs. */
+.footer-wordmark {
+  /* Measured: the word is 3.775em wide in Big Shoulders 800. */
+  font-size: calc((100vw - 2rem) / 3.8);
+  line-height: 0.78;
+  letter-spacing: -0.005em;
+  color: var(--color-paper);
+  transform: translateY(6%);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  background: var(--color-ink);
+  padding: 0.5rem 0.75rem;
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
