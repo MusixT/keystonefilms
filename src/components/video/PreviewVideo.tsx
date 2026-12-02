@@ -45,6 +45,7 @@ export function PreviewVideo({
   active,
   sizes = "(min-width: 768px) 50vw, 100vw",
   priority = false,
+  fill = false,
   className = "",
 }: {
   src?: string;
@@ -53,6 +54,8 @@ export function PreviewVideo({
   active: boolean;
   sizes?: string;
   priority?: boolean;
+  /** Fill a full-viewport parent instead of a 16:9 box (home hero). */
+  fill?: boolean;
   className?: string;
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -143,7 +146,10 @@ export function PreviewVideo({
   }, [mountEmbed, on]);
 
   return (
-    <div ref={rootRef} className={`relative aspect-video w-full overflow-hidden bg-ink-2 ${className}`}>
+    <div
+      ref={rootRef}
+      className={`overflow-hidden bg-ink-2 ${fill ? "absolute inset-0" : "relative aspect-video w-full"} ${className}`}
+    >
       {poster && (
         <Image src={poster.src} alt={poster.alt} fill sizes={sizes} priority={priority} className="object-cover" />
       )}
@@ -170,7 +176,7 @@ export function PreviewVideo({
           tabIndex={-1}
           allow="autoplay; fullscreen; encrypted-media"
           // Oversize slightly so letterboxing never shows, like object-fit: cover.
-          className={`pointer-events-none absolute top-1/2 left-1/2 h-[112%] w-[112%] -translate-x-1/2 -translate-y-1/2 border-0 transition-opacity duration-500 ${visible ? "opacity-100" : "opacity-0"}`}
+          className={`pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border-0 transition-opacity duration-500 ${fill ? "h-[max(100%,56.25vw)] w-[max(100%,177.78svh)]" : "h-[112%] w-[112%]"} ${visible ? "opacity-100" : "opacity-0"}`}
         />
       )}
     </div>

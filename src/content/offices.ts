@@ -16,6 +16,7 @@ export type Office = {
   addressLines: string[];
   phone?: string;
   reel: string; // existing office reel hosted on WordPress
+  reelPoster: string; // a frame from the reel (public/reels), shown until the reel plays
   contacts: OfficeContact[];
 };
 
@@ -24,6 +25,7 @@ const UPLOADS = "https://keystonefilms.com/wp-content/uploads";
 export const offices: Office[] = [
   {
     id: "france",
+    reelPoster: "/reels/france.jpg",
     country: "France",
     city: "Paris",
     timeZone: "Europe/Paris",
@@ -44,6 +46,7 @@ export const offices: Office[] = [
   },
   {
     id: "czechia",
+    reelPoster: "/reels/czechia.jpg",
     country: "Czechia",
     city: "Prague",
     timeZone: "Europe/Prague",
@@ -63,6 +66,7 @@ export const offices: Office[] = [
   },
   {
     id: "korea",
+    reelPoster: "/reels/korea.jpg",
     country: "Korea",
     city: "Seoul",
     timeZone: "Asia/Seoul",
@@ -85,6 +89,7 @@ export const offices: Office[] = [
   },
   {
     id: "romania",
+    reelPoster: "/reels/romania.jpg",
     country: "Romania",
     city: "Bucharest",
     timeZone: "Europe/Bucharest",

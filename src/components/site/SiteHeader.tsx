@@ -103,9 +103,20 @@ export function SiteHeader() {
         className="site-header fixed inset-x-0 top-0 z-50 transition-colors duration-300"
       >
         <div className="mx-auto flex h-16 items-center justify-between gap-6 px-4 md:h-[72px] md:px-8">
-          <Link href="/" aria-label="Keystone Films, home" className="relative z-10 text-[22px] md:text-[26px]">
-            <Logo />
-          </Link>
+          {/* On the home page the logo is the page's H1: real text, styled as the wordmark. */}
+          {pathname === "/" ? (
+            <h1 className="relative z-10 text-[22px] md:text-[26px]">
+              <Link href="/" aria-label="Keystone Films, home">
+                {/* Text content reads "Keystone Films": the wordmark's "Keystone" plus this. */}
+                <Logo />
+                <span className="sr-only"> Films</span>
+              </Link>
+            </h1>
+          ) : (
+            <Link href="/" aria-label="Keystone Films, home" className="relative z-10 text-[22px] md:text-[26px]">
+              <Logo />
+            </Link>
+          )}
 
           <OfficeClocks compact className="hidden lg:flex" />
 

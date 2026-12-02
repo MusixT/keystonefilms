@@ -266,3 +266,56 @@ html[data-theater] footer {
     animation: none !important;
   }
 }
+
+/* Home: the keystone window. --p (0 to 1, scrubbed by GSAP) opens the trapezoid to full bleed. */
+.hero-window {
+  --p: 0;
+  --w: calc(78vw + 22vw * var(--p));
+  --h: calc(42svh + 58svh * var(--p));
+  --cy: calc(38% + 12% * var(--p));
+  --t: calc(var(--w) * 0.16 * (1 - var(--p)));
+  clip-path: polygon(
+    calc(50% - var(--w) / 2) calc(var(--cy) - var(--h) / 2),
+    calc(50% + var(--w) / 2) calc(var(--cy) - var(--h) / 2),
+    calc(50% + var(--w) / 2 - var(--t)) calc(var(--cy) + var(--h) / 2),
+    calc(50% - var(--w) / 2 + var(--t)) calc(var(--cy) + var(--h) / 2)
+  );
+  will-change: clip-path;
+}
+@media (min-width: 768px) {
+  .hero-window {
+    --w: calc(46vw + 54vw * var(--p));
+    --h: calc(60svh + 40svh * var(--p));
+    --cy: calc(44% + 6% * var(--p));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-window {
+    --p: 1;
+  }
+}
+@keyframes hero-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.hero-title {
+  animation: hero-title-in 700ms var(--ease-out-expo) both;
+}
+@keyframes hero-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.hero-bar {
+  animation: hero-bar linear both;
+}
+
+/* Office panels: flex-grow eases between 1 and 2 */
+.office-panel {
+  transition: flex-grow 700ms var(--ease-out-expo);
+}
