@@ -1,41 +1,30 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { WorkImage } from "@/lib/types";
 import { playableVimeoUrl } from "@/lib/video-source";
+import { useDocumentHidden, usePreviewsAllowed } from "@/hooks/useMedia";
 
 /**
- * Muted looping preview for cards. Only one preview plays at a time across the page.
- * Desktop (fine pointer): plays while `active` (hover/focus) is true.
- * Touch: the parent passes `active` when the card is closest to the screen centre.
+ * Muted looping preview for cards. Only one preview plays (and only one embed is mounted) at a time.
+ * The parent decides `active`: hover/focus on fine pointers, closest-to-centre on touch.
  *
  * Two sources:
+ * - `vimeoUrl`: DEFAULT. A Vimeo `background=1` embed (no UI, muted, loops) mounted only while active.
+ *   The poster stays on top until the player reports real playback, so it never flashes black.
+ *   It stays mounted for 4s after deactivation so a quick re-hover resumes instantly.
  * - `src`: an MP4 file (only with a Vimeo token). Lightest and fastest.
- * - `vimeoUrl`: DEFAULT. A Vimeo `background=1` embed (no UI, muted, loops) mounted only while active,
- *   faded in once it reports playing. Unmounted again 4s after deactivation to free memory.
  */
 let stopCurrent: (() => void) | null = null;
 
-function canPreview() {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  return !reduce && !saveData;
-}
-
-function subscribeMotion(cb: () => void) {
-  const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-  mq.addEventListener("change", cb);
-  return () => mq.removeEventListener("change", cb);
-}
-
-function subscribeVisibility(cb: () => void) {
-  document.addEventListener("visibilitychange", cb);
-  return () => document.removeEventListener("visibilitychange", cb);
+function claim(stop: () => void) {
+  if (stopCurrent !== stop) stopCurrent?.();
+  stopCurrent = stop;
 }
 
 function vimeoBackgroundSrc(url: string) {
-  const m = playableVimeoUrl(url).match(/vimeo\.com\/(\d+)(?:\/([0-9a-f]+))?/i);
+  const m = playableVimeoUrl(url).match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?/i);
   if (!m) return null;
   const params = new URLSearchParams({
     background: "1",
@@ -56,6 +45,7 @@ export function PreviewVideo({
   active,
   sizes = "(min-width: 768px) 50vw, 100vw",
   priority = false,
+  className = "",
 }: {
   src?: string;
   vimeoUrl?: string;
@@ -63,81 +53,97 @@ export function PreviewVideo({
   active: boolean;
   sizes?: string;
   priority?: boolean;
+  className?: string;
 }) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  // False on the server and during hydration, so the markup always starts as poster only.
-  const allowed = useSyncExternalStore(subscribeMotion, canPreview, () => false);
-  const hidden = useSyncExternalStore(
-    subscribeVisibility,
-    () => document.hidden,
-    () => false,
-  );
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const stopRef = useRef<() => void>(() => {});
+  const allowed = usePreviewsAllowed();
+  const hidden = useDocumentHidden();
+  const [inView, setInView] = useState(false);
   const [visible, setVisible] = useState(false);
-  // Keeps the embed mounted for 4s after deactivation so a quick re-hover resumes instantly.
   const [linger, setLinger] = useState(false);
-  const [prevActive, setPrevActive] = useState(active);
-  if (active !== prevActive) {
-    setPrevActive(active);
-    if (!active) {
-      setVisible(false);
-      setLinger(true);
-    }
-  }
-  const mountEmbed = allowed && !hidden && (active || linger);
 
-  // File preview
+  const on = allowed && active && inView && !hidden;
+  const [prevOn, setPrevOn] = useState(on);
+  if (on !== prevOn) {
+    setPrevOn(on);
+    // Re-activation keeps a lingering embed mounted (it never stopped playing), so it shows instantly.
+    setLinger(!on && !hidden && inView);
+    if (!on) setVisible(false);
+  }
+
+  const embedSrc = !src && vimeoUrl ? vimeoBackgroundSrc(vimeoUrl) : null;
+  const mountEmbed = Boolean(embedSrc) && allowed && !hidden && (on || linger);
+
+  // Stop when scrolled out of view.
   useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Another preview starting stops and unmounts this one.
+  useEffect(() => {
+    stopRef.current = () => {
+      videoRef.current?.pause();
+      setVisible(false);
+      setLinger(false);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!on) {
+      videoRef.current?.pause();
+      return;
+    }
+    claim(stopRef.current);
     const v = videoRef.current;
-    if (!v || !allowed || !src) return;
-    if (active) {
-      stopCurrent?.();
-      stopCurrent = () => {
-        v.pause();
-        setVisible(false);
-      };
+    if (src && v) {
       v.play()
         .then(() => setVisible(true))
         .catch(() => setVisible(false));
-    } else {
-      v.pause();
     }
-  }, [active, allowed, src]);
-
-  // Vimeo background preview
-  useEffect(() => {
-    if (!allowed || src || !vimeoUrl || !active) return;
-    stopCurrent?.();
-    stopCurrent = () => setVisible(false);
-  }, [active, allowed, src, vimeoUrl]);
+  }, [on, src]);
 
   useEffect(() => {
-    if (!linger || active) return;
+    if (!linger || on) return;
     const t = window.setTimeout(() => setLinger(false), 4000);
     return () => window.clearTimeout(t);
-  }, [linger, active]);
+  }, [linger, on]);
 
-  // The background player posts "play"/"playProgress" messages; fade in when it actually plays.
+  useEffect(
+    () => () => {
+      if (stopCurrent === stopRef.current) stopCurrent = null;
+    },
+    [],
+  );
+
+  // Vimeo postMessage API: subscribe to timeupdate once ready, fade in on the first real frame.
   useEffect(() => {
     if (!mountEmbed) return;
     const onMsg = (e: MessageEvent) => {
-      if (!String(e.origin).includes("vimeo.com")) return;
+      const frame = iframeRef.current;
+      if (!frame || e.source !== frame.contentWindow) return;
       const data = typeof e.data === "string" ? safeParse(e.data) : e.data;
-      if (data?.event === "play" || data?.event === "playProgress" || data?.event === "timeupdate") {
-        if (active) setVisible(true);
+      if (!data) return;
+      if (data.event === "ready") {
+        for (const value of ["timeupdate", "play"]) {
+          frame.contentWindow?.postMessage(JSON.stringify({ method: "addEventListener", value }), "*");
+        }
+      } else if ((data.event === "timeupdate" || data.event === "playProgress") && (data.data?.seconds ?? 0) > 0) {
+        if (on) setVisible(true);
       }
     };
     window.addEventListener("message", onMsg);
     return () => window.removeEventListener("message", onMsg);
-  }, [mountEmbed, active]);
-
-  useEffect(() => {
-    if (hidden) videoRef.current?.pause();
-  }, [hidden]);
-
-  const embedSrc = vimeoUrl ? vimeoBackgroundSrc(vimeoUrl) : null;
+  }, [mountEmbed, on]);
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden bg-ink-2">
+    <div ref={rootRef} className={`relative aspect-video w-full overflow-hidden bg-ink-2 ${className}`}>
       {poster && (
         <Image src={poster.src} alt={poster.alt} fill sizes={sizes} priority={priority} className="object-cover" />
       )}
@@ -145,7 +151,7 @@ export function PreviewVideo({
       {allowed && src && (
         <video
           ref={videoRef}
-          src={active ? src : undefined /* don't download until first activation */}
+          src={on || visible ? src : undefined /* don't download until first activation */}
           muted
           loop
           playsInline
@@ -155,25 +161,23 @@ export function PreviewVideo({
         />
       )}
 
-      {allowed && !src && embedSrc && mountEmbed && (
+      {mountEmbed && embedSrc && (
         <iframe
+          ref={iframeRef}
           src={embedSrc}
           title=""
           aria-hidden
           tabIndex={-1}
-          allow="autoplay; fullscreen"
-          onLoad={() => {
-            if (active) window.setTimeout(() => setVisible(true), 600);
-          }}
+          allow="autoplay; fullscreen; encrypted-media"
           // Oversize slightly so letterboxing never shows, like object-fit: cover.
-          className={`pointer-events-none absolute top-1/2 left-1/2 h-[110%] w-[110%] -translate-x-1/2 -translate-y-1/2 border-0 transition-opacity duration-500 ${visible ? "opacity-100" : "opacity-0"}`}
+          className={`pointer-events-none absolute top-1/2 left-1/2 h-[112%] w-[112%] -translate-x-1/2 -translate-y-1/2 border-0 transition-opacity duration-500 ${visible ? "opacity-100" : "opacity-0"}`}
         />
       )}
     </div>
   );
 }
 
-function safeParse(s: string): { event?: string } | null {
+function safeParse(s: string): { event?: string; data?: { seconds?: number } } | null {
   try {
     return JSON.parse(s);
   } catch {

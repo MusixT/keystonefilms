@@ -140,6 +140,10 @@
   backdrop-filter: blur(6px);
   clip-path: polygon(0% 0%, 100% 0%, 88% 100%, 12% 100%);
 }
+/* Hidden over an idle (playing, controls hidden) player, even before the mouse moves again. */
+html:has(.video-player[data-idle]:hover) .cursor {
+  opacity: 0 !important;
+}
 .cursor[data-mode="play"] .cursor__dot {
   opacity: 0;
   transform: translate(-50%, -50%) scale(0);
@@ -181,4 +185,43 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Video player */
+.video-player[data-idle] {
+  cursor: none;
+}
+html[data-theater] {
+  overflow: hidden;
+}
+html[data-theater] .site-header,
+html[data-theater] footer {
+  visibility: hidden;
+}
+@keyframes seek-flash {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.9);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.seek-flash {
+  animation: seek-flash 650ms var(--ease-out-expo) both;
+}
+
+/* Work cards: siblings dim while one is hovered or focused */
+.work-card {
+  transition:
+    opacity 400ms var(--ease-out-expo),
+    filter 400ms var(--ease-out-expo);
+}
+.work-card[data-dimmed] {
+  opacity: 0.35;
+  filter: grayscale(1);
 }

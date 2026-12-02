@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   // Keeps every existing WordPress URL identical (/works/slug/, /about/, /contact-us/).
   trailingSlash: true,
   images: {
+    // Sandboxes whose HTTPS proxy the image optimizer can't use: NEXT_IMAGE_UNOPTIMIZED=1. Never on Vercel.
+    unoptimized: process.env.NEXT_IMAGE_UNOPTIMIZED === "1",
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
       { protocol: "https", hostname: "keystonefilms.com", pathname: "/wp-content/uploads/**" },

@@ -16,6 +16,8 @@ export interface PlaybackAdapter {
   readonly buffered: number; // 0..1
   readonly paused: boolean;
   readonly muted: boolean;
+  /** Engine-level fullscreen, for browsers without element fullscreen (iPhone Safari). */
+  requestFullscreen?(): Promise<void>;
   on(event: PlaybackEvent, cb: () => void): () => void;
   destroy(): void;
 }
@@ -33,10 +35,15 @@ class Emitter {
 }
 
 /** Native <video> with HLS (hls.js where Safari-style native HLS is missing) or MP4. */
+/**
+ * Both factories are async (dynamic imports). `isCancelled` is checked after every await so a
+ * superseded call (React dev double-effects, fast source changes) never touches the element.
+ */
 export async function createFileAdapter(
   video: HTMLVideoElement,
   src: { hls?: string; mp4?: string },
-): Promise<PlaybackAdapter> {
+  isCancelled: () => boolean = () => false,
+): Promise<PlaybackAdapter | null> {
   const em = new Emitter();
   let hls: import("hls.js").default | null = null;
 
@@ -44,6 +51,7 @@ export async function createFileAdapter(
     video.src = src.hls;
   } else if (src.hls) {
     const Hls = (await import("hls.js")).default;
+    if (isCancelled()) return null;
     if (Hls.isSupported()) {
       hls = new Hls({ capLevelToPlayerSize: true, startLevel: -1 });
       hls.loadSource(src.hls);
@@ -97,6 +105,9 @@ export async function createFileAdapter(
     get muted() {
       return video.muted;
     },
+    requestFullscreen: async () => {
+      (video as HTMLVideoElement & { webkitEnterFullscreen?: () => void }).webkitEnterFullscreen?.();
+    },
     on: (e, cb) => em.on(e, cb),
     destroy: () => {
       handlers.forEach((off) => off());
@@ -111,8 +122,10 @@ export async function createFileAdapter(
 export async function createVimeoAdapter(
   el: HTMLElement,
   opts: { url: string; muted?: boolean; loop?: boolean },
-): Promise<PlaybackAdapter> {
+  isCancelled: () => boolean = () => false,
+): Promise<PlaybackAdapter | null> {
   const { default: Player } = await import("@vimeo/player");
+  if (isCancelled()) return null;
   const em = new Emitter();
   const player = new Player(el, {
     url: opts.url as `https://vimeo.com/${string}`,
@@ -153,6 +166,7 @@ export async function createVimeoAdapter(
     em.emit("ended");
   });
   player.on("bufferstart", () => em.emit("waiting"));
+  player.on("bufferend", () => em.emit("playing"));
   player.on("loaded", async () => {
     state.duration = await player.getDuration();
     em.emit("ready");
@@ -186,6 +200,7 @@ export async function createVimeoAdapter(
     get muted() {
       return state.muted;
     },
+    requestFullscreen: () => player.requestFullscreen(),
     on: (e, cb) => em.on(e, cb),
     destroy: () => {
       void player.destroy();
