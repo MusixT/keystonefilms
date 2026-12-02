@@ -4,7 +4,7 @@ import { DecodeText } from "@/components/work/DecodeText";
 import { WorkStage } from "@/components/work/WorkStage";
 import { WorkGrid } from "@/components/works/WorkGrid";
 import { toCardWork } from "@/lib/card";
-import { breadcrumbJsonLd, jsonLdScript, typeLabel, videoJsonLd, workDescription } from "@/lib/seo";
+import { breadcrumbJsonLd, jsonLdScript, pageMetadata, typeLabel, videoJsonLd, workDescription } from "@/lib/seo";
 import { getPlaybackSources } from "@/lib/vimeo";
 import { getAllWorks, getWorkBySlug } from "@/lib/wp";
 import { listPathForType, moreLabel } from "@/lib/works-nav";
@@ -24,18 +24,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!data) return {};
   const { work } = data;
   const title = work.director ? `${work.title} by ${work.director}` : work.title;
-  return {
+  return pageMetadata({
     title,
+    path: `/works/${work.slug}/`,
     description: workDescription(work),
-    alternates: { canonical: `/works/${work.slug}/` },
-    openGraph: {
-      type: "video.other",
-      title,
-      description: workDescription(work),
-      url: `/works/${work.slug}/`,
-      images: work.image ? [{ url: work.image.src, width: work.image.width, height: work.image.height }] : undefined,
-    },
-  };
+    image: `/og/works/${work.slug}/`,
+    type: "video.other",
+  });
 }
 
 export default async function WorkPage({ params }: Params) {

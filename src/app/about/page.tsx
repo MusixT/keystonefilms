@@ -5,17 +5,12 @@ import { PreviewVideo } from "@/components/video/PreviewVideo";
 import { ListBehaviour } from "@/components/works/ListBehaviour";
 import { siteCopy } from "@/content/offices";
 import { team } from "@/content/team";
-import { DEFAULT_DESCRIPTION } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import { getAllWorks } from "@/lib/wp";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "About",
-  description: DEFAULT_DESCRIPTION,
-  alternates: { canonical: "/about/" },
-  openGraph: { title: "About", url: "/about/" },
-};
+export const metadata: Metadata = pageMetadata({ title: "About", path: "/about/" });
 
 export default async function AboutPage() {
   const latest = (await getAllWorks()).find((w) => w.image && w.video.provider === "vimeo");

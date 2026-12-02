@@ -9,15 +9,14 @@ import { WorkGrid } from "@/components/works/WorkGrid";
 import { WorkIndex } from "@/components/works/WorkIndex";
 import { offices, siteCopy } from "@/content/offices";
 import { toCardWork } from "@/lib/card";
-import { DEFAULT_DESCRIPTION, SITE_NAME } from "@/lib/seo";
+import { pageMetadata, SITE_NAME } from "@/lib/seo";
 import { getAllWorks } from "@/lib/wp";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
+  ...pageMetadata({ title: `${SITE_NAME} | Production Company`, path: "/" }),
   title: { absolute: `${SITE_NAME} | Production Company` },
-  description: DEFAULT_DESCRIPTION,
-  alternates: { canonical: "/" },
 };
 
 export default async function Home() {

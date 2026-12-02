@@ -16,6 +16,34 @@ export const typeLabel = {
   animation: "Animation",
 } as const;
 
+/**
+ * Per-page metadata: title, description, canonical and Open Graph in one place, so every route
+ * carries a share image (Next replaces, not merges, a parent's openGraph when a page sets its own).
+ */
+export function pageMetadata({
+  title,
+  path,
+  description = DEFAULT_DESCRIPTION,
+  image = "/og/",
+  type = "website",
+}: {
+  title: string;
+  path: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "video.other";
+}) {
+  const shareTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+  const images = [{ url: image, width: 1200, height: 630, alt: shareTitle }];
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { type, title: shareTitle, description, url: path, siteName: SITE_NAME, locale: "en_US", images },
+    twitter: { card: "summary_large_image" as const, title: shareTitle, description, images: [image] },
+  };
+}
+
 export function workDescription(work: Work) {
   const credits = work.credits.map((c) => `${c.label}: ${c.value}`).join(" · ");
   return `${work.title}. ${typeLabel[work.primaryType]} by ${SITE_NAME}. ${credits}`.slice(0, 300);

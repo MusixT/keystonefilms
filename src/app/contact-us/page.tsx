@@ -2,14 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { OfficeTime } from "@/components/OfficeClocks";
 import { offices, siteCopy } from "@/content/offices";
-import { DEFAULT_DESCRIPTION } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: DEFAULT_DESCRIPTION,
-  alternates: { canonical: "/contact-us/" },
-  openGraph: { title: "Contact", url: "/contact-us/" },
-};
+export const metadata: Metadata = pageMetadata({ title: "Contact", path: "/contact-us/" });
 
 const tel = (phone: string) => `tel:${phone.replace(/\s+/g, "")}`;
 

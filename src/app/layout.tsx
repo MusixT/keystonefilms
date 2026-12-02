@@ -30,7 +30,13 @@ export const metadata: Metadata = {
   title: { default: `${SITE_NAME} | Production Company`, template: `%s | ${SITE_NAME}` },
   description: DEFAULT_DESCRIPTION,
   alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: SITE_NAME, url: SITE_URL, locale: "en_US" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    url: SITE_URL,
+    locale: "en_US",
+    images: [{ url: "/og/", width: 1200, height: 630 }],
+  },
   twitter: { card: "summary_large_image", site: "@keystonefilms" },
   robots: IS_PRODUCTION ? { index: true, follow: true } : { index: false, follow: false },
 };
