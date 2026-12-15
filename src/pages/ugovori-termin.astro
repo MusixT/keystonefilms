@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Img from '../components/Img.astro';
+import Btn from '../components/Btn.astro';
+import Field from '../components/Field.astro';
+import FormExtras from '../components/FormExtras.astro';
+import Reviews from '../components/Reviews.astro';
+import { site, address } from '../data/site';
+import { webpage, breadcrumb } from '../lib/schema';
+
+const title = 'Ugovori termin — naručite se na pregled | Dental Haring Osijek';
+const description = 'Naručite se na stomatološki pregled u ordinaciji Dental Haring u Osijeku. Ispunite kratki obrazac i javit ćemo Vam se s terminom — ili nazovite +385 31 206 402.';
+const chips = (name: string, opts: string[]) => opts.map((o, i) => ({ id: `${name}-${i}`, name, o, checked: i === 0 }));
+---
+<Layout {title} {description} page="ugovori-termin" cta={false} preload="/images/5p2a5802-p-1080.webp"
+  schema={[webpage({ path: '/ugovori-termin', name: title, description }), breadcrumb([['Naslovna', '/'], ['Ugovori termin', '/ugovori-termin']])]}>
+  <section class="phero">
+    <div class="phero-l">
+      <nav class="crumbs" aria-label="Putanja"><a href="/">Naslovna</a><span>/</span><span aria-current="page">Ugovori termin</span></nav>
+      <div>
+        <p class="phero-intro">Novi osmijeh, novi ja. Ispunite kratki obrazac i javit ćemo Vam se s prijedlogom termina.</p>
+        <h1 class="ptitle">Ugovori termin</h1>
+      </div>
+    </div>
+    <div class="phero-r" style="--pos:40% 50%"><Img name="5p2a5802" alt="Pacijentica u ordinaciji Dental Haring" eager sizes="(max-width: 991px) 100vw, 50vw" /><span class="phero-tag">Započni transformaciju</span></div>
+  </section>
+
+  <section class="sec">
+    <div class="book">
+      <address class="aside">
+        <div class="label reveal-label">Termin</div>
+        <div><small>Radije telefonom?</small><a href={site.phoneHref}>{site.phone}</a></div>
+        <div><small>E-mail</small><a href={`mailto:${site.email}`}>{site.email}</a></div>
+        <div><small>Adresa</small><a href={site.mapsUrl} target="_blank" rel="noopener">{site.street}<br />{site.postalCode} {site.city}</a></div>
+      </address>
+      <div>
+        <h2 class="h2 split" style="margin-bottom:46px">Novi osmijeh, novi ja. <br /><span style="color:var(--muted)">Započni transformaciju.</span></h2>
+        <form class="form" action="/api/send.php" method="post" novalidate>
+          <div class="form-body" style="display:grid;gap:30px">
+            <div class="row">
+              <Field name="ime" label="Ime i prezime" autocomplete="name" />
+              <Field name="telefon" label="Telefon" type="tel" autocomplete="tel" inputmode="tel" />
+            </div>
+            <Field name="email" label="E-mail" type="email" autocomplete="email" err="Upišite ispravan e-mail" />
+            <fieldset><legend>Tip pacijenta</legend><div class="chips">
+              {chips('tip-pacijenta', ['Novi pacijent', 'Postojeći pacijent']).map(c => <><input type="radio" id={c.id} name={c.name} value={c.o} checked={c.checked} /><label for={c.id}>{c.o}</label></>)}
+            </div></fieldset>
+            <fieldset><legend>Tip pregleda</legend><div class="chips">
+              {chips('tip-pregleda', ['Prvi pregled', 'Kontrolni pregled', 'Bol / hitan slučaj', 'Konzultacije za implantate']).map(c => <><input type="radio" id={c.id} name={c.name} value={c.o} checked={c.checked} /><label for={c.id}>{c.o}</label></>)}
+            </div></fieldset>
+            <fieldset><legend>Kada Vam najviše odgovara?</legend><div class="chips">
+              {chips('termin', ['Svejedno', 'Prijepodne', 'Poslijepodne']).map(c => <><input type="radio" id={c.id} name={c.name} value={c.o} checked={c.checked} /><label for={c.id}>{c.o}</label></>)}
+            </div></fieldset>
+            <Field name="poruka" label="Poruka" area required={false} />
+            <FormExtras form="termin" />
+            <div><Btn href="#" type="submit">Pošalji upit</Btn></div>
+          </div>
+        </form>
+        <div class="done" role="status">
+          <div class="label">Poslano</div>
+          <h2 class="h2">Hvala!</h2>
+          <p>Uspješno zaprimljeno! Povratno ćemo Vas kontaktirati u najkraćem roku.</p>
+          <div style="margin-top:30px"><Btn href="/">Natrag na naslovnu</Btn></div>
+        </div>
+      </div>
+      <div></div>
+    </div>
+  </section>
+
+  <Reviews title="Što kažu pacijenti" />
+</Layout>

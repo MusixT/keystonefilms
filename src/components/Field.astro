@@ -1,0 +1,12 @@
+---
+interface Props { name: string; label: string; type?: string; required?: boolean; area?: boolean; autocomplete?: string; inputmode?: string; err?: string }
+const { name, label, type = 'text', required = true, area = false, autocomplete, inputmode, err = 'Obavezno polje' } = Astro.props;
+const id = 'f-' + name;
+---
+<div class="field">
+  {area
+    ? <textarea id={id} name={name} placeholder=" " required={required} maxlength="5000"></textarea>
+    : <input id={id} name={name} type={type} placeholder=" " required={required} maxlength="256" autocomplete={autocomplete} inputmode={inputmode} />}
+  <label for={id}>{label}{required ? '' : ' (neobavezno)'}</label>
+  <span class="err">{err}</span>
+</div>

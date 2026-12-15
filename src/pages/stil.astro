@@ -1,0 +1,37 @@
+---
+// Living style guide. Not linked from the site and not indexed.
+import Layout from '../layouts/Layout.astro';
+import Btn from '../components/Btn.astro';
+const colors: Array<[string, string, string]> = [
+  ['--bg', '#fbf8f6', 'Pozadina'], ['--ink', '#2b3238', 'Tekst, tamne površine'], ['--black', '#1b1f24', 'Footer, CTA'],
+  ['--gold', '#b49f72', 'Akcent: linije, tekst na tamnom'], ['--bronze', '#7d6a42', 'Zlatni tekst na svijetlom (AA)'], ['--brown', '#6e5f53', 'Topli sekundarni tekst'],
+  ['--mist', '#e3e7f1', 'Alternativna površina'], ['--muted', '#565d63', 'Sekundarni tekst (AA)'], ['--muted-dark', '#b9bcbf', 'Sekundarni tekst na tamnom (AA)'],
+];
+const type: Array<[string, string, string]> = [
+  ['h1', '44 → 112px · −4.5%', 'Veliki naslov (CTA)'], ['h2', '34 → 72px · −3.5%', 'Naslov sekcije'], ['h3', '24 → 42px · −2.5%', 'Izjava, citat, podnaslov'],
+  ['h4', '20 → 32px', 'Naslov kartice, harmonike'], ['h5', '17 → 20px', 'Manji naslov, uvodni tekst'], ['h6', '12px · caps · +14%', 'Oznaka sekcije'],
+  ['body', '16px · 1.55', 'Tekst'], ['small', '14px · 1.6', 'Pomoćni tekst'],
+];
+const space = ['--s-1', '--s-2', '--s-3', '--s-4', '--s-5', '--s-6', '--s-7', '--s-8', '--s-9'];
+---
+<Layout title="Stil — Dental Haring design system" description="Design system" page="stil" cta={false} noindex>
+  <section class="sec" style="padding-top:180px">
+    <div class="label">Design system</div>
+    <h1 class="h1" style="margin:var(--s-5) 0 var(--s-9)">Stil</h1>
+
+    <h2 class="h3" style="margin-bottom:var(--s-6)">Boje</h2>
+    <div class="sg-sw">{colors.map(([v, h, d]) => <div><i style={`background:var(${v})`}></i><p class="small"><b>{v}</b> <br />{h} <br /><span class="muted">{d}</span></p></div>)}</div>
+
+    <h2 class="h3" style="margin:var(--s-9) 0 var(--s-6)">Tipografija · Overused Grotesk</h2>
+    {type.map(([c, spec, use]) => <div class="sg-row"><p class="caption muted">.{c} <br />{spec} <br />{use}</p><p class={c === 'h6' ? 'label' : c === 'body' ? '' : c}>Arhitektura osmijeha</p></div>)}
+
+    <h2 class="h3" style="margin:var(--s-9) 0 var(--s-6)">Razmaci (4px baza)</h2>
+    <div class="sg-space">{space.map(v => <div class="stack" style="--stack:var(--s-2)"><i style={`--w:var(${v})`}></i><span class="caption">{v}</span></div>)}</div>
+    <p class="small muted" style="margin-top:var(--s-5)">Sekcija: --section (90 → 160px) · --section-lg (90 → 190px) · rub: --pad (20 → 64px) · razmak mreže: --gap (14 → 24px)</p>
+
+    <h2 class="h3" style="margin:var(--s-9) 0 var(--s-6)">Gumbi</h2>
+    <div style="display:flex;gap:16px;flex-wrap:wrap"><Btn href="#" variant="gold">Zlatni</Btn><Btn href="#">Osnovni</Btn></div>
+    <div style="background:var(--ink);padding:var(--s-6);margin-top:var(--s-5)"><Btn href="#" variant="light">Na tamnom</Btn></div>
+
+</section>
+</Layout>

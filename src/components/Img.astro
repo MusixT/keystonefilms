@@ -1,0 +1,21 @@
+---
+// Responsive <img> from the size variants in public/images (name-p-500.webp, -p-800, ...).
+// Reads real dimensions with sharp so the browser reserves space (no layout shift, better CLS).
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+interface Props { name: string; alt?: string; sizes?: string; class?: string; eager?: boolean; max?: number }
+const { name, alt = '', sizes = '100vw', class: cls, eager = false, max = 2600 } = Astro.props;
+const dir = path.resolve('public/images');
+const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const files = fs.readdirSync(dir)
+  .map(f => { const m = f.match(new RegExp('^' + esc + '-p-(\\d+)\\.(webp|jpg)$')); return m ? { f, w: +m[1] } : null; })
+  .filter((x): x is { f: string; w: number } => !!x && x.w <= max)
+  .sort((a, b) => a.w - b.w);
+if (!files.length) throw new Error('No image variants for ' + name);
+const main = files.filter(x => x.w <= 1600).pop() || files[0];
+const meta = await sharp(path.join(dir, main.f)).metadata();
+const srcset = files.map(x => `/images/${x.f} ${x.w}w`).join(', ');
+---
+<img src={`/images/${main.f}`} srcset={srcset} sizes={sizes} alt={alt} class={cls} width={meta.width} height={meta.height}
+  loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} fetchpriority={eager ? 'high' : undefined} />

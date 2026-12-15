@@ -1,0 +1,9 @@
+---
+import { site } from '../data/site';
+interface Props { labels?: boolean; class?: string }
+const { labels = true, class: cls = '' } = Astro.props;
+---
+<div class={`social ${cls}`}>
+  <a href={site.instagram} target="_blank" rel="noopener me" aria-label="Dental Haring na Instagramu"><svg viewBox="0 0 19 19" fill="currentColor" aria-hidden="true"><path d="M5.69.67h7.48c2.85 0 5.17 2.32 5.17 5.17v7.48a5.17 5.17 0 01-5.17 5.17H5.69A5.17 5.17 0 01.52 13.31V5.83A5.17 5.17 0 015.69.67zm-.18 1.78a3.2 3.2 0 00-3.21 3.2v7.84c0 1.77 1.44 3.21 3.21 3.21h7.84a3.2 3.2 0 003.2-3.21V5.65a3.2 3.2 0 00-3.2-3.2H5.51zm8.6 1.34a1.11 1.11 0 110 2.22 1.11 1.11 0 010-2.22zM9.43 5.12a4.45 4.45 0 110 8.9 4.45 4.45 0 010-8.9zm0 1.78a2.67 2.67 0 100 5.34 2.67 2.67 0 000-5.34z"/></svg>{labels && <span>Instagram</span>}</a>
+  <a href={site.facebook} target="_blank" rel="noopener me" aria-label="Dental Haring na Facebooku"><svg viewBox="0 0 10 19" fill="currentColor" aria-hidden="true"><path d="M6.77 10.91H9l.89-3.56H6.77V5.57c0-.92 0-1.78 1.78-1.78h1.34V.79C9.6.75 8.5.67 7.34.67c-2.42 0-4.13 1.47-4.13 4.19v2.49H.54v3.56h2.67v7.57h3.56v-7.57z"/></svg>{labels && <span>Facebook</span>}</a>
+</div>

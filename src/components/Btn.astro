@@ -1,0 +1,8 @@
+---
+import Arrow from './Arrow.astro';
+interface Props { href: string; variant?: '' | 'light' | 'gold'; type?: 'submit'; class?: string; external?: boolean }
+const { href, variant = '', type, class: cls = '', external } = Astro.props;
+---
+{type === 'submit'
+  ? <button type="submit" class={`btn ${variant} ${cls}`}><span class="btn-t"><slot /></span><span class="arr"><Arrow /><Arrow /></span></button>
+  : <a href={href} class={`btn ${variant} ${cls}`} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}><span class="btn-t"><slot /></span><span class="arr"><Arrow /><Arrow /></span></a>}

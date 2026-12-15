@@ -1,0 +1,11 @@
+---
+// honeypot + timing trap + consent + status line, shared by both forms
+interface Props { form: string }
+const { form } = Astro.props;
+---
+<input type="hidden" name="form" value={form} />
+<input type="hidden" name="ts" value="" class="ts" />
+<div class="hp" aria-hidden="true"><label>Web stranica <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+<label class="consent"><input type="checkbox" name="privola" value="da" required /> <span>Slažem se s obradom osobnih podataka u svrhu odgovora na upit, sukladno <a href="/politika-privatnosti">Politici privatnosti</a>.</span></label>
+<div class="form-msg" role="status" aria-live="polite"></div>
+<script is:inline>document.querySelectorAll('.ts').forEach(function(i){i.value=Date.now()})</script>

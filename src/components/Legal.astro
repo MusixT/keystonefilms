@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { webpage, breadcrumb } from '../lib/schema';
+interface Props { title: string; slug: string }
+const { title, slug } = Astro.props;
+const description = `${title} — Dental Haring, stomatološka ordinacija u Osijeku, Vukovarska 31.`;
+---
+<Layout title={`${title} | Dental Haring Osijek`} {description} page={slug}
+  schema={[webpage({ path: `/${slug}`, name: title, description }), breadcrumb([['Naslovna', '/'], [title, `/${slug}`]])]}>
+  <section class="legal">
+    <div><div class="label">Pravne informacije</div></div>
+    <div>
+      <h1>{title}</h1>
+      <div class="prose"><slot /></div>
+    </div>
+    <div></div>
+  </section>
+</Layout>

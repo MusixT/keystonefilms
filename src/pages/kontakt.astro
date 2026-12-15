@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Img from '../components/Img.astro';
+import Btn from '../components/Btn.astro';
+import Arrow from '../components/Arrow.astro';
+import Social from '../components/Social.astro';
+import Field from '../components/Field.astro';
+import FormExtras from '../components/FormExtras.astro';
+import { site, address } from '../data/site';
+import { webpage, breadcrumb, ids } from '../lib/schema';
+
+const title = 'Kontakt — Dental Haring, Vukovarska 31, Osijek | +385 31 206 402';
+const description = `Kontakt stomatološke ordinacije Dental Haring: ${address}. Telefon ${site.phone}, e-mail ${site.email}. Pošaljite upit ili se naručite.`;
+---
+<Layout {title} {description} page="kontakt" cta={false} preload="/images/5p2a5907-p-1080.webp"
+  schema={[webpage({ type: 'ContactPage', path: '/kontakt', name: title, description, mainEntity: { '@id': ids.dentist } }), breadcrumb([['Naslovna', '/'], ['Kontakt', '/kontakt']])]}>
+  <section class="phero">
+    <div class="phero-l">
+      <nav class="crumbs" aria-label="Putanja"><a href="/">Naslovna</a><span>/</span><span aria-current="page">Kontakt</span></nav>
+      <div>
+        <p class="phero-intro">Imate pitanje ili želite naručiti pregled? Nazovite nas, pošaljite e-mail ili ispunite obrazac — javit ćemo Vam se u najkraćem roku.</p>
+        <h1 class="ptitle">Kontakt</h1>
+      </div>
+    </div>
+    <div class="phero-r" style="--pos:50% 60%"><Img name="5p2a5907" alt="Interijer ordinacije Dental Haring, Osijek" eager sizes="(max-width: 991px) 100vw, 50vw" /><span class="phero-tag">{site.street}, {site.city}</span></div>
+  </section>
+
+  <section class="sec">
+    <div class="contact-grid">
+      <address class="cinfo">
+        <h2 class="label reveal-label" style="margin-bottom:28px">Ordinacija</h2>
+        <a class="ci" href={site.phoneHref}><span><small>Telefon</small><b>{site.phone}</b></span><span class="arr"><Arrow /></span></a>
+        <a class="ci" href={`mailto:${site.email}`}><span><small>E-mail</small><b>{site.email}</b></span><span class="arr"><Arrow /></span></a>
+        <a class="ci" href={site.mapsUrl} target="_blank" rel="noopener"><span><small>Adresa · otvori kartu</small><b>{address}</b></span><span class="arr"><Arrow /></span></a>
+        <Social />
+        <div class="cquote fade-up"><p>„Najbolji stomatolog iz dosadašnjeg iskustva. Brzo, bezbolno i kvalitetno, što više nadodati. Rezervirajte svoj termin, nećete požaliti.“</p><span>Pacijentica</span></div>
+      </address>
+      <div>
+        <div class="label reveal-label">Pošalji upit</div>
+        <h2 class="h2 split" style="margin:22px 0 40px">Reci „Bok“</h2>
+        <form class="form" action="/api/send.php" method="post" novalidate>
+          <div class="form-body" style="display:grid;gap:26px">
+            <div class="row">
+              <Field name="ime" label="Ime i prezime" autocomplete="name" />
+              <Field name="telefon" label="Telefon" type="tel" autocomplete="tel" inputmode="tel" />
+            </div>
+            <Field name="email" label="E-mail" type="email" autocomplete="email" err="Upišite ispravan e-mail" />
+            <Field name="poruka" label="Poruka" area />
+            <FormExtras form="kontakt" />
+            <div><Btn href="#" type="submit">Pošalji upit</Btn></div>
+          </div>
+        </form>
+        <div class="done" role="status">
+          <div class="label">Poslano</div>
+          <h2 class="h2">Hvala!</h2>
+          <p>Uspješno zaprimljeno! Povratno ćemo Vas kontaktirati u najkraćem roku.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

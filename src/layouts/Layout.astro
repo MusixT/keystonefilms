@@ -1,0 +1,154 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Btn from '../components/Btn.astro';
+import Img from '../components/Img.astro';
+import Social from '../components/Social.astro';
+import Cta from '../components/Cta.astro';
+import { site, services, address } from '../data/site';
+import { graph, dentist, website } from '../lib/schema';
+
+interface Props {
+  title: string;            // full <title>, ~60 characters
+  description: string;      // meta description, ~140–160 characters
+  page?: string;
+  cta?: boolean;
+  schema?: unknown[];       // page-specific JSON-LD nodes
+  noindex?: boolean;
+  image?: string;           // share image path
+  preload?: string;         // LCP image to preload
+}
+const { title, description, page = '', cta = true, schema = [], noindex = false, image = '/og.jpg', preload } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1');
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL(image, site.url).href;
+const ld = graph(dentist(), website(), ...schema);
+---
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="hr" href={canonical} />
+  <link rel="alternate" hreflang="x-default" href={canonical} />
+  <meta property="og:type" content={page === 'home' ? 'website' : 'article'} />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:locale" content="hr_HR" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="geo.region" content="HR-14" />
+  <meta name="geo.placename" content={site.city} />
+  {site.geo && <meta name="geo.position" content={`${site.geo.lat};${site.geo.lng}`} />}
+  <meta name="theme-color" content="#2b3238" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/webclip.png" />
+  <link rel="preload" href="/fonts/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <script is:inline>document.documentElement.classList.add('js');setTimeout(function(){if(!window.DH)document.documentElement.classList.add('failsafe')},5000);try{if(sessionStorage.getItem('dh-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
+</head>
+<body data-page={page}>
+  <a class="skip" href="#main">Preskoči na sadržaj</a>
+
+  {page === 'home' && (
+    <div class="loader" aria-hidden="true">
+      <div class="est">Est. 2012 — Osijek</div>
+      <svg viewBox="0 0 48 54"><path class="loader-path" d="M18.0265 2.90835C19.1564 3.36029 20.3323 4.01514 20.3323 4.75299C20.2401 5.30639 19.1948 5.29024 18.0265 5.12193L13.046 4.75299C12.4004 4.75299 10.814 4.60543 9.63342 5.12193C8.45285 5.63843 8.46514 7.61219 8.61886 8.53452L13.0107 45.9808L18.4877 10.4714C18.5615 9.8811 19.0411 9.73353 19.2256 9.73353C20.7935 9.67204 23.8741 9.54907 24.3906 9.54907C24.796 9.54907 25.1066 9.54555 25.34 9.54922C25.8048 9.55653 25.8991 9.96118 25.7818 10.4109L22.1686 24.2617C22.1267 24.422 22.2499 24.5776 22.4156 24.5722C26.3306 24.4463 33.7267 24.214 34.4439 24.214C35.1817 24.214 35.4277 23.968 35.4584 23.8451C36.2578 20.0635 38.0225 11.7811 38.6865 8.90344C39.5166 5.30639 38.0409 5.02969 37.0264 4.75299C36.0118 4.47629 33.2404 4.98306 32.5992 5.02969C29.4669 5.2575 28.0445 5.23905 27.3793 5.16994C26.9748 5.12791 26.5711 4.88434 26.5546 4.47796C26.5339 3.96634 26.9782 3.29349 28.7255 2.90835C29.9819 2.63141 37.0264 0.787017 37.8564 0.602549C48.5205 -1.76729 48.0942 3.46175 47.4486 5.76755L32.5992 50.9613C32.3225 51.7606 31.5293 53.3593 30.5701 53.3593C29.6109 53.3593 29.617 51.7606 29.74 50.9613L33.4666 30.5103C33.4949 30.3552 33.3731 30.2134 33.2154 30.2179L21.1669 30.5672C20.9458 30.5736 20.7556 30.7256 20.7007 30.9398L16.0907 48.9105C15.8822 49.7233 15.6333 50.5279 15.2575 51.2781C14.8586 52.0744 14.3003 53.0058 13.8408 53.0824C13.2874 53.1746 12.8262 53.0824 12.6418 52.8979C11.8909 52.1471 11.1325 50.6882 10.1868 47.6409C6.95869 34.2673 0.410204 6.96657 0.0412759 4.75299C-0.553608 1.18368 5.46588 1.33233 9.07734 1.55863C14.2231 1.88107 16.8704 2.4459 18.0265 2.90835Z"/></svg>
+      <div class="count">0</div>
+    </div>
+  )}
+  <div class="wipe" aria-hidden="true"><Logo /></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="hdr">
+    <div class="hdr-in">
+      <a href="/" class="logo" aria-label="Dental Haring — naslovna"><Logo /><span>Dental Haring</span></a>
+      <nav class="nav" aria-label="Glavna navigacija">
+        <a href="/o-nama" aria-current={page === 'o-nama' ? 'page' : undefined}>O nama</a>
+        <div class="dd">
+          <button aria-expanded="false" aria-haspopup="true" class={services.some(s => s.slug === page) ? 'cur' : ''}>Usluge <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" fill="none" /></svg></button>
+          <div class="mega">
+            <div class="mega-in">
+              {services.map(s => (
+                <a class="card" href={`/${s.slug}`} aria-current={page === s.slug ? 'page' : undefined}>
+                  <div class="ph"><Img name={s.img} sizes="25vw" max={800} /></div>
+                  <div class="t">{s.title} <small>{s.num}</small></div>
+                  <p>{s.short}</p>
+                </a>
+              ))}
+              <div class="mega-side">
+                <p class="h3">Niste sigurni što Vam treba?</p>
+                <p class="small">Prvi pregled i plan terapije — javite nam se i zajedno ćemo pronaći rješenje.</p>
+                <Btn href="/ugovori-termin" variant="light">Ugovori termin</Btn>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="/#recenzije">Recenzije</a>
+        <a href="/kontakt" aria-current={page === 'kontakt' ? 'page' : undefined}>Kontakt</a>
+      </nav>
+      <div class="hdr-cta">
+        <a class="tel" href={site.phoneHref}><i></i>{site.phone}</a>
+        <Btn href="/ugovori-termin">Ugovori termin</Btn>
+        <button class="burger" aria-label="Izbornik" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mnav" id="mnav" aria-hidden="true">
+    <nav aria-label="Mobilna navigacija">
+      <ol>
+        <li><a href="/"><small>01</small>Naslovna</a></li>
+        <li><a href="/o-nama"><small>02</small>O nama</a></li>
+        <li><a href="/#usluge"><small>03</small>Usluge</a><div class="sub">{services.map(s => <a href={`/${s.slug}`}>{s.title}</a>)}</div></li>
+        <li><a href="/ugovori-termin"><small>04</small>Ugovori termin</a></li>
+        <li><a href="/kontakt"><small>05</small>Kontakt</a></li>
+      </ol>
+    </nav>
+    <div class="mnav-foot">
+      <div><a href={site.mapsUrl} target="_blank" rel="noopener">{site.street}<br />{site.postalCode} {site.city}</a></div>
+      <div class="r"><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a><Social labels={false} /></div>
+    </div>
+  </div>
+
+  <main id="main">
+    <slot />
+    {cta && <Cta />}
+  </main>
+
+  <footer class="foot">
+    <div class="f-top">
+      <div><p class="lead">Novi osmijeh, novi ja.<br /><span>Stomatološka ordinacija Dental Haring, Osijek.</span></p></div>
+      <nav aria-labelledby="f1"><h2 id="f1"><small>01</small>Stranica</h2><ul><li><a href="/">Naslovna</a></li><li><a href="/o-nama">O nama</a></li><li><a href="/ugovori-termin">Ugovori termin</a></li><li><a href="/kontakt">Kontakt</a></li></ul></nav>
+      <nav aria-labelledby="f2"><h2 id="f2"><small>02</small>Usluge</h2><ul>{services.map(s => <li><a href={`/${s.slug}`}>{s.title}</a></li>)}</ul></nav>
+      <div><h2><small>03</small>Ordinacija</h2>
+        <address><ul><li><a href={site.mapsUrl} target="_blank" rel="noopener">{site.street},<br />{site.postalCode} {site.city}</a></li><li><a href={site.phoneHref}>{site.phone}</a></li><li><a href={`mailto:${site.email}`}>{site.email}</a></li></ul></address>
+      </div>
+      <div><nav aria-labelledby="f4"><h2 id="f4"><small>04</small>Pravne</h2><ul><li><a href="/politika-privatnosti">Politika privatnosti</a></li><li><a href="/politika-kolacica">Politika kolačića</a></li><li><a href="/uvjeti-koristenja">Uvjeti korištenja</a></li></ul></nav>
+        <h2 class="mt"><small>05</small>Pratite nas</h2><Social /></div>
+    </div>
+    <div class="f-word" aria-hidden="true"><span>Dental</span><span>Haring</span></div>
+    <div class="f-bot"><span>Sva prava pridržana ©{new Date().getFullYear()} Dental Haring, {address}</span><span>Made by Exum</span><a href="#main" class="top-btn">Natrag na vrh ↑</a></div>
+  </footer>
+
+  <div class="mbar">
+    <a class="call" href={site.phoneHref}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" /></svg>Nazovi</a>
+    <a class="book" href="/ugovori-termin">Ugovori termin</a>
+  </div>
+  <div class="cursor" aria-hidden="true">Pogledaj</div>
+
+  <script is:inline src="/js/gsap.min.js" defer></script>
+  <script is:inline src="/js/ScrollTrigger.min.js" defer></script>
+  <script is:inline src="/js/SplitText.min.js" defer></script>
+  <script is:inline src="/js/lenis.min.js" defer></script>
+  <script is:inline src="/js/site.js" defer></script>
+</body>
+</html>

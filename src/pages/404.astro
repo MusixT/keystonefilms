@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Btn from '../components/Btn.astro';
+---
+<Layout title="Stranica nije pronađena | Dental Haring" page="404" cta={false} noindex description="Stranica nije pronađena.">
+  <section class="err404">
+    <div class="label">Greška</div>
+    <div class="n" aria-hidden="true">404</div>
+    <h1 class="lead-p">Ova stranica ne postoji ili je premještena. Vratite se na naslovnu ili nas kontaktirajte.</h1>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><Btn href="/">Naslovna</Btn><Btn href="/ugovori-termin" variant="gold">Ugovori termin</Btn></div>
+  </section>
+</Layout>

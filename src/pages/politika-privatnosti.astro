@@ -1,0 +1,9 @@
+---
+import Legal from '../components/Legal.astro';
+import { site, address } from '../data/site';
+---
+<Legal title="Politika privatnosti" slug="politika-privatnosti">
+  <!-- TODO: paste the existing text here. It lives in the WordPress database, not in the theme export. -->
+  <p class="todo small">Tekst ove stranice treba prenijeti s postojeće WordPress stranice — nije bio dio izvezene teme.</p>
+  <p>{site.name}, {address}. Za sva pitanja vezana uz ovu stranicu obratite nam se na <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</Legal>

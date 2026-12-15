@@ -1,0 +1,104 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Img from '../components/Img.astro';
+import Btn from '../components/Btn.astro';
+import Gallery from '../components/Gallery.astro';
+import { doctor, team } from '../data/site';
+import { webpage, breadcrumb, person, ids } from '../lib/schema';
+
+const title = 'O nama — dr. med. dent. Vladimir Haring i tim | Dental Haring Osijek';
+const description = 'Upoznajte Dental Haring: 25+ godina tradicije, dr. med. dent. Vladimir Haring (NajDoktor po izboru pacijenata), edukacije, certifikati i tim ordinacije u Osijeku.';
+const edu = [
+  ['2019', 'Neodent Symposium, Varšava', '„Implantološko-estetska rehabilitacija čeljusti“'],
+  ['2021', 'Oral plus by Pedro Rodrigues, Braga', '„Total rehabilitation with immediate loading – NeoArch treatment concept“'],
+  ['2022', 'NeoArch Zygoma NeoEvent', 's dr. Enricom Pintadom, dr. Deanom Cekićem, dr. Zoranom Ivasovićem i dr. Petrom Bagom'],
+  ['2022', 'Faculdade Ilapeo, Curitiba', '„Immediate loading technique with GM implants“'],
+  ['2022', 'NeoArch course, Zagreb', 's dr. Petrom Bagom'],
+  ['2022', 'Neodent Symposium, Rim', ''],
+  ['2023', 'Dentalderme Essential Aesthetics, Figueira da Foz', '„Digital guided surgery level complex“'],
+  ['2023', 'Neodent World Tour Symposium', ''],
+];
+const personFull = { ...person(), hasCredential: edu.map(([y, t, s]) => ({ '@type': 'EducationalOccupationalCredential', name: `${t}${s ? ' — ' + s : ''}`, dateCreated: y })) };
+---
+<Layout {title} {description} page="o-nama" image="/images/about-hero-p-1080.webp" preload="/images/about-hero-p-1600.webp"
+  schema={[webpage({ type: 'AboutPage', path: '/o-nama', name: title, description, mainEntity: { '@id': ids.doctor }, image: '/images/about-hero-p-1080.webp' }), personFull, breadcrumb([['Naslovna', '/'], ['O nama', '/o-nama']])]}>
+  <section class="ahero">
+    <div class="ahero-top">
+      <h1 class="atitle"><span class="ln"><span>Arhitektura</span></span> <span class="ln"><span>osmijeha</span></span></h1>
+      <blockquote>„Kaže se... Kada voliš ono što radiš, to prestaje biti tvoj posao i postaje tvoj život.“<cite>{doctor.name}, {doctor.title}</cite></blockquote>
+    </div>
+    <div class="hero-media" style="--pos:50% 22%"><Img name="about-hero" alt={`${doctor.name}, ${doctor.title} — Dental Haring Osijek`} eager sizes="100vw" /></div>
+  </section>
+
+  <section class="about" aria-labelledby="ab-h">
+    <div><h2 class="label reveal-label" id="ab-h">O nama</h2></div>
+    <div>
+      <p class="stmt">25 godina duga tradicija, upornost, rad i individualni pristup svakom pacijentu objedinjeni su u našoj novoj ordinaciji.</p>
+      <div class="about-foot">
+        <p class="fade-up">Doktor Vladimir postao je sinonim za Dental Haring, a svoje stručno putovanje započeo je diplomom Stomatološkog fakulteta Sveučilišta u Zagrebu na kojemu je diplomirao 1999. godine, te se od tada kontinuirano stručno usavršava na domaćim i inozemnim edukacijama i kongresima.</p>
+        <div class="award fade-up"><div class="num">Naj</div><span>Doktor<br />izbor pacijenata</span></div>
+      </div>
+    </div>
+    <div class="side"><Btn href="/ugovori-termin" variant="light">Ugovori termin</Btn></div>
+  </section>
+
+  <section class="sec" id="vladimir-haring" aria-labelledby="bio-h">
+    <div class="bio">
+      <div>
+        <div class="par-w a"><Img name="about-image-2" class="par" alt={`${doctor.name} u ordinaciji Dental Haring`} sizes="(max-width: 991px) 100vw, 50vw" /></div>
+      </div>
+      <div class="bio-text">
+        <div class="label reveal-label">Vladimir Haring</div>
+        <h2 class="h2 split" id="bio-h">Okosnica naše <br />stomatološke klinike</h2>
+        <p class="lead-p fade-up">S 25 godina dugom tradicijom, radom i kontinuiranim usavršavanjem doktor Vladimir postao je sinonim za Dental Haring.</p>
+        <p class="fade-up">Doktor Vladimir Haring rođen je 11. srpnja 1974. godine u Slavonskom Brodu. Osnovnu školu pohađao je u Oriovcu, a srednjoškolsko obrazovanje nastavlja upisujući Matematičku gimnaziju u Slavonskom Brodu gdje je maturirao 1993. godine. Iste godine upisao je Stomatološki fakultet Sveučilišta u Zagrebu na kojemu je diplomirao 1999. godine i postaje stalni član Hrvatske komore dentalne medicine.</p>
+        <p class="fade-up">Za izvrsnost i posvećenost pacijentima, doktoru Haringu već nekoliko puta dodijeljena je titula NajDoktora, te je prema izboru pacijenata proglašen jednim od najboljih stomatologa u Osijeku.</p>
+        <div class="par-w b"><Img name="5p2a5858" class="par" alt={doctor.name} sizes="30vw" max={1080} /></div>
+      </div>
+    </div>
+    <dl class="stats">
+      <div class="stat"><dt>Godina iskustva</dt><dd class="n"><span data-count="25">25</span><sup>+</sup></dd></div>
+      <div class="stat"><dt>Uspješnih zahvata</dt><dd class="n"><span data-count="1">1</span>K<sup>+</sup></dd></div>
+      <div class="stat"><dt>Zadovoljnih pacijenata</dt><dd class="n"><span data-count="5">5</span>K<sup>+</sup></dd></div>
+    </dl>
+  </section>
+
+  <section class="sec bt" aria-labelledby="edu-h">
+    <div class="info">
+      <div class="info-side">
+        <div class="label reveal-label">Specijalizacija</div>
+        <h2 class="h3 split" id="edu-h">Edukacije <br />i certifikati</h2>
+      </div>
+      <ol class="edu">
+        {edu.map(([y, t, sub], i) => (
+          <li><small>{String(i + 1).padStart(2, '0')}</small><span class="y">{y}.</span><span class="t">{t}{sub && <span>{sub}</span>}</span></li>
+        ))}
+      </ol>
+      <div></div>
+    </div>
+  </section>
+
+  <section class="sec bt" id="tim" aria-labelledby="tim-h">
+    <div class="sec-head">
+      <div><div class="label reveal-label">Tim</div></div>
+      <h2 class="h2 split" id="tim-h">Tim stručnjaka</h2>
+      <p class="aside fade-up">Ljudi koji se brinu o Vašem osmijehu — od prvog dolaska do kontrolnog pregleda.</p>
+    </div>
+    <ul class="team stagger">
+      {team.map(m => (
+        <li><figure>
+          <div class="ph"><Img name={m.img} alt={`${m.name}, ${m.role} — Dental Haring`} sizes="(max-width: 640px) 50vw, 25vw" max={1080} /></div>
+          <figcaption><h3>{m.name}</h3><span>{m.role}</span></figcaption>
+        </figure></li>
+      ))}
+    </ul>
+  </section>
+
+  <Gallery label="Upoznajte naš tim" title="Suvremena <br>dentalna klinika" items={[
+    { img: '5p2a5802', caption: 'Individualan pristup' },
+    { img: '5p2a5832', caption: 'Vladimir Haring', sub: 'dr. med. dent.' },
+    { img: 'home-image-2', caption: 'Naš tim' },
+    { img: '5p2a5868', caption: 'Vladimir Haring', sub: 'dr. med. dent.' },
+    { img: '5p2a5813', caption: 'Vladimir Haring', sub: 'dr. med. dent.' },
+  ]} />
+</Layout>
