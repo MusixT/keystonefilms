@@ -22,8 +22,13 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html'))) {
   s = s.replace(/url\(\/fonts\/overused-grotesk\.woff2\)/g, `url(data:font/woff2;base64,${font})`);
   s = s.replace(/<link rel="?preload"?[^>]*woff2[^>]*>/, '');
   s = s.replace(/<link rel="?canonical"?[^>]*>/, '');
+  // previews must never be indexed
+  s = s.replace(/<meta name="?robots"? content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, nofollow">');
   fs.writeFileSync(path.join(dir, f), s);
 }
 fs.rmSync(path.join(dir, 'api'), { recursive: true, force: true });
 fs.rmSync(path.join(dir, '.htaccess'), { force: true });
+fs.rmSync(path.join(dir, 'llms.txt'), { force: true });
+fs.writeFileSync(path.join(dir, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+fs.writeFileSync(path.join(dir, '.nojekyll'), '');
 console.log('preview ready:', [...pages].join(', '));
