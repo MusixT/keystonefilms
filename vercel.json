@@ -3,7 +3,7 @@
   "framework": null,
   "installCommand": "echo 'static preview, nothing to install'",
   "buildCommand": "echo 'static preview, nothing to build'",
-  "outputDirectory": "public",
+  "outputDirectory": "docs",
   "cleanUrls": true,
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
