@@ -134,7 +134,7 @@ const personFull = { ...person(), hasCredential: edu.map(([y, t, s]) => ({ '@typ
   </section>
 
   <div class="rule" aria-hidden="true"></div>
-  <section class="sec sec-lines" aria-labelledby="edu-h">
+  <section class="sec" aria-labelledby="edu-h">
     <div class="info">
       <div class="info-side">
         <div class="label reveal-label">Specijalizacija</div>
@@ -162,7 +162,7 @@ const personFull = { ...person(), hasCredential: edu.map(([y, t, s]) => ({ '@typ
         {team.map(m => (
           <li><figure>
             <div class="ph"><Img name={m.img} alt={`${m.name}, ${m.role} — Dental Haring`} sizes="(max-width: 640px) 100vw, (max-width: 991px) 50vw, 30vw" max={1600} /></div>
-            <figcaption><h3>{m.name}</h3><span>{m.role}</span><i class="draw" aria-hidden="true"></i></figcaption>
+            <figcaption><h3>{m.name}</h3><span>{m.role}</span></figcaption>
           </figure></li>
         ))}
       </ul>

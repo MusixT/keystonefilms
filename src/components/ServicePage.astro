@@ -22,7 +22,7 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
       <nav class="crumbs" aria-label="Putanja"><a href="/">Naslovna</a><span>/</span><a href="/#usluge">Usluge</a><span>/</span><span aria-current="page">{title}</span></nav>
       <div>
         <p class="phero-intro">{intro}</p>
-        <h1 class="ptitle">{title}</h1>
+        <h1 class="ptitle">{title.replace('Implantologija', 'Implanto­logija').replace('Konzervativa', 'Konzer­vativa')}</h1>
       </div>
     </div>
     <div class="phero-r" style={`--pos:${heroPos}`}><Img name={heroImg} alt={`${title} — ordinacija Dental Haring, Osijek`} sizes="(max-width: 991px) 100vw, 50vw" eager /><span class="phero-tag">Dental Haring</span></div>
@@ -39,7 +39,7 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
     <div class="side"><Btn href="/ugovori-termin" variant="light">Ugovori termin</Btn></div>
   </section>
 
-  <section class="sec sec-lines" aria-labelledby="info-h">
+  <section class="sec" aria-labelledby="info-h">
     <div class="info">
       <div class="info-side">
         <div class="label reveal-label">Informacije</div>

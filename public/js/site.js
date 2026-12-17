@@ -124,13 +124,59 @@
   }
 
   /* ---------- lines: draw in when they enter the viewport ---------- */
-  const lineEls = $$('.rule, .draw, .about, .rev, .cta, .sec-lines');
-  const markIn = el => el.classList.add(el.matches('.rule, .draw') ? 'in' : 'lines-in');
+  const lineEls = $$('.rule, .draw');
+  const markIn = el => el.classList.add('in');
   if (reduce || !('IntersectionObserver' in window)) lineEls.forEach(markIn);
   else {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { markIn(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
     lineEls.forEach(el => io.observe(el));
   }
+
+  /* ---------- gallery: draggable carousel with arrows and dots (no scroll hijacking) ---------- */
+  $$('.gal').forEach(gal => {
+    const track = $('.gal-track', gal), figs = $$('figure', track), dotsEl = $('.gal-dots', gal);
+    const prev = $('.gal-nav .prev', gal), next = $('.gal-nav .next', gal);
+    const step = () => figs.length > 1 ? figs[1].offsetLeft - figs[0].offsetLeft : track.clientWidth;
+    const maxIndex = () => Math.max(0, Math.round((track.scrollWidth - track.clientWidth) / step()));
+    const current = () => Math.min(maxIndex(), Math.round(track.scrollLeft / step()));
+    const go = i => track.scrollTo({ left: Math.max(0, Math.min(maxIndex(), i)) * step(), behavior: reduce ? 'auto' : 'smooth' });
+    const buildDots = () => {
+      dotsEl.innerHTML = '';
+      for (let i = 0; i <= maxIndex(); i++) {
+        const b = document.createElement('button');
+        b.setAttribute('aria-label', 'Slika ' + (i + 1)); b.onclick = () => go(i); dotsEl.append(b);
+      }
+      update();
+    };
+    const update = () => {
+      const c = current();
+      $$('button', dotsEl).forEach((d, i) => d.setAttribute('aria-current', i === c ? 'true' : 'false'));
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 4;
+    };
+    prev.onclick = () => go(current() - 1);
+    next.onclick = () => go(current() + 1);
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); } });
+    // mouse drag (touch uses native swipe)
+    let down = null;
+    track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = { x: e.clientX, left: track.scrollLeft, moved: false }; track.setPointerCapture(e.pointerId); });
+    track.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - down.x;
+      if (Math.abs(dx) > 3) { down.moved = true; track.classList.add('dragging'); }
+      track.scrollLeft = down.left - dx;
+    });
+    const end = () => {
+      if (!down) return;
+      const moved = down.moved, dir = Math.sign(down.left - track.scrollLeft);
+      down = null; track.classList.remove('dragging');
+      if (moved) { const exact = track.scrollLeft / step(); go(dir > 0 ? Math.floor(exact) : dir < 0 ? Math.ceil(exact) : Math.round(exact)); }
+    };
+    track.addEventListener('pointerup', end); track.addEventListener('pointercancel', end);
+    buildDots();
+    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(buildDots, 150); });
+  });
 
   /* ---------- accordions ---------- */
   $$('.acc-i').forEach(item => {
@@ -226,7 +272,7 @@
     const avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     el.style.fontSize = Math.floor(99 * avail / w * 100) / 100 + 'px'; // 1% safety margin
   };
-  const fits = $$('.wordmark');
+  const fits = $$('.wordmark, .f-word');
   const refit = () => fits.forEach(fit);
   refit();
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refit, 120); });
@@ -289,8 +335,7 @@
     // Inner page hero: title letters + image curtain
     const ptitle = $('.ptitle');
     if (ptitle) {
-      const chars = SplitText.create(ptitle, { type: 'words,chars', charsClass: 'ch' }).chars;
-      gsap.from(chars, { yPercent: 105, duration: 1.3, stagger: .03, ease: 'expo.out', delay: seen ? .4 : .1 });
+      gsap.from(ptitle, { clipPath: 'inset(0 0 100% 0)', y: 60, duration: 1.3, ease: 'expo.out', delay: seen ? .4 : .1 });
       gsap.from('.phero-r', { clipPath: 'inset(0 0 0 100%)', duration: 1.5, ease: 'expo.inOut', delay: seen ? .25 : 0 });
       gsap.from('.phero-r img', { scale: 1.2, duration: 2, ease: 'expo.out', delay: seen ? .35 : .1 });
       gsap.from('.crumbs, .phero-intro, .phero-tag', { y: 20, opacity: 0, duration: 1, stagger: .1, ease: 'expo.out', delay: seen ? .6 : .3 });
@@ -342,28 +387,15 @@
     });
     $$('.stats').forEach(s => gsap.from($$('.stat', s), { y: 40, opacity: 0, stagger: .12, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 92%' } }));
 
-    // Horizontal pinned galleries
-    $$('.gal').forEach(gal => {
-      const track = $('.gal-track', gal), figs = $$('figure', gal), ctr = $('.gal-i', gal), bar = $('.gal-bar i', gal);
-      const dist = () => Math.max(0, track.scrollWidth - innerWidth);
-      const tween = gsap.to(track, {
-        x: () => -dist(), ease: 'none',
-        scrollTrigger: {
-          trigger: gal, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
-          onUpdate: s => {
-            bar.style.transform = `scaleX(${s.progress})`;
-            if (ctr) ctr.textContent = String(Math.min(figs.length, 1 + Math.floor(s.progress * figs.length))).padStart(2, '0');
-          }
-        }
-      });
-      figs.forEach(f => gsap.to($('img', f), { scale: 1, ease: 'none', scrollTrigger: { trigger: f, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } }));
-    });
-
     initReviews(true);
 
     // CTA + footer
     $$('.cta-bg').forEach(bg => gsap.fromTo(bg, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: bg.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
-    gsap.from('.f-word span', { yPercent: 100, duration: 1.4, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.f-word', start: 'top 98%' } });
+    const fword = $('.f-word');
+    if (fword) {
+      const fchars = SplitText.create(fword, { type: 'chars', charsClass: 'ch' }).chars;
+      gsap.from(fchars, { yPercent: 105, duration: 1.3, stagger: .035, ease: 'expo.out', scrollTrigger: { trigger: fword, start: 'top 95%' } });
+    }
 
     // Desktop: cursor badge over cards
     if (desktop) {
