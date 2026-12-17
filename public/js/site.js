@@ -323,14 +323,29 @@
       let t0 = 0;
       if (loader && !seen) {
         gsap.set(hdr, { yPercent: -100 });
-        const lp = $('.loader-path'), len = lp.getTotalLength(), count = { v: 0 }, cEl = $('.loader .count');
-        gsap.set(lp, { strokeDasharray: len, strokeDashoffset: len });
-        intro.to(lp, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' }, 0)
-          .to(count, { v: 100, duration: 1.4, ease: 'power2.inOut', onUpdate: () => { cEl.textContent = Math.round(count.v); } }, 0)
-          .to(lp, { fill: '#b49f72', duration: .4 }, 1.1)
-          .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1.1 }, 1.6)
-          .to(hdr, { yPercent: 0, duration: 1, ease: 'expo.out', clearProps: 'transform' }, 2.6);
-        t0 = 2.05;
+        gsap.set(chars, { yPercent: 0 });
+        gsap.set(word, { opacity: 0 });
+        const pw = $('.pre-word', loader), pct = $('.pre-pct', loader);
+        // lay the loader word exactly over the hero wordmark, then move it to the centre
+        const r = word.getBoundingClientRect();
+        Object.assign(pw.style, { left: r.left + 'px', top: r.top + 'px', fontSize: getComputedStyle(word).fontSize });
+        const target = innerWidth * (innerWidth <= 760 ? .82 : .42), sc = target / r.width;
+        gsap.set(pw, { transformOrigin: '0 0', scale: sc, x: (innerWidth - target) / 2 - r.left, y: innerHeight / 2 - (r.height * sc) / 2 - r.top });
+        const pch = SplitText.create(pw, { type: 'chars', charsClass: 'pch', mask: 'chars' }).chars;
+        const cnt = { v: 0 };
+        intro.from('.pre-cap', { opacity: 0, duration: .5, ease: 'none' }, 0)
+          .from(pch, { yPercent: 110, duration: 1, stagger: .045, ease: 'expo.out' }, .1)
+          .to(cnt, { v: 100, duration: 1.7, ease: 'power2.inOut', onUpdate: () => { pct.textContent = String(Math.round(cnt.v)).padStart(3, '0'); } }, 0)
+          .to('.pre-cap', { opacity: 0, duration: .3, ease: 'none' }, 1.75)
+          .to('.pre-shut-l', { xPercent: -100, duration: 1, ease: 'expo.inOut' }, 1.8)
+          .to('.pre-shut-r', { xPercent: 100, duration: 1, ease: 'expo.inOut' }, 1.8)
+          .to(pw, { x: 0, y: 0, scale: 1, duration: 1.15, ease: 'expo.inOut' }, 2)
+          .set(word, { opacity: 1 }, 3.15).set(pw, { opacity: 0 }, 3.15)
+          .to(hdr, { yPercent: 0, duration: 1, ease: 'expo.out', clearProps: 'transform' }, 2.8);
+        t0 = 1.75;
+        // any input skips the intro
+        const skip = () => { intro.progress(1); ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(e => removeEventListener(e, skip, true)); };
+        ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(e => addEventListener(e, skip, { capture: true, passive: true }));
       } else {
         revealPage();
         t0 = seen ? .35 : 0;
@@ -400,17 +415,83 @@
     $$('.feat').forEach(f => gsap.from($$('li', f), { '--s': 0, opacity: 0, x: -10, duration: 1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: f, start: 'top 88%' } }));
     $$('.edu, .acc, .svc-rows').forEach(f => gsap.from(f.children, { y: 24, opacity: 0, duration: 1, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: f, start: 'top 88%' } }));
     $$('[data-count]').forEach(el => {
-      const end = +el.dataset.count, o = { v: 0 };
-      el.textContent = '0';
+      const end = +el.dataset.count, from = +(el.dataset.from || 0), o = { v: from };
+      el.textContent = String(from);
       gsap.to(o, { v: end, duration: 2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' }, onUpdate: () => { el.textContent = Math.round(o.v); } });
     });
     $$('.stats').forEach(s => gsap.from($$('.stat', s), { y: 40, opacity: 0, stagger: .12, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 92%' } }));
 
     initReviews(true);
 
-    // Homepage: inline photos open up inside the statement; service photos wipe in
-    $$('.th-stmt').forEach(st => gsap.from($$('.th-pill', st), { width: 0, marginLeft: 0, marginRight: 0, duration: 1.4, stagger: .15, ease: 'expo.inOut', scrollTrigger: { trigger: st, start: 'top 80%' } }));
-    $$('.th-svc .th-ph').forEach((p, i) => gsap.from(p, { clipPath: 'inset(100% 0 0 0)', duration: 1.4, delay: (i % 3) * .12, ease: 'expo.inOut', scrollTrigger: { trigger: p, start: 'top 90%' } }));
+    /* ---------- Homepage motion ---------- */
+    const thHero = $('.th-hero');
+    if (thHero) {
+      // hero: copy fades away, photo slowly zooms as you scroll past
+      gsap.to('.th-hfade', { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: thHero, start: 'top top', end: '55% top', scrub: true } });
+      gsap.to('.th-hero-img', { scale: 1.16, yPercent: 14, ease: 'none', scrollTrigger: { trigger: thHero, start: 'top top', end: 'bottom top', scrub: true } });
+    }
+    // small photos inside the statement open from the centre
+    $$('.th-stmt').forEach(st => gsap.from($$('.th-pill', st), { clipPath: 'inset(0% 50% 0% 50% round 999px)', duration: 1.3, stagger: .15, ease: 'expo.inOut', scrollTrigger: { trigger: st, start: 'top 75%' } }));
+    // pinned statement: the second photo grows to fill the screen (desktop)
+    const pin = $('.th-pin');
+    if (pin && matchMedia('(min-width: 992px)').matches) {
+      const inner = $('.th-pin-in', pin), layer = $('.th-layer', pin), px = $('.th-pill-x', pin), over = $('.th-layer-over', pin);
+      const clip = () => {
+        const a = inner.getBoundingClientRect(), b = px.getBoundingClientRect();
+        return `inset(${b.top - a.top}px ${a.right - b.right}px ${a.bottom - b.bottom}px ${b.left - a.left}px round ${b.height / 2}px)`;
+      };
+      pin.classList.add('is-pinned');
+      const tl = gsap.timeline({ scrollTrigger: { trigger: pin, start: 'top top', end: '+=200%', pin: true, scrub: .8, invalidateOnRefresh: true } });
+      tl.set(layer, { visibility: 'visible' }, .3)
+        .fromTo(layer, { clipPath: clip }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 1, ease: 'power3.inOut', immediateRender: false }, .3)
+        .fromTo($('img', layer), { scale: 1.3 }, { scale: 1, duration: 1, ease: 'power3.inOut', immediateRender: false }, .3)
+        .from(over.children, { y: 50, opacity: 0, stagger: .08, duration: .45, ease: 'power2.out' }, 1.05)
+        .to({}, { duration: .5 });
+    }
+    // photos wipe up from the bottom while settling
+    $$('.rv-img').forEach(p => {
+      const t = gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 90%' } });
+      t.from(p, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' }).from($('img', p), { scale: 1.25, duration: 1.9, ease: 'expo.out' }, '<.1');
+    });
+    // copy rises out of a soft blur
+    $$('.rv').forEach(el => {
+      const sib = el.parentElement ? [...el.parentElement.children].filter(c => c.classList.contains('rv')).indexOf(el) : 0;
+      gsap.from(el, { y: 26, opacity: 0, filter: 'blur(6px)', duration: 1.1, delay: Math.max(0, sib) * .07, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
+    });
+    // section labels unscramble as they come in; links scramble on hover
+    const glyphs = 'ABCDEFGHIJKLMNOPRSTUVZ0123456789';
+    const scramble = el => {
+      if (el._scr) return; el._scr = true;
+      const fin = el.textContent, n = fin.length; let f = 0; const total = 20;
+      const tick = () => {
+        f++; const pr = f / total;
+        el.textContent = [...fin].map((c, i) => (/[\s·/.,→–-]/.test(c) || i / n < pr) ? c : glyphs[Math.random() * glyphs.length | 0]).join('');
+        if (f < total) requestAnimationFrame(tick); else { el.textContent = fin; el._scr = false; }
+      };
+      tick();
+    };
+    $$('.scr').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 94%', once: true, onEnter: () => scramble(el) }));
+    if (desktop) $$('.th-ll').forEach(el => el.addEventListener('mouseenter', () => scramble(el)));
+    // sections tilt slightly as they enter and leave the screen
+    if (matchMedia('(min-width: 992px) and (pointer: fine)').matches) {
+      const tilts = $$('.th-tilt').map(el => ({ el, bg: getComputedStyle(el).backgroundColor }));
+      const ez = t => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, t)))) / 2;
+      let raf = 0;
+      const run = () => {
+        raf = 0; const vh = innerHeight;
+        tilts.forEach(({ el, bg }) => {
+          const r = el.getBoundingClientRect();
+          const a = r.top > 0 ? ez(r.top / vh) : 0, b = r.bottom < vh ? ez(1 - r.bottom / vh) : 0;
+          if (r.bottom < 0 || r.top > vh || (a < .002 && b < .002)) { el.style.transform = el.style.boxShadow = ''; return; }
+          const enter = a >= b, k = enter ? a : b;
+          el.style.transformOrigin = enter ? '50% 0' : '50% 100%';
+          el.style.transform = `perspective(1800px) rotateX(${((enter ? -1 : 1) * 3.5 * k).toFixed(3)}deg) scale(${(1 - .01 * k).toFixed(4)})`;
+          el.style.boxShadow = `-160px 0 0 ${bg}, 160px 0 0 ${bg}`;
+        });
+      };
+      addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true });
+      run();
+    }
 
     // CTA + footer
     $$('.cta-bg').forEach(bg => gsap.fromTo(bg, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: bg.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));

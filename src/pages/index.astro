@@ -2,15 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 import Img from '../components/Img.astro';
 import Btn from '../components/Btn.astro';
-import Arrow from '../components/Arrow.astro';
 import { services, reviews, site } from '../data/site';
 import { webpage, person } from '../lib/schema';
 
 const title = 'Stomatolog Osijek — Dental Haring | Implantati, krunice, ljuskice';
 const description = 'Dental Haring, stomatološka ordinacija u Osijeku (Vukovarska 31). Zubni implantati Neodent, krunice, ljuskice i ispuni. 25+ godina iskustva, doživotno jamstvo.';
-const total = '05';
-// staggered service columns: image ratio per column (offsets are in CSS)
-const ratios = ['4 / 5', '1 / 1', '3 / 4'];
+const total = '06';
+const ratios = ['4 / 5', '1 / 1', '3 / 4'];   // staggered service photos
 const maps = 'https://www.google.com/maps/search/?api=1&query=Dental+Haring+Vukovarska+31+Osijek';
 ---
 <Layout {title} {description} page="home" cta={false} preload="/images/hero-image-p-1600.webp"
@@ -18,13 +16,13 @@ const maps = 'https://www.google.com/maps/search/?api=1&query=Dental+Haring+Vuko
 
   <!-- HERO -->
   <section class="th-hero" aria-label="Dental Haring">
-    <div class="hero-media th-fill" style="--pos:50% 78%">
+    <div class="hero-media th-fill th-hero-img" style="--pos:50% 78%">
       <Img name="hero-image" alt="Čekaonica ordinacije Dental Haring u Osijeku" eager sizes="100vw" />
     </div>
     <div class="th-shade" aria-hidden="true"></div>
     <div class="th-axis th-axis-light" aria-hidden="true"></div>
 
-    <div class="th-grid th-hero-top">
+    <div class="th-grid th-hero-top th-hfade">
       <p class="th-tag th-c1-5"><span class="hl-m"><span class="hl">Arhitektura</span></span><span class="hl-m"><span class="hl">osmijeha.</span></span></p>
       <div class="th-c6-10 th-hero-intro th-in-hero">
         <p class="th-body-l">Dajte nam svoje povjerenje i mi ćemo Vam dati potpuno novi osmijeh.</p>
@@ -32,7 +30,7 @@ const maps = 'https://www.google.com/maps/search/?api=1&query=Dental+Haring+Vuko
       </div>
     </div>
 
-    <div class="th-grid th-label th-hero-meta th-in-hero">
+    <div class="th-grid th-label th-hero-meta th-in-hero th-hfade">
       <span class="th-c1-4">Est. 2012<br /><span class="th-t2">25+ godina iskustva</span></span>
       <span class="th-c4-6">Vukovarska 31<br /><span class="th-t2">31000 Osijek</span></span>
       <span class="th-c6-10 th-row">{services.map(s => <a class="th-u" href={`/${s.slug}`}>{s.title}</a>)}</span>
@@ -42,26 +40,34 @@ const maps = 'https://www.google.com/maps/search/?api=1&query=Dental+Haring+Vuko
     <h1 class="wordmark th-word">Dental Haring</h1>
   </section>
 
-  <!-- 01 O NAMA -->
-  <section class="th-sec th-paper" id="o-nama" aria-labelledby="about-h">
-    <div class="th-axis th-axis-tan" aria-hidden="true"></div>
-    <div class="th-head th-label"><h2 id="about-h">01 / {total} · O nama</h2><span>NajDoktor</span></div>
-    <p class="th-display th-stmt">Vaše dentalno zdravlje <span class="th-pill"><Img name="5p2a5787" alt="" sizes="240px" max={800} /></span> u rukama je stručnjaka. Naš cilj je Vaš savršeni <span class="th-pill"><Img name="5p2a5918" alt="" sizes="240px" max={800} /></span> osmijeh.</p>
-    <div class="th-grid th-foot">
-      <div class="th-c1-13 th-rule" aria-hidden="true"></div>
-      <span class="th-c1-4 th-label">NajDoktor<br /><span class="th-t4">Izbor pacijenata</span></span>
-      <div class="th-c6-10 th-stack fade-up">
-        <p class="th-body-l">Naša misija je vratiti Vam samopouzdanje i stvoriti dugotrajno povjerenje uz individualan pristup.</p>
-        <p class="th-t4">Za izvrsnost i posvećenost pacijentima, doktoru Haringu već nekoliko puta dodijeljena je titula NajDoktora, te je prema izboru pacijenata proglašen jednim od najboljih stomatologa u Osijeku.</p>
+  <!-- 01 O NAMA — pinned statement; the second photo opens to full screen -->
+  <section class="th-pin th-paper" id="o-nama" aria-labelledby="about-h">
+    <div class="th-pin-in">
+      <div class="th-axis th-axis-tan" aria-hidden="true"></div>
+      <div class="th-head th-label"><h2 id="about-h"><span class="scr">01 / {total} · O nama</span></h2><span class="scr">NajDoktor</span></div>
+      <p class="th-display th-stmt">Vaše dentalno zdravlje <span class="th-pill"><Img name="5p2a5787" alt="" sizes="240px" max={800} /></span> u rukama je stručnjaka. Naš cilj je Vaš savršeni <span class="th-pill th-pill-x"><Img name="5p2a5918" alt="" sizes="240px" max={800} /></span> osmijeh.</p>
+      <div class="th-grid th-foot">
+        <div class="th-c1-13 th-rule" aria-hidden="true"></div>
+        <span class="th-c1-4 th-label">NajDoktor<br /><span class="th-t4">Izbor pacijenata</span></span>
+        <p class="th-c6-10 th-t4 rv">Za izvrsnost i posvećenost pacijentima, doktoru Haringu već nekoliko puta dodijeljena je titula NajDoktora, te je prema izboru pacijenata proglašen jednim od najboljih stomatologa u Osijeku.</p>
+        <a class="th-c11-13 th-label th-ll th-end" href="/o-nama">Više o nama →</a>
       </div>
-      <a class="th-c11-13 th-label th-ll th-end" href="/o-nama">Više o nama →</a>
+
+      <div class="th-layer" aria-labelledby="mis-h">
+        <Img name="5p2a5918" alt="Ordinacija Dental Haring u Osijeku" sizes="100vw" />
+        <div class="th-layer-over">
+          <div class="th-label th-split"><span>Ordinacija · Osijek</span><span>Naša misija</span></div>
+          <p class="th-display th-layer-t" id="mis-h">Vratiti Vam samopouzdanje. <span class="th-t2">Stvoriti dugotrajno povjerenje.</span></p>
+          <div class="th-label th-split"><span>Individualan pristup · Stručnost · Povjerenje</span><span>Više od 25 godina iskustva</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- 02 USLUGE -->
-  <section class="th-sec th-ink" id="usluge" aria-labelledby="svc-h">
+  <section class="th-sec th-ink th-tilt" id="usluge" aria-labelledby="svc-h">
     <div class="th-axis th-axis-dim" aria-hidden="true"></div>
-    <div class="th-head th-label"><span>02 / {total} · Usluge</span><span>03 područja</span></div>
+    <div class="th-head th-label"><span class="scr">02 / {total} · Usluge</span><span class="scr">03 područja</span></div>
     <div class="th-grid th-mt">
       <h2 class="th-c1-6 th-h split" id="svc-h">Stomatološke <br />i estetske usluge</h2>
       <a class="th-c11-13 th-label th-ll th-end" href="/ugovori-termin">Ugovori termin →</a>
@@ -69,49 +75,44 @@ const maps = 'https://www.google.com/maps/search/?api=1&query=Dental+Haring+Vuko
     <div class="th-svc">
       {services.map((s, i) => (
         <a class="th-svc-i" href={`/${s.slug}`} data-cursor="Pogledaj">
-          <span class="th-ph" style={`aspect-ratio:${ratios[i]}`}><Img name={s.img} alt={`${s.title} — Dental Haring Osijek`} sizes="(max-width: 767px) 100vw, 33vw" /></span>
-          <span class="th-label th-t3">{s.num}</span>
-          <h3 class="th-h3">{s.title}</h3>
-          <p class="th-t2">{s.teaser}</p>
-          <span class="th-label th-ll th-more">Saznajte više →</span>
+          <span class="th-ph rv-img" style={`aspect-ratio:${ratios[i]}`}><Img name={s.img} alt={`${s.title} — Dental Haring Osijek`} sizes="(max-width: 767px) 100vw, 33vw" /></span>
+          <span class="th-label th-t3 rv">{s.num}</span>
+          <h3 class="th-h3 rv">{s.title}</h3>
+          <p class="th-t2 rv">{s.teaser}</p>
+          <span class="th-label th-ll th-more rv">Saznajte više →</span>
         </a>
       ))}
     </div>
   </section>
 
   <!-- 03 ORDINACIJA -->
-  <section class="th-sec th-paper th-ruled" id="ordinacija" aria-labelledby="clinic-h">
+  <section class="th-sec th-paper th-ruled th-tilt" id="ordinacija" aria-labelledby="clinic-h">
     <div class="th-axis th-axis-tan" aria-hidden="true"></div>
-    <div class="th-head th-label"><span>03 / {total} · Ordinacija</span><span>Vukovarska 31</span></div>
+    <div class="th-head th-label"><span class="scr">03 / {total} · Ordinacija</span><span class="scr">Vukovarska 31</span></div>
     <div class="th-grid th-mt">
       <div class="th-c1-5 th-stack-lg">
         <h2 class="th-h split" id="clinic-h">Uklanjamo neugodnost učestalih posjeta.</h2>
-        <p class="th-body-l th-t4 fade-up">Operacijska dvorana u našoj klinici opremljena je najsuvremenijom opremom kao i modernim aparatima za anesteziju.</p>
+        <p class="th-body-l th-t4 rv">Operacijska dvorana u našoj klinici opremljena je najsuvremenijom opremom kao i modernim aparatima za anesteziju.</p>
       </div>
-      <div class="th-c6-10 th-rows">
-        <div class="th-rowi"><span class="th-label th-t5">01</span><span>Bez ponavljanih injekcija ili privremenih rješenja.</span></div>
-        <div class="th-rowi"><span class="th-label th-t5">02</span><span>Osoblje s više od 25 godina iskustva</span></div>
-        <div class="th-rowi"><span class="th-label th-t5">03</span><span>Najkvalitetnija i najsuvremenija tehnologija</span></div>
-        <dl class="th-stats">
-          <div class="th-rowi"><dd class="th-num-m"><span data-count="25">25</span>+</dd><dt class="th-label">Godina iskustva</dt></div>
-          <div class="th-rowi"><dd class="th-num-m"><span data-count="1">1</span>K+</dd><dt class="th-label">Uspješnih zahvata</dt></div>
-          <div class="th-rowi th-big"><dd class="th-num-xl"><span data-count="5">5</span>K+</dd><dt class="th-label">Zadovoljnih pacijenata</dt></div>
-        </dl>
-      </div>
+      <ol class="th-c6-10 th-rows">
+        <li class="th-rowi rv"><span class="th-num-m">01</span><span>Bez ponavljanih injekcija ili privremenih rješenja.</span></li>
+        <li class="th-rowi rv"><span class="th-num-m">02</span><span>Osoblje s više od 25 godina iskustva</span></li>
+        <li class="th-rowi rv"><span class="th-num-m">03</span><span>Najkvalitetnija i najsuvremenija tehnologija</span></li>
+      </ol>
       <figure class="th-c10-13 th-fig">
-        <span class="th-ph"><Img name="home-image-3" class="par" alt="Operacijska dvorana ordinacije Dental Haring" sizes="(max-width: 767px) 100vw, 25vw" /></span>
-        <figcaption class="th-label th-cap"><span>Operacijska dvorana</span><span>Osijek</span></figcaption>
+        <span class="th-ph rv-img"><Img name="home-image-3" alt="Operacijska dvorana ordinacije Dental Haring" sizes="(max-width: 767px) 100vw, 25vw" /></span>
+        <figcaption class="th-label th-cap rv"><span>Operacijska dvorana</span><span>Osijek</span></figcaption>
       </figure>
     </div>
   </section>
 
   <!-- 04 RECENZIJE -->
-  <section class="th-sec th-paper th-ruled" id="recenzije" aria-labelledby="rev-h">
+  <section class="th-sec th-paper th-ruled th-tilt" id="recenzije" aria-labelledby="rev-h">
     <div class="th-axis th-axis-tan" aria-hidden="true"></div>
-    <div class="th-head th-label"><h2 id="rev-h">04 / {total} · Recenzije</h2><span class="th-rev-n">01–02 / {String(reviews.length).padStart(2, '0')}</span></div>
+    <div class="th-head th-label"><h2 id="rev-h"><span class="scr">04 / {total} · Recenzije</span></h2><span class="th-rev-n">01–02 / {String(reviews.length).padStart(2, '0')}</span></div>
     <div class="th-grid th-mt th-rev" aria-live="polite">
       {reviews.map((r, i) => (
-        <blockquote class={`th-q ${i % 2 ? 'th-c6-11' : 'th-c1-5'}`} data-pair={Math.floor(i / 2)} hidden={i > 1}>
+        <blockquote class={`th-q ${i % 2 ? 'th-c6-11' : 'th-c1-5'}`} hidden={i > 1}>
           <p>“{r.text}”</p>
           <footer class="th-label th-t4">{r.who}</footer>
         </blockquote>
@@ -123,21 +124,33 @@ const maps = 'https://www.google.com/maps/search/?api=1&query=Dental+Haring+Vuko
     </div>
   </section>
 
-  <!-- 05 TERMIN -->
+  <!-- 05 U BROJKAMA -->
+  <section class="th-sec th-ink th-tilt th-nums" aria-labelledby="num-h">
+    <div class="th-axis th-axis-dim" aria-hidden="true"></div>
+    <div class="th-head th-label"><h2 id="num-h"><span class="scr">05 / {total} · U brojkama</span></h2><span class="scr">Od 2012.</span></div>
+    <dl class="th-stats4">
+      <div class="rv"><dd class="th-num-xl"><span data-count="25">25</span>+</dd><dt class="th-label">Godina iskustva</dt></div>
+      <div class="rv"><dd class="th-num-xl"><span data-count="1">1</span>K+</dd><dt class="th-label">Uspješnih zahvata</dt></div>
+      <div class="rv"><dd class="th-num-xl"><span data-count="5">5</span>K+</dd><dt class="th-label">Zadovoljnih pacijenata</dt></div>
+      <div class="rv"><dd class="th-num-xl"><span data-count="2012" data-from="1990">2012</span></dd><dt class="th-label">Godina osnutka</dt></div>
+    </dl>
+  </section>
+
+  <!-- 06 TERMIN -->
   <section class="th-cta" id="termin" aria-labelledby="cta-h">
     <div class="cta-bg th-fill" aria-hidden="true"><Img name="footer" alt="" sizes="100vw" /></div>
     <div class="th-shade th-shade-cta" aria-hidden="true"></div>
     <div class="th-axis th-axis-light" aria-hidden="true"></div>
-    <div class="th-head th-label"><span>05 / {total} · Termin</span><span>Vukovarska 31, Osijek</span></div>
+    <div class="th-head th-label"><span class="scr">06 / {total} · Termin</span><span class="scr">Vukovarska 31, Osijek</span></div>
     <div class="th-grid th-cta-in">
       <h2 class="th-c6-13 th-h th-cta-h split" id="cta-h">Ugovori termin, <br />započni transformaciju.</h2>
       <div class="th-c6-13 th-stack th-cta-b">
-        <p class="th-body-l fade-up">Dajte nam svoje povjerenje i mi ćemo Vam dati potpuno novi osmijeh.</p>
-        <div class="th-btns fade-up">
+        <p class="th-body-l rv">Dajte nam svoje povjerenje i mi ćemo Vam dati potpuno novi osmijeh.</p>
+        <div class="th-btns rv">
           <Btn href="/ugovori-termin" variant="gold">Ugovori termin</Btn>
           <Btn href={site.phoneHref} variant="light">Nazovi nas</Btn>
         </div>
-        <address class="th-grid3 th-label fade-up">
+        <address class="th-grid3 th-label rv">
           <span>Adresa<br /><a class="th-t2" href={maps} rel="noopener">Vukovarska 31, Osijek</a></span>
           <span>Telefon<br /><a class="th-t2" href={site.phoneHref}>{site.phone}</a></span>
           <span>E-mail<br /><a class="th-t2" href={`mailto:${site.email}`}>{site.email}</a></span>
