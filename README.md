@@ -23,5 +23,5 @@ same layout and text, fixed bugs, full SEO, and motion added.
 
 ## Before launch
 - Legal pages (privatnost, kolačići, uvjeti) have no text in the export: they are `noindex` until text is added.
-- Opening hours in the structured data come from the door sign in gallery photo 9 — confirm they are current.
+- Opening hours (Mon/Wed/Fri 07:00–14:30, Tue/Thu 13:00–20:30) are in the structured data; confirmed current by the clinic. Use the same hours in Google Business Profile.
 - In `src/public/api/send.php` set `TO_EMAIL` / `FROM_EMAIL` and create the mailbox on SiteGround.
