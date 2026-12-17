@@ -124,7 +124,7 @@
   }
 
   /* ---------- lines: draw in when they enter the viewport ---------- */
-  const lineEls = $$('.rule, .draw');
+  const lineEls = $$('.rule, .draw, .th-axis, .th-rule');
   const markIn = el => el.classList.add('in');
   if (reduce || !('IntersectionObserver' in window)) lineEls.forEach(markIn);
   else {
@@ -277,6 +277,25 @@
   refit();
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refit, 120); });
 
+  /* ---------- homepage reviews: two at a time (one on phones) ---------- */
+  const thq = $$('.th-q');
+  if (thq.length) {
+    const mq = matchMedia('(max-width: 767px)'), n = $('.th-rev-n'), tot = String(thq.length).padStart(2, '0');
+    const pad = v => String(v).padStart(2, '0');
+    let at = 0;
+    const show = i => {
+      const step = mq.matches ? 1 : 2;
+      at = ((i % thq.length) + thq.length) % thq.length; at -= at % step;
+      thq.forEach((q, k) => { q.hidden = !(k >= at && k < at + step); q.classList.toggle('th-c1-5', k === at); q.classList.toggle('th-c6-11', k !== at); });
+      if (n) n.textContent = (step === 2 ? `${pad(at + 1)}–${pad(Math.min(at + 2, thq.length))}` : pad(at + 1)) + ' / ' + tot;
+      if (hasGsap && !reduce) gsap.from(thq.filter(q => !q.hidden), { y: 24, opacity: 0, duration: .9, stagger: .08, ease: 'expo.out' });
+    };
+    $('.th-rnext').onclick = () => show(at + (mq.matches ? 1 : 2));
+    $('.th-rprev').onclick = () => show(at - (mq.matches ? 1 : 2));
+    mq.addEventListener('change', () => show(at));
+    if (mq.matches) show(0);
+  }
+
   if (!hasGsap || reduce) {
     initReviews(false);
     $$('.loader').forEach(l => l.remove());
@@ -320,9 +339,9 @@
         .to('.hero-media img', { scale: 1, duration: 1.8, ease: 'expo.out' }, t0 + .15)
         .to(leads.length ? leads : {}, { yPercent: 0, duration: 1, stagger: .1, ease: 'expo.out' }, t0 + .45)
         .to('.est i', { scaleX: 1, duration: 1 }, t0 + .45)
-        .from('.scroll-hint', { opacity: 0, duration: .9, ease: 'expo.out' }, t0 + .9)
+        .from('.scroll-hint, .th-in-hero', { opacity: 0, y: 16, duration: 1, stagger: .1, ease: 'expo.out' }, t0 + .7)
         .add(() => loader && loader.remove());
-      gsap.to(word, { yPercent: 30, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=600', scrub: true } });
+      gsap.to(word, { yPercent: 30, opacity: .2, ease: 'none', scrollTrigger: { trigger: word.closest('section'), start: 'top top', end: '+=600', scrub: true } });
     } else {
       revealPage();
     }
@@ -388,6 +407,10 @@
     $$('.stats').forEach(s => gsap.from($$('.stat', s), { y: 40, opacity: 0, stagger: .12, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 92%' } }));
 
     initReviews(true);
+
+    // Homepage: inline photos open up inside the statement; service photos wipe in
+    $$('.th-stmt').forEach(st => gsap.from($$('.th-pill', st), { width: 0, marginLeft: 0, marginRight: 0, duration: 1.4, stagger: .15, ease: 'expo.inOut', scrollTrigger: { trigger: st, start: 'top 80%' } }));
+    $$('.th-svc .th-ph').forEach((p, i) => gsap.from(p, { clipPath: 'inset(100% 0 0 0)', duration: 1.4, delay: (i % 3) * .12, ease: 'expo.inOut', scrollTrigger: { trigger: p, start: 'top 90%' } }));
 
     // CTA + footer
     $$('.cta-bg').forEach(bg => gsap.fromTo(bg, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: bg.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
