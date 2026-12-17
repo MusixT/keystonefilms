@@ -25,7 +25,7 @@
   --line-light:rgba(251,248,246,.15);
   --error:#b5523b;
 
-  /* Type — headlines Overused Grotesk, body Switzer (-2% tracking) */
+  /* Type — headlines Overused Grotesk, body Switzer (-2px tracking) */
   --font-display:"Overused",system-ui,sans-serif;
   --font-body:"Switzer",system-ui,sans-serif;
   --fs-foot:.9375rem;                      /* 15 — footer links (subtle) */
@@ -61,7 +61,7 @@ html{-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:-.02em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--fs-body);line-height:var(--lh-body);letter-spacing:-2px;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
