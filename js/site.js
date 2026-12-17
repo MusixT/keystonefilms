@@ -67,9 +67,15 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // Usluge panel: opens on hover/click; closes only after the pointer has been outside
+  // both the button and the panel for a moment, so a diagonal move into the panel never closes it.
   const dd = $('.dd'), ddBtn = $('.dd > button');
-  ddBtn.addEventListener('click', () => { const o = dd.classList.toggle('open'); ddBtn.setAttribute('aria-expanded', o); });
-  document.addEventListener('click', e => { if (!dd.contains(e.target)) { dd.classList.remove('open'); ddBtn.setAttribute('aria-expanded', 'false'); } });
+  let ddTimer;
+  const setDd = o => { clearTimeout(ddTimer); dd.classList.toggle('open', o); ddBtn.setAttribute('aria-expanded', o); };
+  dd.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setDd(true); });
+  dd.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(ddTimer); ddTimer = setTimeout(() => setDd(false), 320); } });
+  ddBtn.addEventListener('click', () => setDd(!dd.classList.contains('open')));
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) setDd(false); });
 
   const burger = $('.burger'), mnav = $('.mnav');
   function closeMenu() {
