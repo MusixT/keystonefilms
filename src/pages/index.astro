@@ -4,7 +4,6 @@ import Img from '../components/Img.astro';
 import Btn from '../components/Btn.astro';
 import Arrow from '../components/Arrow.astro';
 import Reviews from '../components/Reviews.astro';
-import Gallery from '../components/Gallery.astro';
 import { services } from '../data/site';
 import { webpage, person } from '../lib/schema';
 
@@ -19,13 +18,9 @@ const description = 'Dental Haring, stomatološka ordinacija u Osijeku (Vukovars
       <p><span class="line-mask"><span class="hl">Stomatološka ordinacija u Osijeku.</span></span><span class="line-mask"><span class="hl muted">Protetika, implantologija i konzervativa.</span></span></p>
     </div>
     <h1 class="wordmark">Dental Haring</h1>
-    <div class="hero-media">
+    <div class="hero-media" style="--pos:50% 78%">
       <Img name="hero-image" alt="Čekaonica ordinacije Dental Haring u Osijeku" eager sizes="100vw" />
       <div class="scroll-hint" aria-hidden="true"><i></i>Scroll</div>
-      <a href="/ugovori-termin" class="hero-badge" aria-label="Ugovori termin">
-        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs><text font-size="9.4" letter-spacing="2.6" fill="currentColor"><textPath href="#circ">UGOVORI TERMIN · NOVI OSMIJEH · </textPath></text></svg>
-        <span class="core"><Arrow /></span>
-      </a>
     </div>
   </section>
 
@@ -58,7 +53,8 @@ const description = 'Dental Haring, stomatološka ordinacija u Osijeku (Vukovars
     </div>
   </section>
 
-  <section class="clinic bt" id="ordinacija" aria-labelledby="clinic-h">
+  <div class="rule" aria-hidden="true"></div>
+  <section class="clinic" id="ordinacija" aria-labelledby="clinic-h">
     <div class="sec-head">
       <div><div class="label reveal-label">Ordinacija</div></div>
       <h2 class="h2 split" id="clinic-h">Uklanjamo neugodnost <br />učestalih posjeta</h2>
@@ -82,15 +78,6 @@ const description = 'Dental Haring, stomatološka ordinacija u Osijeku (Vukovars
       <div class="stat"><dt>Zadovoljnih pacijenata</dt><dd class="n"><span data-count="5">5</span>K<sup>+</sup></dd></div>
     </dl>
   </section>
-
-  <Gallery id="galerija" label="Galerija" title="Naša <br>ordinacija" items={[
-    { img: '5p2a5918', caption: 'Operacijska dvorana' },
-    { img: '5p2a5927', caption: 'Ordinacija' },
-    { img: '5p2a5907', caption: 'Detalji interijera' },
-    { img: '5p2a5905', caption: 'Čekaonica' },
-    { img: '19', caption: 'Pogled u ordinaciju' },
-    { img: 'footer', caption: 'Čekaonica' },
-  ]} />
 
   <Reviews />
 </Layout>

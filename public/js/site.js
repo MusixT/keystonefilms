@@ -67,9 +67,15 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // Usluge panel: opens on hover/click; closes only after the pointer has been outside
+  // both the button and the panel for a moment, so a diagonal move into the panel never closes it.
   const dd = $('.dd'), ddBtn = $('.dd > button');
-  ddBtn.addEventListener('click', () => { const o = dd.classList.toggle('open'); ddBtn.setAttribute('aria-expanded', o); });
-  document.addEventListener('click', e => { if (!dd.contains(e.target)) { dd.classList.remove('open'); ddBtn.setAttribute('aria-expanded', 'false'); } });
+  let ddTimer;
+  const setDd = o => { clearTimeout(ddTimer); dd.classList.toggle('open', o); ddBtn.setAttribute('aria-expanded', o); };
+  dd.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setDd(true); });
+  dd.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(ddTimer); ddTimer = setTimeout(() => setDd(false), 320); } });
+  ddBtn.addEventListener('click', () => setDd(!dd.classList.contains('open')));
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) setDd(false); });
 
   const burger = $('.burger'), mnav = $('.mnav');
   function closeMenu() {
@@ -92,6 +98,36 @@
     } else lenis && lenis.start();
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { dd.classList.remove('open'); closeMenu(); } });
+
+  /* ---------- mobile menu: Usluge opens on tap ---------- */
+  $$('.has-sub').forEach(li => {
+    const t = $('.msub-t', li);
+    t.addEventListener('click', () => { const o = li.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+  });
+
+  /* ---------- green dot next to the phone only while the practice is open ---------- */
+  const tel = $('.tel');
+  if (tel) {
+    let hours = []; try { hours = JSON.parse(tel.dataset.hours || '[]'); } catch (e) {}
+    const dot = $('.open-dot', tel);
+    const check = () => {
+      if (!hours.length || !dot) return; // no hours configured: never show the dot
+      const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zagreb', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map(p => [p.type, p.value]));
+      const day = parts.weekday.slice(0, 2), mins = +parts.hour * 60 + +parts.minute;
+      const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + (m || 0); };
+      dot.hidden = !hours.some(h => h.days.includes(day) && mins >= toMin(h.opens) && mins < toMin(h.closes));
+    };
+    check(); setInterval(check, 60000);
+  }
+
+  /* ---------- lines: draw in when they enter the viewport ---------- */
+  const lineEls = $$('.rule, .draw, .about, .rev, .cta, .sec-lines');
+  const markIn = el => el.classList.add(el.matches('.rule, .draw') ? 'in' : 'lines-in');
+  if (reduce || !('IntersectionObserver' in window)) lineEls.forEach(markIn);
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { markIn(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    lineEls.forEach(el => io.observe(el));
+  }
 
   /* ---------- accordions ---------- */
   $$('.acc-i').forEach(item => {
@@ -187,7 +223,7 @@
     const avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     el.style.fontSize = Math.floor(99 * avail / w * 100) / 100 + 'px'; // 1% safety margin
   };
-  const fits = $$('.wordmark, .ptitle');
+  const fits = $$('.wordmark');
   const refit = () => fits.forEach(fit);
   refit();
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refit, 120); });
@@ -235,20 +271,22 @@
         .to('.hero-media img', { scale: 1, duration: 1.8, ease: 'expo.out' }, t0 + .15)
         .to(leads, { yPercent: 0, duration: 1, stagger: .1, ease: 'expo.out' }, t0 + .45)
         .to('.est i', { scaleX: 1, duration: 1 }, t0 + .45)
-        .from('.hero-badge, .scroll-hint', { opacity: 0, scale: .6, duration: .9, ease: 'back.out(2)' }, t0 + .9)
+        .from('.scroll-hint', { opacity: 0, duration: .9, ease: 'expo.out' }, t0 + .9)
         .add(() => loader && loader.remove());
       gsap.to(word, { yPercent: 30, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=600', scrub: true } });
     } else {
       revealPage();
     }
 
+    gsap.fromTo(hdr, { '--hl': 0 }, { '--hl': 1, duration: 1.6, ease: 'expo.inOut', delay: seen ? .3 : (loader ? 2.4 : .2) });
+
     // Full-width hero images: parallax only
-    $$('.hero-media').forEach(m => gsap.fromTo($('img', m), { yPercent: 0 }, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: m, start: 'top top', end: 'bottom top', scrub: true } }));
+    $$('.hero-media').forEach(m => gsap.fromTo($('img', m), { yPercent: 0 }, { yPercent: -5, ease: 'none', scrollTrigger: { trigger: m, start: 'top top', end: 'bottom top', scrub: true } }));
 
     // Inner page hero: title letters + image curtain
     const ptitle = $('.ptitle');
     if (ptitle) {
-      const chars = SplitText.create(ptitle, { type: 'chars', charsClass: 'ch' }).chars;
+      const chars = SplitText.create(ptitle, { type: 'words,chars', charsClass: 'ch' }).chars;
       gsap.from(chars, { yPercent: 105, duration: 1.3, stagger: .03, ease: 'expo.out', delay: seen ? .4 : .1 });
       gsap.from('.phero-r', { clipPath: 'inset(0 0 0 100%)', duration: 1.5, ease: 'expo.inOut', delay: seen ? .25 : 0 });
       gsap.from('.phero-r img', { scale: 1.2, duration: 2, ease: 'expo.out', delay: seen ? .35 : .1 });
@@ -258,7 +296,7 @@
     // About hero title
     if ($('.atitle')) {
       gsap.from('.atitle .ln > span', { yPercent: 105, duration: 1.3, stagger: .12, ease: 'expo.out', delay: seen ? .4 : .1 });
-      gsap.from('.ahero blockquote', { y: 30, opacity: 0, duration: 1.2, ease: 'expo.out', delay: seen ? .7 : .4 });
+      gsap.from('.ahero blockquote', { y: 30, opacity: 0, duration: 1.2, ease: 'expo.out', delay: seen ? .9 : .6 });
       gsap.from('.ahero .hero-media img', { scale: 1.1, duration: 1.8, ease: 'expo.out', delay: seen ? .5 : .2 });
     }
     const legalH = $('.legal h1, .err404 .n');

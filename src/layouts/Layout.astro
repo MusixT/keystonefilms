@@ -96,7 +96,7 @@ const ld = graph(dentist(), website(), ...schema);
         <a href="/kontakt" aria-current={page === 'kontakt' ? 'page' : undefined}>Kontakt</a>
       </nav>
       <div class="hdr-cta">
-        <a class="tel" href={site.phoneHref}><i></i>{site.phone}</a>
+        <a class="tel" href={site.phoneHref} data-hours={JSON.stringify(site.hours)}><i class="open-dot" hidden title="Ordinacija je trenutno otvorena"></i>{site.phone}</a>
         <Btn href="/ugovori-termin">Ugovori termin</Btn>
         <button class="burger" aria-label="Izbornik" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
       </div>
@@ -108,7 +108,17 @@ const ld = graph(dentist(), website(), ...schema);
       <ol>
         <li><a href="/"><small>01</small>Naslovna</a></li>
         <li><a href="/o-nama"><small>02</small>O nama</a></li>
-        <li><a href="/#usluge"><small>03</small>Usluge</a><div class="sub">{services.map(s => <a href={`/${s.slug}`}>{s.title}</a>)}</div></li>
+        <li class="has-sub">
+          <button class="msub-t" aria-expanded="false" aria-controls="msub"><small>03</small>Usluge<span class="pm" aria-hidden="true"></span></button>
+          <div class="msub" id="msub"><div><div class="msub-in">
+            {services.map(s => (
+              <a class="msub-card" href={`/${s.slug}`}>
+                <span class="ph"><Img name={s.img} sizes="33vw" max={500} /></span>
+                <span class="msub-name">{s.title}</span>
+              </a>
+            ))}
+          </div></div></div>
+        </li>
         <li><a href="/ugovori-termin"><small>04</small>Ugovori termin</a></li>
         <li><a href="/kontakt"><small>05</small>Kontakt</a></li>
       </ol>
