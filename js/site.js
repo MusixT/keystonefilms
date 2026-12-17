@@ -111,11 +111,14 @@
     let hours = []; try { hours = JSON.parse(tel.dataset.hours || '[]'); } catch (e) {}
     const dot = $('.open-dot', tel);
     const check = () => {
-      if (!hours.length || !dot) return; // no hours configured: never show the dot
+      if (!dot) return;
+      if (!hours.length) return; // no hours configured yet: dot stays grey
       const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zagreb', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map(p => [p.type, p.value]));
       const day = parts.weekday.slice(0, 2), mins = +parts.hour * 60 + +parts.minute;
       const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + (m || 0); };
-      dot.hidden = !hours.some(h => h.days.includes(day) && mins >= toMin(h.opens) && mins < toMin(h.closes));
+      const open = hours.some(h => h.days.includes(day) && mins >= toMin(h.opens) && mins < toMin(h.closes));
+      dot.classList.toggle('is-open', open);
+      tel.title = open ? 'Ordinacija je trenutno otvorena' : 'Ordinacija je trenutno zatvorena';
     };
     check(); setInterval(check, 60000);
   }
@@ -248,7 +251,7 @@
       const chars = SplitText.create(word, { type: 'chars', charsClass: 'ch' }).chars;
       const leads = $$('.hl');
       gsap.set(chars, { yPercent: 105 });
-      gsap.set(leads, { yPercent: 110 });
+      if (leads.length) gsap.set(leads, { yPercent: 110 });
       gsap.set('.hero-media img', { scale: 1.1 });
       gsap.set('.est i', { scaleX: 0 });
       const intro = gsap.timeline({ defaults: { ease: 'expo.inOut' } });
@@ -269,7 +272,7 @@
       }
       intro.to(chars, { yPercent: 0, duration: 1.3, stagger: .035, ease: 'expo.out' }, t0)
         .to('.hero-media img', { scale: 1, duration: 1.8, ease: 'expo.out' }, t0 + .15)
-        .to(leads, { yPercent: 0, duration: 1, stagger: .1, ease: 'expo.out' }, t0 + .45)
+        .to(leads.length ? leads : {}, { yPercent: 0, duration: 1, stagger: .1, ease: 'expo.out' }, t0 + .45)
         .to('.est i', { scaleX: 1, duration: 1 }, t0 + .45)
         .from('.scroll-hint', { opacity: 0, duration: .9, ease: 'expo.out' }, t0 + .9)
         .add(() => loader && loader.remove());
