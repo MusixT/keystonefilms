@@ -16,7 +16,7 @@
   --gold:#b49f72;          /* accent: lines, text on dark */
   --bronze:#7d6a42;        /* gold for small text on light backgrounds (AA contrast) */
   --brown:#6e5f53;         /* warm secondary text on light */
-  --mist:#e3e7f1;          /* alternate light surface */
+  --mist:#f2ede6;          /* alternate light surface (warm) */
   --muted:#565d63;         /* secondary text on light (AA) */
   --muted-dark:#b9bcbf;    /* secondary text on dark (AA) */
   --line:rgba(180,159,114,.6);
@@ -817,3 +817,16 @@ html.js .th-rule.in{transform:none;transition:transform 1.6s var(--ease)}
   .th-pin.is-pinned .th-pin-in{padding-bottom:100px}
   .th-layer-over{padding-bottom:110px}
 }
+
+/* =====================================================================
+   v11: inner pages in the homepage language
+   numbered small labels, no bars, equal cards, same CTA
+   ===================================================================== */
+main{counter-reset:sec}
+.label{gap:0;font-size:var(--fs-caption);letter-spacing:.12em;color:var(--ink)}
+.label::before{content:none}
+body:not([data-page=home]) .reveal-label::before{content:counter(sec,decimal-leading-zero) "\00a0·\00a0";counter-increment:sec;width:auto;height:auto;background:none;transform:none}
+.about .label,.gal .label,.cta .label,.qband .label{color:var(--muted-dark)}
+.th-cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sec>.th-h{max-width:14em}
+@media (max-width:767px){.th-cards.two{grid-template-columns:1fr}}

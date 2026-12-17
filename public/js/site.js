@@ -390,7 +390,7 @@
     });
 
     // Fade-ups
-    $$('.fade-up').forEach(el => gsap.from(el, { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
+    $$('.fade-up').forEach(el => gsap.from(el, { y: 26, opacity: 0, filter: 'blur(6px)', duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
     $$('.stagger').forEach(g => gsap.from(g.children, { y: 40, opacity: 0, duration: 1.1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: g, start: 'top 88%' } }));
 
     // Statements: words light up while scrolling
@@ -445,6 +445,7 @@
         .to({}, { duration: .5 });
     }
     // photos wipe up from the bottom while settling
+    $$('.par-w, .team .ph, .team-photo').forEach(p => p.classList.add('rv-img'));
     $$('.rv-img').forEach(p => {
       const t = gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 90%' } });
       t.from(p, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' }).from($('img', p), { scale: 1.25, duration: 1.9, ease: 'expo.out' }, '<.1');
@@ -466,11 +467,11 @@
       };
       tick();
     };
-    $$('.scr').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 94%', once: true, onEnter: () => scramble(el) }));
+    $$('.scr, body:not([data-page=home]) .reveal-label').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 94%', once: true, onEnter: () => scramble(el) }));
     if (desktop) $$('.th-ll').forEach(el => el.addEventListener('mouseenter', () => scramble(el)));
     // sections tilt slightly as they enter and leave the screen
     if (matchMedia('(min-width: 992px) and (pointer: fine)').matches) {
-      const tilts = $$('.th-tilt').map(el => ({ el, bg: getComputedStyle(el).backgroundColor }));
+      const tilts = $$('.th-tilt, body:not([data-page=home]) main > section:not(.phero):not(.ahero):not(.gal):not(.th-cta):not(.legal):not(.err404)').map(el => ({ el, bg: getComputedStyle(el).backgroundColor }));
       const ez = t => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, t)))) / 2;
       let raf = 0;
       const run = () => {
