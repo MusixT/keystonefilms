@@ -124,7 +124,7 @@
   }
 
   /* ---------- lines: draw in when they enter the viewport ---------- */
-  const lineEls = $$('.rule, .draw, .th-axis, .th-rule');
+  const lineEls = $$('.rule, .draw');
   const markIn = el => el.classList.add('in');
   if (reduce || !('IntersectionObserver' in window)) lineEls.forEach(markIn);
   else {
@@ -277,25 +277,6 @@
   refit();
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refit, 120); });
 
-  /* ---------- homepage reviews: two at a time (one on phones) ---------- */
-  const thq = $$('.th-q');
-  if (thq.length) {
-    const mq = matchMedia('(max-width: 767px)'), n = $('.th-rev-n'), tot = String(thq.length).padStart(2, '0');
-    const pad = v => String(v).padStart(2, '0');
-    let at = 0;
-    const show = i => {
-      const step = mq.matches ? 1 : 2;
-      at = ((i % thq.length) + thq.length) % thq.length; at -= at % step;
-      thq.forEach((q, k) => { q.hidden = !(k >= at && k < at + step); q.classList.toggle('th-c1-5', k === at); q.classList.toggle('th-c6-11', k !== at); });
-      if (n) n.textContent = (step === 2 ? `${pad(at + 1)}–${pad(Math.min(at + 2, thq.length))}` : pad(at + 1)) + ' / ' + tot;
-      if (hasGsap && !reduce) gsap.from(thq.filter(q => !q.hidden), { y: 24, opacity: 0, duration: .9, stagger: .08, ease: 'expo.out' });
-    };
-    $('.th-rnext').onclick = () => show(at + (mq.matches ? 1 : 2));
-    $('.th-rprev').onclick = () => show(at - (mq.matches ? 1 : 2));
-    mq.addEventListener('change', () => show(at));
-    if (mq.matches) show(0);
-  }
-
   if (!hasGsap || reduce) {
     initReviews(false);
     $$('.loader').forEach(l => l.remove());
@@ -323,25 +304,14 @@
       let t0 = 0;
       if (loader && !seen) {
         gsap.set(hdr, { yPercent: -100 });
-        gsap.set(chars, { yPercent: 0 });
-        gsap.set(word, { opacity: 0 });
-        const pw = $('.pre-word', loader);
-        // lay the loader word exactly over the hero wordmark, then move it to the centre
-        const r = word.getBoundingClientRect();
-        Object.assign(pw.style, { left: r.left + 'px', top: r.top + 'px', fontSize: getComputedStyle(word).fontSize });
-        const target = innerWidth * (innerWidth <= 760 ? .82 : .42), sc = target / r.width;
-        gsap.set(pw, { transformOrigin: '0 0', scale: sc, x: (innerWidth - target) / 2 - r.left, y: innerHeight / 2 - (r.height * sc) / 2 - r.top });
-        const pch = SplitText.create(pw, { type: 'chars', charsClass: 'pch', mask: 'chars' }).chars;
-        intro.from(pch, { yPercent: 110, duration: 1, stagger: .045, ease: 'expo.out' }, .1)
-          .to('.pre-shut-l', { xPercent: -100, duration: 1, ease: 'expo.inOut' }, 1.8)
-          .to('.pre-shut-r', { xPercent: 100, duration: 1, ease: 'expo.inOut' }, 1.8)
-          .to(pw, { x: 0, y: 0, scale: 1, duration: 1.15, ease: 'expo.inOut' }, 2)
-          .set(word, { opacity: 1 }, 3.15).set(pw, { opacity: 0 }, 3.15)
-          .to(hdr, { yPercent: 0, duration: 1, ease: 'expo.out', clearProps: 'transform' }, 2.8);
-        t0 = 1.75;
-        // any input skips the intro
-        const skip = () => { intro.progress(1); ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(e => removeEventListener(e, skip, true)); };
-        ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(e => addEventListener(e, skip, { capture: true, passive: true }));
+        const lp = $('.loader-path'), len = lp.getTotalLength(), count = { v: 0 }, cEl = $('.loader .count');
+        gsap.set(lp, { strokeDasharray: len, strokeDashoffset: len });
+        intro.to(lp, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' }, 0)
+          .to(count, { v: 100, duration: 1.4, ease: 'power2.inOut', onUpdate: () => { cEl.textContent = Math.round(count.v); } }, 0)
+          .to(lp, { fill: '#b49f72', duration: .4 }, 1.1)
+          .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1.1 }, 1.6)
+          .to(hdr, { yPercent: 0, duration: 1, ease: 'expo.out', clearProps: 'transform' }, 2.6);
+        t0 = 2.05;
       } else {
         revealPage();
         t0 = seen ? .35 : 0;
@@ -350,9 +320,9 @@
         .to('.hero-media img', { scale: 1, duration: 1.8, ease: 'expo.out' }, t0 + .15)
         .to(leads.length ? leads : {}, { yPercent: 0, duration: 1, stagger: .1, ease: 'expo.out' }, t0 + .45)
         .to('.est i', { scaleX: 1, duration: 1 }, t0 + .45)
-        .from('.scroll-hint, .th-in-hero', { opacity: 0, y: 16, duration: 1, stagger: .1, ease: 'expo.out' }, t0 + .7)
+        .from('.scroll-hint', { opacity: 0, duration: .9, ease: 'expo.out' }, t0 + .9)
         .add(() => loader && loader.remove());
-      gsap.to(word, { yPercent: 30, opacity: .2, ease: 'none', scrollTrigger: { trigger: word.closest('section'), start: 'top top', end: '+=600', scrub: true } });
+      gsap.to(word, { yPercent: 30, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=600', scrub: true } });
     } else {
       revealPage();
     }
@@ -390,7 +360,7 @@
     });
 
     // Fade-ups
-    $$('.fade-up').forEach(el => gsap.from(el, { y: 26, opacity: 0, filter: 'blur(6px)', duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
+    $$('.fade-up').forEach(el => gsap.from(el, { y: 30, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
     $$('.stagger').forEach(g => gsap.from(g.children, { y: 40, opacity: 0, duration: 1.1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: g, start: 'top 88%' } }));
 
     // Statements: words light up while scrolling
@@ -411,83 +381,38 @@
     $$('.feat').forEach(f => gsap.from($$('li', f), { '--s': 0, opacity: 0, x: -10, duration: 1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: f, start: 'top 88%' } }));
     $$('.edu, .acc, .svc-rows').forEach(f => gsap.from(f.children, { y: 24, opacity: 0, duration: 1, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: f, start: 'top 88%' } }));
     $$('[data-count]').forEach(el => {
-      const end = +el.dataset.count, from = +(el.dataset.from || 0), o = { v: from };
-      el.textContent = String(from);
+      const end = +el.dataset.count, o = { v: 0 };
+      el.textContent = '0';
       gsap.to(o, { v: end, duration: 2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' }, onUpdate: () => { el.textContent = Math.round(o.v); } });
     });
     $$('.stats').forEach(s => gsap.from($$('.stat', s), { y: 40, opacity: 0, stagger: .12, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 92%' } }));
 
     initReviews(true);
 
-    /* ---------- Homepage motion ---------- */
-    const thHero = $('.th-hero');
-    if (thHero) {
-      // hero: copy fades away, photo slowly zooms as you scroll past
-      gsap.to('.th-hfade', { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: thHero, start: 'top top', end: '55% top', scrub: true } });
-      gsap.to('.th-hero-img', { scale: 1.16, yPercent: 14, ease: 'none', scrollTrigger: { trigger: thHero, start: 'top top', end: 'bottom top', scrub: true } });
-    }
-    // small photos inside the statement open from the centre
-    $$('.th-stmt').forEach(st => gsap.from($$('.th-pill', st), { clipPath: 'inset(0% 50% 0% 50% round 999px)', duration: 1.3, stagger: .15, ease: 'expo.inOut', scrollTrigger: { trigger: st, start: 'top 75%' } }));
-    // pinned statement: the second photo grows to fill the screen (desktop)
-    const pin = $('.th-pin');
-    if (pin) {
-      const inner = $('.th-pin-in', pin), layer = $('.th-layer', pin), px = $('.th-pill-x', pin), over = $('.th-layer-over', pin);
+    // Homepage statement: photos open inside the sentence, then the second one fills the screen
+    const st = $('.st');
+    if (st) {
+      gsap.from($$('.st-pill', st), { clipPath: 'inset(0% 50% 0% 50% round 999px)', duration: 1.3, stagger: .15, ease: 'expo.inOut', scrollTrigger: { trigger: st, start: 'top 75%' } });
+      const inner = $('.st-in', st), layer = $('.st-layer', st), px = $('.st-pill-x', st), over = $('.st-over', st);
       const clip = () => {
         const a = inner.getBoundingClientRect(), b = px.getBoundingClientRect();
         return `inset(${b.top - a.top}px ${a.right - b.right}px ${a.bottom - b.bottom}px ${b.left - a.left}px round ${b.height / 2}px)`;
       };
-      pin.classList.add('is-pinned');
-      const tl = gsap.timeline({ scrollTrigger: { trigger: pin, start: 'top top', end: '+=200%', pin: true, scrub: .8, invalidateOnRefresh: true } });
-      tl.set(layer, { visibility: 'visible' }, .3)
+      st.classList.add('is-pinned');
+      ScrollTrigger.create({ trigger: st, start: 'top 80%', once: true, onEnter: () => $('.st-axis', st).classList.add('in') });
+      gsap.timeline({ scrollTrigger: { trigger: st, start: 'top top', end: '+=200%', pin: true, scrub: .8, invalidateOnRefresh: true } })
+        .set(layer, { visibility: 'visible' }, .3)
         .fromTo(layer, { clipPath: clip }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 1, ease: 'power3.inOut', immediateRender: false }, .3)
         .fromTo($('img', layer), { scale: 1.3 }, { scale: 1, duration: 1, ease: 'power3.inOut', immediateRender: false }, .3)
         .from(over.children, { yPercent: 60, opacity: 0, duration: .45, ease: 'power2.out' }, 1.05)
         .to({}, { duration: .5 });
-    }
-    // photos wipe up from the bottom while settling
-    $$('.par-w, .team .ph, .team-photo').forEach(p => p.classList.add('rv-img'));
-    $$('.rv-img').forEach(p => {
-      const t = gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 90%' } });
-      t.from(p, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' }).from($('img', p), { scale: 1.25, duration: 1.9, ease: 'expo.out' }, '<.1');
-    });
-    // copy rises out of a soft blur
-    $$('.rv').forEach(el => {
-      const sib = el.parentElement ? [...el.parentElement.children].filter(c => c.classList.contains('rv')).indexOf(el) : 0;
-      gsap.from(el, { y: 26, opacity: 0, filter: 'blur(6px)', duration: 1.1, delay: Math.max(0, sib) * .07, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
-    });
-    // section labels unscramble as they come in; links scramble on hover
-    const glyphs = 'ABCDEFGHIJKLMNOPRSTUVZ0123456789';
-    const scramble = el => {
-      if (el._scr) return; el._scr = true;
-      const fin = el.textContent, n = fin.length; let f = 0; const total = 20;
-      const tick = () => {
-        f++; const pr = f / total;
-        el.textContent = [...fin].map((c, i) => (/[\s·/.,→–-]/.test(c) || i / n < pr) ? c : glyphs[Math.random() * glyphs.length | 0]).join('');
-        if (f < total) requestAnimationFrame(tick); else { el.textContent = fin; el._scr = false; }
-      };
-      tick();
-    };
-    $$('.scr, body:not([data-page=home]) .reveal-label').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 94%', once: true, onEnter: () => scramble(el) }));
-    if (desktop) $$('.th-ll').forEach(el => el.addEventListener('mouseenter', () => scramble(el)));
-    // sections tilt slightly as they enter and leave the screen
-    if (matchMedia('(min-width: 992px) and (pointer: fine)').matches) {
-      const tilts = $$('.th-tilt, body:not([data-page=home]) main > section:not(.phero):not(.ahero):not(.gal):not(.th-cta):not(.legal):not(.err404)').map(el => ({ el, bg: getComputedStyle(el).backgroundColor }));
-      const ez = t => (1 - Math.cos(Math.PI * Math.min(1, Math.max(0, t)))) / 2;
-      let raf = 0;
-      const run = () => {
-        raf = 0; const vh = innerHeight;
-        tilts.forEach(({ el, bg }) => {
-          const r = el.getBoundingClientRect();
-          const a = r.top > 0 ? ez(r.top / vh) : 0, b = r.bottom < vh ? ez(1 - r.bottom / vh) : 0;
-          if (r.bottom < 0 || r.top > vh || (a < .002 && b < .002)) { el.style.transform = el.style.boxShadow = ''; return; }
-          const enter = a >= b, k = enter ? a : b;
-          el.style.transformOrigin = enter ? '50% 0' : '50% 100%';
-          el.style.transform = `perspective(1800px) rotateX(${((enter ? -1 : 1) * 3.5 * k).toFixed(3)}deg) scale(${(1 - .01 * k).toFixed(4)})`;
-          el.style.boxShadow = `-160px 0 0 ${bg}, 160px 0 0 ${bg}`;
-        });
-      };
-      addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true });
-      run();
+      // the section label unscrambles as it comes in
+      const lab = $('.scr', st), fin = lab.textContent, glyphs = 'ABCDEFGHIJKLMNOPRSTUVZ0123456789';
+      ScrollTrigger.create({ trigger: lab, start: 'top 94%', once: true, onEnter: () => {
+        let f = 0; const tick = () => { f++; const p = f / 20;
+          lab.textContent = [...fin].map((c, i) => (/[\s·]/.test(c) || i / fin.length < p) ? c : glyphs[Math.random() * glyphs.length | 0]).join('');
+          if (f < 20) requestAnimationFrame(tick); else lab.textContent = fin; };
+        tick(); } });
     }
 
     // CTA + footer
@@ -503,6 +428,7 @@
       const cur = $('.cursor');
       const xTo = gsap.quickTo(cur, 'x', { duration: .5, ease: 'power3' }), yTo = gsap.quickTo(cur, 'y', { duration: .5, ease: 'power3' });
       addEventListener('mousemove', e => { xTo(e.clientX); yTo(e.clientY); });
+      addEventListener('scroll', () => gsap.to(cur, { scale: 0, duration: .3, overwrite: 'auto' }), { passive: true });
       $$('[data-cursor]').forEach(el => {
         el.addEventListener('mouseenter', () => { cur.textContent = el.dataset.cursor; gsap.to(cur, { scale: 1, duration: .5, ease: 'expo.out' }); });
         el.addEventListener('mouseleave', () => gsap.to(cur, { scale: 0, duration: .4, ease: 'expo.out' }));
