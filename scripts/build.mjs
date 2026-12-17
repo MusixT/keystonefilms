@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const THEME = process.env.THEME || '/tmp/claude-0/s/423157903953/scratchpad/theme/dental-haring-final';
+const THEME = process.env.THEME || path.join(ROOT, 'src/theme');
 const SITE = 'https://dentalharing.com';
 const seo = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/seo-from-previous.json'), 'utf8'));
 const usedImages = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/used-images.json'), 'utf8'));

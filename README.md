@@ -5,12 +5,12 @@ same layout and text, fixed bugs, full SEO, and motion added.
 
 ## Build
     npm install
-    THEME=/path/to/unpacked/dental-haring-final npm run build
+    npm run build
 
 - `dist/` — upload its contents to SiteGround `public_html` (clean URLs, redirects, sitemap, form handler)
 - `dist-preview/` — GitHub Pages preview (relative links, not indexed)
 
-`THEME` points at the unpacked theme zip (its `assets/` folder provides the CSS, images and Webflow script).
+`src/theme/` holds the files used from the original theme export (CSS, images, Webflow script).
 
 ## Where things are
 - `src/pages/` — page bodies (original Webflow markup). Edit text here.
