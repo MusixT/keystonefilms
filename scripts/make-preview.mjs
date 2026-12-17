@@ -4,8 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const dir = path.resolve('dist-preview');
 const pages = new Set(fs.readdirSync(dir).filter(f => f.endsWith('.html')).map(f => f.replace(/\.html$/, '')));
-const b64 = (f) => fs.readFileSync(path.join(dir, 'fonts', f)).toString('base64');
-const fonts = ['overused-grotesk.woff2', 'switzer-variable.woff2'].map((f) => [f, b64(f)]);
+const font = fs.readFileSync(path.join(dir, 'fonts/overused-grotesk.woff2')).toString('base64');
 const fixUrl = u => {
   if (!u.startsWith('/') || u.startsWith('//')) return u;
   const [p, hash = ''] = u.split('#');
@@ -20,8 +19,8 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html'))) {
   s = s.replace(/\b(href|src)=("|')(\/[^"']*)\2/g, (m, a, q, u) => `${a}=${q}${fixUrl(u)}${q}`);
   s = s.replace(/\bsrcset=("|')([^"']*)\1/g, (m, q, v) => `srcset=${q}${v.replace(/(^|,\s*)\//g, '$1')}${q}`);
   // browsers block font files over file:// (CORS), so embed the font in the preview only
-  for (const [f, data] of fonts) s = s.split(`url(/fonts/${f})`).join(`url(data:font/woff2;base64,${data})`);
-  s = s.replace(/<link rel="?preload"?[^>]*woff2[^>]*>/g, '');
+  s = s.replace(/url\(\/fonts\/overused-grotesk\.woff2\)/g, `url(data:font/woff2;base64,${font})`);
+  s = s.replace(/<link rel="?preload"?[^>]*woff2[^>]*>/, '');
   s = s.replace(/<link rel="?canonical"?[^>]*>/, '');
   // previews must never be indexed
   s = s.replace(/<meta name="?robots"? content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, nofollow">');

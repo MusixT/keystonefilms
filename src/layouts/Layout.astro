@@ -51,7 +51,6 @@ const ld = graph(dentist(), website(), ...schema);
   <link rel="icon" href="/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/webclip.png" />
   <link rel="preload" href="/fonts/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin />
   {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <script is:inline>document.documentElement.classList.add('js');setTimeout(function(){if(!window.DH)document.documentElement.classList.add('failsafe')},5000);try{if(sessionStorage.getItem('dh-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
@@ -97,7 +96,7 @@ const ld = graph(dentist(), website(), ...schema);
         <a href="/kontakt" aria-current={page === 'kontakt' ? 'page' : undefined}>Kontakt</a>
       </nav>
       <div class="hdr-cta">
-        <a class="tel" href={site.phoneHref} data-hours={JSON.stringify(site.hours)}><i class="open-dot" aria-hidden="true"></i>{site.phone}</a>
+        <a class="tel" href={site.phoneHref}><i></i>{site.phone}</a>
         <Btn href="/ugovori-termin">Ugovori termin</Btn>
         <button class="burger" aria-label="Izbornik" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
       </div>
@@ -109,17 +108,7 @@ const ld = graph(dentist(), website(), ...schema);
       <ol>
         <li><a href="/"><small>01</small>Naslovna</a></li>
         <li><a href="/o-nama"><small>02</small>O nama</a></li>
-        <li class="has-sub">
-          <button class="msub-t" aria-expanded="false" aria-controls="msub"><small>03</small>Usluge<span class="pm" aria-hidden="true"></span></button>
-          <div class="msub" id="msub"><div><div class="msub-in">
-            {services.map(s => (
-              <a class="msub-card" href={`/${s.slug}`}>
-                <span class="ph"><Img name={s.img} sizes="33vw" max={500} /></span>
-                <span class="msub-name">{s.title}</span>
-              </a>
-            ))}
-          </div></div></div>
-        </li>
+        <li><a href="/#usluge"><small>03</small>Usluge</a><div class="sub">{services.map(s => <a href={`/${s.slug}`}>{s.title}</a>)}</div></li>
         <li><a href="/ugovori-termin"><small>04</small>Ugovori termin</a></li>
         <li><a href="/kontakt"><small>05</small>Kontakt</a></li>
       </ol>
@@ -146,7 +135,7 @@ const ld = graph(dentist(), website(), ...schema);
       <div><nav aria-labelledby="f4"><h2 id="f4"><small>04</small>Pravne</h2><ul><li><a href="/politika-privatnosti">Politika privatnosti</a></li><li><a href="/politika-kolacica">Politika kolačića</a></li><li><a href="/uvjeti-koristenja">Uvjeti korištenja</a></li></ul></nav>
         <h2 class="mt"><small>05</small>Pratite nas</h2><Social /></div>
     </div>
-    <p class="f-word" aria-hidden="true">Dental Haring</p>
+    <div class="f-word" aria-hidden="true"><span>Dental</span><span>Haring</span></div>
     <div class="f-bot"><span>Sva prava pridržana ©{new Date().getFullYear()} Dental Haring, {address}</span><span>Made by Exum</span><a href="#main" class="top-btn">Natrag na vrh ↑</a></div>
   </footer>
 

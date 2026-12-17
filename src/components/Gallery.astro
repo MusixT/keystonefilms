@@ -1,27 +1,25 @@
 ---
 import Img from './Img.astro';
-import Arrow from './Arrow.astro';
 interface Item { img: string; caption: string; sub?: string }
 interface Props { label: string; title: string; items: Item[]; id?: string }
 const { label, title, items, id } = Astro.props;
 const pad = (n: number) => String(n).padStart(2, '0');
 const hid = (id || 'gal') + '-h';
 ---
-<section class="gal" id={id} aria-labelledby={hid} aria-roledescription="galerija">
+<section class="gal" id={id} aria-labelledby={hid}>
+  <div class="gal-pin">
     <div class="gal-head">
       <div><div class="label reveal-label">{label}</div><h2 class="h2 split" id={hid} set:html={title} /></div>
-      <div class="gal-nav">
-        <button class="prev" aria-label="Prethodna slika"><Arrow /></button>
-        <button class="next" aria-label="Sljedeća slika"><Arrow /></button>
-      </div>
+      <div class="ctr" aria-hidden="true"><span class="gal-i">01</span> / {pad(items.length)}</div>
     </div>
-    <div class="gal-track" tabindex="0" aria-label="Fotografije — povucite ili koristite strelice">
+    <div class="gal-track">
       {items.map((it, i) => (
         <figure>
-          <div class="ph"><Img name={it.img} alt={`${it.caption}${it.sub ? ', ' + it.sub : ''} — Dental Haring Osijek`} sizes="(max-width: 640px) 80vw, (max-width: 991px) 50vw, 33vw" max={1600} /></div>
+          <div class="ph"><Img name={it.img} alt={`${it.caption}${it.sub ? ', ' + it.sub : ''} — Dental Haring Osijek`} sizes="(max-width: 640px) 70vw, 40vw" max={1600} /></div>
           <figcaption><span>{it.caption}{it.sub && <small>{it.sub}</small>}</span><b>{pad(i + 1)}</b></figcaption>
         </figure>
       ))}
     </div>
-    <div class="gal-dots" role="tablist" aria-label="Odaberi sliku"></div>
+    <div class="gal-bar" aria-hidden="true"><i></i></div>
+  </div>
 </section>

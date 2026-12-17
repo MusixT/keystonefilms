@@ -63,7 +63,7 @@ export const services = [
   {
     slug: 'implantologija', title: 'Implantologija', num: '02', img: '7xm746411',
     short: 'Neodent implantati, All-on-4 / All-on-6.',
-    teaser: 'Izgubljeni zub ne mora značiti izgubljeno samopouzdanje. Implantati trajno vraćaju funkciju i prirodan izgled Vašeg osmijeha.',
+    teaser: 'Dok postojimo birat ćemo raditi ono što radimo najbolje.',
     schemaName: 'Ugradnja zubnih implantata',
   },
   {
