@@ -52,52 +52,36 @@
     gsap.fromTo(wipe, { yPercent: 0 }, { yPercent: -100, duration: .9, ease: 'expo.inOut', delay: .05 });
   };
 
-  /* ---------- header ---------- */
-  const hdr = $('.hdr'), mbar = $('.mbar'), prog = $('.progress');
-  let lastY = scrollY;
+  /* ---------- header (original design) ---------- */
+  const mbar = $('.mbar'), prog = $('.progress');
   const onScroll = () => {
     const y = scrollY;
-    hdr.classList.toggle('solid', y > 40);
-    if (!body.classList.contains('menu-open') && !$('.dd.open')) hdr.classList.toggle('hide', y > lastY && y > 300);
-    mbar.classList.toggle('show', y > innerHeight * .5);
-    lastY = y;
+    if (mbar) mbar.classList.toggle('show', y > innerHeight * .5);
     const max = document.documentElement.scrollHeight - innerHeight;
-    prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    if (prog) prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Usluge panel: opens on hover/click; closes only after the pointer has been outside
-  // both the button and the panel for a moment, so a diagonal move into the panel never closes it.
-  const dd = $('.dd'), ddBtn = $('.dd > button');
-  let ddTimer;
-  const setDd = o => { clearTimeout(ddTimer); dd.classList.toggle('open', o); ddBtn.setAttribute('aria-expanded', o); };
-  dd.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setDd(true); });
-  dd.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(ddTimer); ddTimer = setTimeout(() => setDd(false), 320); } });
-  ddBtn.addEventListener('click', () => setDd(!dd.classList.contains('open')));
-  document.addEventListener('click', e => { if (!dd.contains(e.target)) setDd(false); });
-
-  const burger = $('.burger'), mnav = $('.mnav');
-  function closeMenu() {
-    if (!body.classList.contains('menu-open')) return;
-    body.classList.remove('menu-open');
-    burger.setAttribute('aria-expanded', 'false');
-    mnav.setAttribute('aria-hidden', 'true');
-    lenis && lenis.start();
-  }
-  burger.addEventListener('click', () => {
-    const open = body.classList.toggle('menu-open');
-    burger.setAttribute('aria-expanded', open);
-    mnav.setAttribute('aria-hidden', !open);
-    if (open) {
-      lenis && lenis.stop();
-      if (hasGsap && !reduce) {
-        gsap.fromTo('.mnav li>a', { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: .06, ease: 'expo.out', delay: .25 });
-        gsap.fromTo('.mnav .sub, .mnav-foot', { opacity: 0 }, { opacity: 1, duration: .8, delay: .6 });
-      }
-    } else lenis && lenis.start();
+  // original full-screen menu: opens with the two-line button (desktop and mobile)
+  const popup = $('.popup-menu');
+  const toggles = $$('.menu-wrapper, .menu-wrapper-mobile');
+  const setMenu = open => {
+    if (!popup) return;
+    popup.classList.toggle('menu-open', open);
+    body.classList.toggle('menu-open', open);
+    body.classList.toggle('overflow__hidden', open);
+    toggles.forEach(t => { t.setAttribute('aria-expanded', String(open)); t.classList.toggle('is-open', open); });
+    if (open) { lenis && lenis.stop(); if (hasGsap && !reduce) gsap.from($$('.link-menu, .popup-menu .gold-line', popup), { y: 24, opacity: 0, duration: .8, stagger: .04, ease: 'expo.out' }); }
+    else lenis && lenis.start();
+  };
+  function closeMenu() { if (popup && popup.classList.contains('menu-open')) setMenu(false); }
+  toggles.forEach(t => {
+    t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-label', 'Izbornik'); t.setAttribute('aria-expanded', 'false');
+    t.addEventListener('click', () => setMenu(!popup.classList.contains('menu-open')));
+    t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t.click(); } });
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { dd.classList.remove('open'); closeMenu(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
   /* ---------- accordions ---------- */
   $$('.acc-i').forEach(item => {
@@ -193,7 +177,7 @@
     const avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     el.style.fontSize = Math.floor(99 * avail / w * 100) / 100 + 'px'; // 1% safety margin
   };
-  const fits = $$('.wordmark, .ptitle');
+  const fits = $$('.wordmark, .ptitle, .f-word');
   const refit = () => fits.forEach(fit);
   refit();
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refit, 120); });
@@ -213,13 +197,15 @@
     const loader = $('.loader');
 
     // Home hero
-    const word = $('.wordmark');
+    const hdr = $('#site-header');
+    const word = $('.wordmark, .hero-orig .text-size-display');
+    const heroImg = '.hero-media img, .hero-orig .parallax-image';
     if (word) {
-      const chars = SplitText.create(word, { type: 'chars', charsClass: 'ch' }).chars;
+      const chars = SplitText.create(word, { type: 'chars', charsClass: 'ch', mask: word.classList.contains('text-size-display') ? 'chars' : undefined }).chars;
       const leads = $$('.hl');
       gsap.set(chars, { yPercent: 105 });
       gsap.set(leads, { yPercent: 110 });
-      gsap.set('.hero-media img', { scale: 1.1 });
+      gsap.set(heroImg, { scale: 1.1 });
       gsap.set('.est i', { scaleX: 0 });
       const intro = gsap.timeline({ defaults: { ease: 'expo.inOut' } });
       let t0 = 0;
@@ -238,17 +224,18 @@
         t0 = seen ? .35 : 0;
       }
       intro.to(chars, { yPercent: 0, duration: 1.3, stagger: .035, ease: 'expo.out' }, t0)
-        .to('.hero-media img', { scale: 1, duration: 1.8, ease: 'expo.out' }, t0 + .15)
+        .to(heroImg, { scale: 1, duration: 1.8, ease: 'expo.out' }, t0 + .15)
         .to(leads, { yPercent: 0, duration: 1, stagger: .1, ease: 'expo.out' }, t0 + .45)
         .to('.est i', { scaleX: 1, duration: 1 }, t0 + .45)
         .from('.hero-badge, .scroll-hint', { opacity: 0, scale: .6, duration: .9, ease: 'back.out(2)' }, t0 + .9)
         .add(() => loader && loader.remove());
-      gsap.to(word, { yPercent: 30, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=600', scrub: true } });
+      if (!word.classList.contains('text-size-display')) gsap.to(word, { yPercent: 30, opacity: .2, ease: 'none', scrollTrigger: { trigger: word.closest('section'), start: 'top top', end: '+=600', scrub: true } });
     } else {
       revealPage();
     }
 
     // Full-width hero images: parallax only
+    $$('.hero-orig .hero-image-container').forEach(m => gsap.fromTo($('img', m), { yPercent: 0 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: m, start: 'top top', end: 'bottom top', scrub: true } }));
     $$('.hero-media').forEach(m => gsap.fromTo($('img', m), { yPercent: 0 }, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: m, start: 'top top', end: 'bottom top', scrub: true } }));
 
     // Inner page hero: title letters + image curtain
@@ -328,7 +315,12 @@
 
     // CTA + footer
     $$('.cta-bg').forEach(bg => gsap.fromTo(bg, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: bg.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
-    gsap.from('.f-word span', { yPercent: 100, duration: 1.4, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: '.f-word', start: 'top 98%' } });
+    const fword = $('.f-word');
+    if (fword) {
+      const fch = SplitText.create(fword, { type: 'chars', charsClass: 'ch', mask: 'chars' }).chars;
+      gsap.from(fch, { yPercent: 110, duration: 1.3, stagger: .035, ease: 'expo.out', scrollTrigger: { trigger: fword, start: 'top 95%' } });
+    }
+    $$('.rule').forEach(r => gsap.fromTo(r, { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: r, start: 'top 92%' } }));
 
     // Desktop: cursor badge over cards
     if (desktop) {

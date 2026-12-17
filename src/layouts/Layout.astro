@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/original.css';
 import Logo from '../components/Logo.astro';
 import Btn from '../components/Btn.astro';
 import Img from '../components/Img.astro';
@@ -68,59 +69,116 @@ const ld = graph(dentist(), website(), ...schema);
   <div class="wipe" aria-hidden="true"><Logo /></div>
   <div class="progress" aria-hidden="true"></div>
 
-  <header class="hdr">
-    <div class="hdr-in">
-      <a href="/" class="logo" aria-label="Dental Haring — naslovna"><Logo /><span>Dental Haring</span></a>
-      <nav class="nav" aria-label="Glavna navigacija">
-        <a href="/o-nama" aria-current={page === 'o-nama' ? 'page' : undefined}>O nama</a>
-        <div class="dd">
-          <button aria-expanded="false" aria-haspopup="true" class={services.some(s => s.slug === page) ? 'cur' : ''}>Usluge <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" fill="none" /></svg></button>
-          <div class="mega">
-            <div class="mega-in">
-              {services.map(s => (
-                <a class="card" href={`/${s.slug}`} aria-current={page === s.slug ? 'page' : undefined}>
-                  <div class="ph"><Img name={s.img} sizes="25vw" max={800} /></div>
-                  <div class="t">{s.title} <small>{s.num}</small></div>
-                  <p>{s.short}</p>
-                </a>
-              ))}
-              <div class="mega-side">
-                <p class="h3">Niste sigurni što Vam treba?</p>
-                <p class="small">Prvi pregled i plan terapije — javite nam se i zajedno ćemo pronaći rješenje.</p>
-                <Btn href="/ugovori-termin" variant="light">Ugovori termin</Btn>
-              </div>
+  <header class="navbar" id="site-header">
+      <nav class="navbar-container">
+        <a href="/" class="logo-container w-inline-block" aria-label="Dental Haring — naslovna"><img src="/images/logo-grey.svg" loading="eager" alt="" class="logo-header" width="48" height="54" decoding="async"></a>
+        <div class="est-container">
+          <div class="est-text is__dark">EST</div>
+          <div class="line-gold"></div>
+          <div class="est-year-text is__dark">2012</div>
+        </div>
+        <div class="menu-cta-container">
+          <a href="/ugovori-termin" class="button-link w-inline-block">
+            <div class="primary-button is__black is__header">
+              <div class="text-button-gold is__black">ugovori termin</div>
+              <div class="button-arrow-container"><img src="/images/arrow-black-next.svg" loading="lazy" alt="" class="button-icon-gold" width="18" height="17" decoding="async"><img src="/images/arrow-white.svg" loading="lazy" alt="" class="button-icon-white" width="18" height="17" decoding="async"></div>
+              <div class="button-overlay"></div>
             </div>
+          </a>
+          <div class="menu-wrapper">
+            <div class="line"></div>
+            <div class="line bottom-line"></div>
+          </div>
+          <div class="menu-wrapper-mobile">
+            <div class="line"></div>
+            <div class="line bottom-line"></div>
           </div>
         </div>
-        <a href="/#recenzije">Recenzije</a>
-        <a href="/kontakt" aria-current={page === 'kontakt' ? 'page' : undefined}>Kontakt</a>
       </nav>
-      <div class="hdr-cta">
-        <a class="tel" href={site.phoneHref}><i></i>{site.phone}</a>
-        <Btn href="/ugovori-termin">Ugovori termin</Btn>
-        <button class="burger" aria-label="Izbornik" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+      <div class="gold-line is__black"></div>
+      <div class="transition-wrapper">
+        <div class="transition-primary-color"><img src="/images/logo-white.svg" loading="lazy" alt="" class="transition-logo" width="48" height="54" decoding="async"></div>
       </div>
-    </div>
-  </header>
-
-  <div class="mnav" id="mnav" aria-hidden="true">
-    <nav aria-label="Mobilna navigacija">
-      <ol>
-        <li><a href="/"><small>01</small>Naslovna</a></li>
-        <li><a href="/o-nama"><small>02</small>O nama</a></li>
-        <li><a href="/#usluge"><small>03</small>Usluge</a><div class="sub">{services.map(s => <a href={`/${s.slug}`}>{s.title}</a>)}</div></li>
-        <li><a href="/ugovori-termin"><small>04</small>Ugovori termin</a></li>
-        <li><a href="/kontakt"><small>05</small>Kontakt</a></li>
-      </ol>
-    </nav>
-    <div class="mnav-foot">
-      <div><a href={site.mapsUrl} target="_blank" rel="noopener">{site.street}<br />{site.postalCode} {site.city}</a></div>
-      <div class="r"><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a><Social labels={false} /></div>
-    </div>
-  </div>
+      <div class="popup-menu">
+        <div class="menu-items-wrapper">
+          <a href="/" class="link-menu w-inline-block">
+            <div class="menu-items-trigger">
+              <div class="feature-container is__home">
+                <div class="text-size-body-normal">1</div>
+                <div class="text-size-h2 is__menu">Naslovna</div>
+              </div><img src="/images/arrow-black-next.svg" loading="lazy" alt="" class="menu-itame-vector" width="18" height="17" decoding="async">
+              <div class="menu-overlay"></div>
+            </div>
+          </a>
+          <div class="gold-line is__black"></div>
+          <a href="/o-nama" class="link-menu w-inline-block">
+            <div class="menu-items-trigger">
+              <div class="feature-container is__home">
+                <div class="text-size-body-normal">2</div>
+                <div class="text-size-h2 is__menu">O nama</div>
+              </div><img src="/images/arrow-black-next.svg" loading="lazy" alt="" class="menu-itame-vector" width="18" height="17" decoding="async">
+              <div class="menu-overlay"></div>
+            </div>
+          </a>
+          <div class="gold-line is__black"></div>
+          <a href="/protetika" class="link-menu w-inline-block">
+            <div class="menu-items-trigger">
+              <div class="feature-container is__home">
+                <div class="text-size-body-normal">3</div>
+                <div class="text-size-h2 is__menu">Protetika</div>
+              </div><img src="/images/arrow-black-next.svg" loading="lazy" alt="" class="menu-itame-vector" width="18" height="17" decoding="async">
+              <div class="menu-overlay"></div>
+            </div>
+          </a>
+          <div class="gold-line is__black"></div>
+          <a href="/implantologija" class="link-menu w-inline-block">
+            <div class="menu-items-trigger">
+              <div class="feature-container is__home">
+                <div class="text-size-body-normal">4</div>
+                <div class="text-size-h2 is__menu">Implantologija</div>
+              </div><img src="/images/arrow-black-next.svg" loading="lazy" alt="" class="menu-itame-vector" width="18" height="17" decoding="async">
+              <div class="menu-overlay"></div>
+            </div>
+          </a>
+          <div class="gold-line is__black"></div>
+          <a href="/konzervativa" class="link-menu w-inline-block">
+            <div class="menu-items-trigger">
+              <div class="feature-container is__home">
+                <div class="text-size-body-normal">5</div>
+                <div class="text-size-h2 is__menu">Konzervativa</div>
+              </div><img src="/images/arrow-black-next.svg" loading="lazy" alt="" class="menu-itame-vector" width="18" height="17" decoding="async">
+              <div class="menu-overlay"></div>
+            </div>
+          </a>
+          <div class="gold-line is__black"></div>
+        </div>
+        <div class="info-menu-container"><img src="/images/logo-white.svg" loading="lazy" alt="" class="menu-logo" width="48" height="54" decoding="async">
+          <div class="info-menu-address-container">
+            <div class="text-size-h4 is__menu">Vukovarska 31, <br>31 000 Osijek, Croatia</div>
+            <a href="tel:+38531206402" class="text-size-body-large is__menu" style="color:inherit;text-decoration:none">+385 31 206 402</a>
+            <a href="mailto:info@dentalharing.com" class="text-size-body-normal footer-menu-link is__menu">info@dentalharing.com</a>
+          </div>
+          <div class="social-icon-container"><a href="https://www.instagram.com/dentalstudioharing" target="_blank" rel="noopener me" aria-label="Dental Haring na Instagramu"><img src="/images/instagram.svg" loading="lazy" alt="" class="social-icon" width="19" height="19" decoding="async"></a><a href="https://www.facebook.com/p/Dental-studio-Haring-100090626032852/" target="_blank" rel="noopener me" aria-label="Dental Haring na Facebooku"><img src="/images/facebook.svg" loading="lazy" alt="" class="social-icon" width="10" height="19" decoding="async"></a><img src="/images/x.svg" loading="lazy" alt="" aria-hidden="true" class="social-icon" width="21" height="19" decoding="async"></div>
+          <div class="gold-line"></div>
+          <div class="footer-menu-wrapper">
+            <div class="footer-menu-list is__menu">
+              <a href="/kontakt" class="text-size-body-normal footer-menu-link is__menu">Kontakt</a>
+              <a href="/politika-privatnosti" class="text-size-body-normal footer-menu-link is__menu">Politika privatnosti</a>
+              <a href="/politika-kolacica" class="text-size-body-normal footer-menu-link is__menu">Politika kolačića</a>
+              <a href="/uvjeti-koristenja" class="text-size-body-normal footer-menu-link is__menu">Uvjeti korištenja</a>
+            </div>
+          </div>
+          <div class="gold-line"></div>
+          <div class="menu-copyright-container">
+            <div class="text-size-h4 is__menu is__copyright">Sva prava pridržana ©2024 Dental Haring</div>
+          </div>
+        </div>
+      </div>
+    </header>
 
   <main id="main">
     <slot />
+    {cta && <div class="rule" aria-hidden="true"></div>}
     {cta && <Cta />}
   </main>
 
@@ -135,7 +193,7 @@ const ld = graph(dentist(), website(), ...schema);
       <div><nav aria-labelledby="f4"><h2 id="f4"><small>04</small>Pravne</h2><ul><li><a href="/politika-privatnosti">Politika privatnosti</a></li><li><a href="/politika-kolacica">Politika kolačića</a></li><li><a href="/uvjeti-koristenja">Uvjeti korištenja</a></li></ul></nav>
         <h2 class="mt"><small>05</small>Pratite nas</h2><Social /></div>
     </div>
-    <div class="f-word" aria-hidden="true"><span>Dental</span><span>Haring</span></div>
+    <p class="f-word" aria-hidden="true">Dental Haring</p>
     <div class="f-bot"><span>Sva prava pridržana ©{new Date().getFullYear()} Dental Haring, {address}</span><span>Made by Exum</span><a href="#main" class="top-btn">Natrag na vrh ↑</a></div>
   </footer>
 

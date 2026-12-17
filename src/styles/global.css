@@ -533,3 +533,30 @@ legend{font-size:var(--fs-h6);letter-spacing:var(--ls-caps);text-transform:upper
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ---------- v1 round: original details ---------- */
+/* original black divider bars, drawn left → right by the script */
+.rule{height:10px;background:var(--black);transform-origin:left}
+/* O nama statement at the original size */
+.about .stmt{font-size:3rem;line-height:1.05;letter-spacing:-.04rem;max-width:40rem}
+@media (min-width:1440px){.about .stmt{line-height:1}}
+@media (max-width:991px){.about .stmt{font-size:2.5rem;max-width:500px}}
+@media (max-width:767px){.about .stmt{font-size:6.197vw;max-width:none}}
+@media (max-width:479px){.about .stmt{font-size:7.293vw}}
+/* Ordinacija: the left photo is as tall as the right column */
+.clinic-grid{align-items:stretch}
+.clinic .long{aspect-ratio:auto;height:100%;min-height:100%}
+.clinic .long img{height:115%}
+/* booking heading one step smaller */
+.cta .big{font-size:var(--fs-h2);line-height:var(--lh-tight);letter-spacing:var(--ls-h2)}
+/* footer wordmark: solid, full width, letters rise on scroll */
+.f-word{display:block;font-size:13.2vw;line-height:.74;letter-spacing:-.055em;font-weight:380;color:#23282e;-webkit-text-stroke:0;text-transform:uppercase;white-space:nowrap;overflow:hidden;padding:.04em 0 .03em;justify-content:initial}
+/* phone: counters stacked, number + label, thin line on the left (as in the original) */
+@media (max-width:640px){
+  .stats{grid-template-columns:1fr;row-gap:44px}
+  .stat{flex-direction:row;justify-content:flex-start;align-items:flex-start;gap:14px;padding:0 0 0 16px;border-left:1px solid var(--brown-line,#927e70)}
+  .stat .n{font-size:28vw;line-height:.82}
+  .stat .n sup{display:none}
+  .stat dt{order:2;text-align:left;font-size:var(--fs-body);color:var(--ink);max-width:none;margin-top:.15em}
+  .clinic .long{aspect-ratio:4/5;height:auto}
+}

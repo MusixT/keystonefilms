@@ -4,7 +4,6 @@ import Img from '../components/Img.astro';
 import Btn from '../components/Btn.astro';
 import Arrow from '../components/Arrow.astro';
 import Reviews from '../components/Reviews.astro';
-import Gallery from '../components/Gallery.astro';
 import { services } from '../data/site';
 import { webpage, person } from '../lib/schema';
 
@@ -13,21 +12,14 @@ const description = 'Dental Haring, stomatološka ordinacija u Osijeku (Vukovars
 ---
 <Layout {title} {description} page="home" preload="/images/hero-image-p-1600.webp"
   schema={[webpage({ path: '/', name: title, description, image: '/images/hero-image-p-1600.webp' }), person()]}>
-  <section class="hero">
-    <div class="hero-top">
-      <div class="est"><span>Est</span><i></i><span>2012</span></div>
-      <p><span class="line-mask"><span class="hl">Stomatološka ordinacija u Osijeku.</span></span><span class="line-mask"><span class="hl muted">Protetika, implantologija i konzervativa.</span></span></p>
-    </div>
-    <h1 class="wordmark">Dental Haring</h1>
-    <div class="hero-media">
-      <Img name="hero-image" alt="Čekaonica ordinacije Dental Haring u Osijeku" eager sizes="100vw" />
-      <div class="scroll-hint" aria-hidden="true"><i></i>Scroll</div>
-      <a href="/ugovori-termin" class="hero-badge" aria-label="Ugovori termin">
-        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs><text font-size="9.4" letter-spacing="2.6" fill="currentColor"><textPath href="#circ">UGOVORI TERMIN · NOVI OSMIJEH · </textPath></text></svg>
-        <span class="core"><Arrow /></span>
-      </a>
-    </div>
-  </section>
+  <section class="section hero-orig">
+      <div class="hero-container is__home">
+        <div class="display-text-container is__home">
+          <h1 class="text-size-display">Dental Haring</h1>
+        </div>
+        <div class="hero-image-container"><img src="/images/hero-image.webp" loading="eager" sizes="100vw" srcset="/images/hero-image-p-500.webp 500w, /images/hero-image-p-800.webp 800w, /images/hero-image-p-1080.webp 1080w, /images/hero-image-p-1600.webp 1600w, /images/hero-image-p-2000.webp 2000w, /images/hero-image-p-2600.webp 2600w, /images/hero-image.webp 2732w" alt="Čekaonica ordinacije Dental Haring u Osijeku" class="parallax-image" width="2732" height="4096" fetchpriority="high"></div>
+      </div>
+    </section>
 
   <section class="about" id="o-nama" aria-labelledby="about-h">
     <div><h2 class="label reveal-label" id="about-h">O nama</h2></div>
@@ -58,6 +50,7 @@ const description = 'Dental Haring, stomatološka ordinacija u Osijeku (Vukovars
     </div>
   </section>
 
+  <div class="rule" aria-hidden="true"></div>
   <section class="clinic bt" id="ordinacija" aria-labelledby="clinic-h">
     <div class="sec-head">
       <div><div class="label reveal-label">Ordinacija</div></div>
@@ -83,14 +76,6 @@ const description = 'Dental Haring, stomatološka ordinacija u Osijeku (Vukovars
     </dl>
   </section>
 
-  <Gallery id="galerija" label="Galerija" title="Naša <br>ordinacija" items={[
-    { img: '5p2a5918', caption: 'Operacijska dvorana' },
-    { img: '5p2a5927', caption: 'Ordinacija' },
-    { img: '5p2a5907', caption: 'Detalji interijera' },
-    { img: '5p2a5905', caption: 'Čekaonica' },
-    { img: '19', caption: 'Pogled u ordinaciju' },
-    { img: 'footer', caption: 'Čekaonica' },
-  ]} />
 
   <Reviews />
 </Layout>

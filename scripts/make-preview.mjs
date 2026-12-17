@@ -21,6 +21,7 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html'))) {
   // browsers block font files over file:// (CORS), so embed the font in the preview only
   s = s.replace(/url\(\/fonts\/overused-grotesk\.woff2\)/g, `url(data:font/woff2;base64,${font})`);
   s = s.replace(/<link rel="?preload"?[^>]*woff2[^>]*>/, '');
+  s = s.replace(/url\((['"]?)\/images\//g, 'url($1images/'); // CSS images relative (all pages are at the site root)
   s = s.replace(/<link rel="?canonical"?[^>]*>/, '');
   // previews must never be indexed
   s = s.replace(/<meta name="?robots"? content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, nofollow">');
