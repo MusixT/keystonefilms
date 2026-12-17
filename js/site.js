@@ -230,7 +230,18 @@
         .from('.hero-badge, .scroll-hint', { opacity: 0, scale: .6, duration: .9, ease: 'back.out(2)' }, t0 + .9)
         .add(() => loader && loader.remove());
       if (!word.classList.contains('text-size-display')) gsap.to(word, { yPercent: 30, opacity: .2, ease: 'none', scrollTrigger: { trigger: word.closest('section'), start: 'top top', end: '+=600', scrub: true } });
+    } else if (loader && !seen) {
+      // first page of the visit is not the homepage: same preloader, then the page
+      const lp = $('.loader-path'), len = lp.getTotalLength(), count = { v: 0 }, cEl = $('.loader .count');
+      gsap.set(lp, { strokeDasharray: len, strokeDashoffset: len });
+      gsap.timeline({ defaults: { ease: 'expo.inOut' } })
+        .to(lp, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' }, 0)
+        .to(count, { v: 100, duration: 1.4, ease: 'power2.inOut', onUpdate: () => { cEl.textContent = Math.round(count.v); } }, 0)
+        .to(lp, { fill: '#b49f72', duration: .4 }, 1.1)
+        .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1.1 }, 1.6)
+        .add(() => loader.remove());
     } else {
+      if (loader) loader.remove();
       revealPage();
     }
 
