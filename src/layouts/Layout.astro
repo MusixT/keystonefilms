@@ -96,7 +96,7 @@ const ld = graph(dentist(), website(), ...schema);
         <a href="/kontakt" aria-current={page === 'kontakt' ? 'page' : undefined}>Kontakt</a>
       </nav>
       <div class="hdr-cta">
-        <a class="tel" href={site.phoneHref} data-hours={JSON.stringify(site.hours)}><i class="open-dot" hidden title="Ordinacija je trenutno otvorena"></i>{site.phone}</a>
+        <a class="tel" href={site.phoneHref} data-hours={JSON.stringify(site.hours)}><i class="open-dot" aria-hidden="true"></i>{site.phone}</a>
         <Btn href="/ugovori-termin">Ugovori termin</Btn>
         <button class="burger" aria-label="Izbornik" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
       </div>
