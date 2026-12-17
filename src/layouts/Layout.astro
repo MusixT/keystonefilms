@@ -51,7 +51,7 @@ const ld = graph(dentist(), website(), ...schema);
   <link rel="icon" href="/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="/webclip.png" />
   <link rel="preload" href="/fonts/overused-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/switzer-variable.woff2" as="font" type="font/woff2" crossorigin />
   {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <script is:inline>document.documentElement.classList.add('js');setTimeout(function(){if(!window.DH)document.documentElement.classList.add('failsafe')},5000);try{if(sessionStorage.getItem('dh-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
@@ -62,9 +62,7 @@ const ld = graph(dentist(), website(), ...schema);
   {page === 'home' && (
     <div class="loader pre" aria-hidden="true">
       <div class="pre-shut pre-shut-l"></div><div class="pre-shut pre-shut-r"></div>
-      <div class="pre-cap pre-cap-t"><span>Dental Haring<br /><i>Stomatološka ordinacija</i></span><span class="pre-hide-m">Arhitektura osmijeha<br /><i>Est. 2012</i></span><span class="pre-hide-m">Protetika<br /><i>Implantologija · Konzervativa</i></span><span class="r">Osijek<br /><i>Vukovarska 31</i></span></div>
       <p class="pre-word">Dental Haring</p>
-      <div class="pre-cap pre-cap-b"><span>Novi osmijeh,<br />novi ja.</span><span class="pre-hide-m">25+ godina iskustva<br /><i>NajDoktor</i></span><span class="pre-hide-m">+385 31 206 402<br /><i>info@dentalharing.com</i></span><span class="r">Učitavanje<br /><i><b class="pre-pct">000</b> / 100</i></span></div>
     </div>
   )}
   <div class="wipe" aria-hidden="true"><Logo /></div>

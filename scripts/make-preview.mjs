@@ -5,7 +5,7 @@ import path from 'node:path';
 const dir = path.resolve('dist-preview');
 const pages = new Set(fs.readdirSync(dir).filter(f => f.endsWith('.html')).map(f => f.replace(/\.html$/, '')));
 const b64 = (f) => fs.readFileSync(path.join(dir, 'fonts', f)).toString('base64');
-const fonts = ['overused-grotesk.woff2', 'ibm-plex-mono-latin-400-normal.woff2', 'ibm-plex-mono-latin-ext-400-normal.woff2'].map((f) => [f, b64(f)]);
+const fonts = ['overused-grotesk.woff2', 'switzer-variable.woff2'].map((f) => [f, b64(f)]);
 const fixUrl = u => {
   if (!u.startsWith('/') || u.startsWith('//')) return u;
   const [p, hash = ''] = u.split('#');

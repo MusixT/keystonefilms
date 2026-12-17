@@ -325,18 +325,14 @@
         gsap.set(hdr, { yPercent: -100 });
         gsap.set(chars, { yPercent: 0 });
         gsap.set(word, { opacity: 0 });
-        const pw = $('.pre-word', loader), pct = $('.pre-pct', loader);
+        const pw = $('.pre-word', loader);
         // lay the loader word exactly over the hero wordmark, then move it to the centre
         const r = word.getBoundingClientRect();
         Object.assign(pw.style, { left: r.left + 'px', top: r.top + 'px', fontSize: getComputedStyle(word).fontSize });
         const target = innerWidth * (innerWidth <= 760 ? .82 : .42), sc = target / r.width;
         gsap.set(pw, { transformOrigin: '0 0', scale: sc, x: (innerWidth - target) / 2 - r.left, y: innerHeight / 2 - (r.height * sc) / 2 - r.top });
         const pch = SplitText.create(pw, { type: 'chars', charsClass: 'pch', mask: 'chars' }).chars;
-        const cnt = { v: 0 };
-        intro.from('.pre-cap', { opacity: 0, duration: .5, ease: 'none' }, 0)
-          .from(pch, { yPercent: 110, duration: 1, stagger: .045, ease: 'expo.out' }, .1)
-          .to(cnt, { v: 100, duration: 1.7, ease: 'power2.inOut', onUpdate: () => { pct.textContent = String(Math.round(cnt.v)).padStart(3, '0'); } }, 0)
-          .to('.pre-cap', { opacity: 0, duration: .3, ease: 'none' }, 1.75)
+        intro.from(pch, { yPercent: 110, duration: 1, stagger: .045, ease: 'expo.out' }, .1)
           .to('.pre-shut-l', { xPercent: -100, duration: 1, ease: 'expo.inOut' }, 1.8)
           .to('.pre-shut-r', { xPercent: 100, duration: 1, ease: 'expo.inOut' }, 1.8)
           .to(pw, { x: 0, y: 0, scale: 1, duration: 1.15, ease: 'expo.inOut' }, 2)
@@ -434,7 +430,7 @@
     $$('.th-stmt').forEach(st => gsap.from($$('.th-pill', st), { clipPath: 'inset(0% 50% 0% 50% round 999px)', duration: 1.3, stagger: .15, ease: 'expo.inOut', scrollTrigger: { trigger: st, start: 'top 75%' } }));
     // pinned statement: the second photo grows to fill the screen (desktop)
     const pin = $('.th-pin');
-    if (pin && matchMedia('(min-width: 992px)').matches) {
+    if (pin) {
       const inner = $('.th-pin-in', pin), layer = $('.th-layer', pin), px = $('.th-pill-x', pin), over = $('.th-layer-over', pin);
       const clip = () => {
         const a = inner.getBoundingClientRect(), b = px.getBoundingClientRect();
@@ -445,7 +441,7 @@
       tl.set(layer, { visibility: 'visible' }, .3)
         .fromTo(layer, { clipPath: clip }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 1, ease: 'power3.inOut', immediateRender: false }, .3)
         .fromTo($('img', layer), { scale: 1.3 }, { scale: 1, duration: 1, ease: 'power3.inOut', immediateRender: false }, .3)
-        .from(over.children, { y: 50, opacity: 0, stagger: .08, duration: .45, ease: 'power2.out' }, 1.05)
+        .from(over.children, { yPercent: 60, opacity: 0, duration: .45, ease: 'power2.out' }, 1.05)
         .to({}, { duration: .5 });
     }
     // photos wipe up from the bottom while settling
