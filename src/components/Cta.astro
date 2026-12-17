@@ -1,7 +1,7 @@
 ---
 import Btn from './Btn.astro';
 import Img from './Img.astro';
-import { site, address } from '../data/site';
+import { site } from '../data/site';
 ---
 <section class="cta" id="termin" aria-labelledby="cta-h">
   <div class="cta-bg" aria-hidden="true"><Img name="footer" sizes="100vw" /></div>
@@ -14,11 +14,6 @@ import { site, address } from '../data/site';
         <Btn href="/ugovori-termin" variant="gold">Ugovori termin</Btn>
         <Btn href={site.phoneHref} variant="light">Nazovi nas</Btn>
       </div>
-      <address class="cta-info fade-up">
-        <div><small>Adresa</small><a href={site.mapsUrl} target="_blank" rel="noopener">{address}</a></div>
-        <div><small>Telefon</small><a href={site.phoneHref}>{site.phone}</a></div>
-        <div><small>E-mail</small><a href={`mailto:${site.email}`}>{site.email}</a></div>
-      </address>
     </div>
   </div>
 </section>
