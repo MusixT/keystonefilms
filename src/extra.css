@@ -1,0 +1,29 @@
+/* ---- from the original page head ---- */
+body{overflow-x:hidden}
+::-webkit-scrollbar{display:none}
+.splide__track{overflow:visible}
+svg:not(:root){overflow:hidden;display:none}
+
+/* ---- headings whose tag changed for SEO keep the old tag's base look (classes still win) ---- */
+:is(h1,h2,h3,h4,h5,h6,p):where([data-orig="h1"]){font-size:38px;line-height:44px;margin-top:20px;margin-bottom:10px;font-weight:bold}
+:is(h1,h2,h3,h4,h5,h6,p):where([data-orig="h2"]){font-size:32px;line-height:36px;margin-top:20px;margin-bottom:10px;font-weight:bold}
+:is(h1,h2,h3,h4,h5,h6,p):where([data-orig="h3"]){font-size:24px;line-height:30px;margin-top:20px;margin-bottom:10px;font-weight:bold}
+:is(h1,h2,h3,h4,h5,h6,p):where([data-orig="h4"]){font-size:18px;line-height:24px;margin-top:10px;margin-bottom:10px;font-weight:bold}
+:is(h1,h2,h3,h4,h5,h6,p):where([data-orig="h5"]){font-size:14px;line-height:20px;margin-top:10px;margin-bottom:10px;font-weight:bold}
+
+/* ---- forms ---- */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form .is-invalid{border-color:#b5523b!important}
+
+/* ---- motion start states (only when JS runs; a failsafe shows everything after 4s) ---- */
+html.js:not(.no-anim) :is(.gold-line,.line-black,.subtitle-line,.line-gold){transform:scaleX(0);transform-origin:left center}
+html.js:not(.no-anim) .gold-line-vertical{transform:scaleY(0);transform-origin:top center}
+:is(.gold-line,.line-black,.subtitle-line,.line-gold,.gold-line-vertical).is-in{transform:none!important;transition:transform 1.4s cubic-bezier(.65,0,.35,1)}
+.st-word{opacity:.18}
+@media (prefers-reduced-motion:reduce){html.js :is(.gold-line,.line-black,.subtitle-line,.line-gold,.gold-line-vertical){transform:none}.st-word{opacity:1}}
+
+/* ---- menu: open only with its button, on every screen size (the original relied on Webflow interactions) ---- */
+.popup-menu:not(.menu-open){display:none!important}
+
+/* ---- width/height attributes only reserve space (no layout jump); sizing stays with the original CSS ---- */
+:where(img[width][height]){width:auto;height:auto}
