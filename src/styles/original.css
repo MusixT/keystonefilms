@@ -260,6 +260,6 @@ body.overflow__hidden{overflow:hidden}
 
 /* hero title stays on one line after it is split into letters for the animation */
 .hero-orig .text-size-display{white-space:nowrap}
-/* Home hero photo (doctor with a patient): original frame height, faces kept in view, gentle parallax */
-.hero-orig .parallax-image{aspect-ratio:auto;width:100%;height:115%;object-fit:cover;object-position:50% 64%;will-change:transform}
-@media (max-width:991px){.hero-orig .parallax-image{object-position:45% 35%}}
+/* Home hero: waiting room (165974). Original frame height; the whole photo sits in it at full width and
+   slides up while scrolling, from the lit logo down to the sofa and table (brief 01) */
+.hero-orig .parallax-image{aspect-ratio:auto;width:100%;height:auto;min-height:100%;object-fit:cover;object-position:50% 0%;will-change:transform}
