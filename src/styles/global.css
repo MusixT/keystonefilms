@@ -714,3 +714,4 @@ legend{font-size:var(--fs-h6);letter-spacing:var(--ls-caps);text-transform:upper
   .stm-foot{grid-template-columns:1fr}.stm-note{grid-column:1;padding-left:0}
   .layers-lines{display:none}
 }
+.stm.is-pinned .stm-h{margin-top:auto;margin-bottom:auto}
