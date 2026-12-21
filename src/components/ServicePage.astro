@@ -29,8 +29,8 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
     <div class="phero-r" style={`--pos:${heroPos}`}><Img name={heroImg} alt={`${title} — ilustracija`} sizes="(max-width: 991px) 100vw, 50vw" eager /><span class="phero-tag">Dental Haring</span></div>
   </section>
 
-  <section class="about" aria-labelledby="def-h">
-    <div><h2 class="label reveal-label" id="def-h">O usluzi</h2></div>
+  <section class="about" aria-label="O usluzi">
+    <div><div class="label reveal-label">O usluzi</div></div>
     <div>
       <p class="stmt">{stmt}</p>
       <div class="about-foot one">
@@ -41,11 +41,13 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
   </section>
 
   <section class="sec" aria-labelledby="info-h">
+    <div class="sec-head">
+      <div><div class="label reveal-label">Što nudimo</div></div>
+      <h2 class="h2 split" id="info-h">{infoTitle}</h2>
+      <div></div>
+    </div>
     <div class="info">
-      <div class="info-side">
-        <div class="label reveal-label">Što nudimo</div>
-        <h2 class="h3 split" id="info-h">{infoTitle}</h2>
-      </div>
+      <div></div>
       <div class="acc">
         {items.map((it, i) => (
           <div class={`acc-i ${i === 0 ? 'open' : ''}`}>
@@ -66,7 +68,7 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
 
   <section class="qband" aria-labelledby="close-h">
     <div>
-      <h2 class="h3 split" id="close-h">{close.title}</h2>
+      <h2 class="h2 split" id="close-h">{close.title}</h2>
       {close.paras && <div class="qband-text fade-up">{close.paras.map(p => <p>{p}</p>)}</div>}
       <div class="fade-up qband-btn"><Btn href="/ugovori-termin">Dogovorite termin</Btn></div>
     </div>

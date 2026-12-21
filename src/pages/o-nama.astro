@@ -30,9 +30,9 @@ const personFull = { ...person(), hasCredential: edu.map(([y, t, s]) => ({ '@typ
   </section>
 
   <section class="about" aria-labelledby="ab-h">
-    <div><h2 class="label reveal-label" id="ab-h">O nama</h2></div>
+    <div><div class="label reveal-label">O nama</div></div>
     <div>
-      <h3 class="stmt">28 godina iskustva, predanosti i povjerenja.</h3>
+      <h2 class="h2" id="ab-h">28 godina iskustva, predanosti i povjerenja.</h2>
       <p class="about-text fade-up">Dugogodišnje iskustvo, kontinuirano stručno usavršavanje i ljubav prema dentalnoj medicini temelj su na kojem je izgrađen Dental Haring.</p>
       <div class="about-foot one">
         <div class="fade-up">
@@ -62,11 +62,13 @@ const personFull = { ...person(), hasCredential: edu.map(([y, t, s]) => ({ '@typ
   </section>
 
   <section class="sec bt" aria-labelledby="edu-h">
+    <div class="sec-head">
+      <div><div class="label reveal-label">Stručno usavršavanje</div></div>
+      <h2 class="h2 split" id="edu-h">Edukacije <br />i certifikati</h2>
+      <div></div>
+    </div>
     <div class="info">
-      <div class="info-side">
-        <div class="label reveal-label">Stručno usavršavanje</div>
-        <h2 class="h3 split" id="edu-h">Edukacije <br />i certifikati</h2>
-      </div>
+      <div></div>
       <ol class="edu">
         {edu.map(([y, t, sub], i) => (
           <li><small>{String(i + 1).padStart(2, '0')}</small><span class="y">{y}.</span><span class="t">{t}{sub && <span>{sub}</span>}</span></li>

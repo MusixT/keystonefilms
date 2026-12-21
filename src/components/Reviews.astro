@@ -4,9 +4,9 @@ import { reviews } from '../data/site';
 interface Props { title?: string }
 const { title = 'Recenzije pacijenata' } = Astro.props;
 ---
-<section class="rev" id="recenzije" aria-labelledby="rev-h">
+<section class="rev" id="recenzije" aria-label="Recenzije pacijenata">
   <div class="rev-grid">
-    <div><h2 class="label reveal-label" id="rev-h">{title}</h2><div class="qmark" aria-hidden="true">“</div></div>
+    <div><div class="label reveal-label">{title}</div><div class="qmark" aria-hidden="true">“</div></div>
     <div class="rev-stage" aria-live="polite">
       {reviews.map(r => <blockquote class="quote">{r.text}<span class="who">{r.who}</span></blockquote>)}
     </div>
