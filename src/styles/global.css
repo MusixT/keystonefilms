@@ -827,3 +827,22 @@ body.bk-open{overflow:hidden}
 .edu2 b{font-family:"Overused",system-ui,sans-serif;font-weight:300;font-size:var(--fs-h3);letter-spacing:-.03em;line-height:1}
 @media (max-width:991px){.exp-l,.exp-rows{grid-column:1/-1}}
 @media (max-width:640px){.edu2 li{grid-template-columns:36px 1fr auto}.edu2 b{font-size:var(--fs-h4)}}
+
+/* ---------- O nama v33 ---------- */
+/* Hero title: one line across the full width, as the homepage wordmark */
+.ahero .awm{padding:0 var(--pad);line-height:.8}
+.about .stmt .tone{color:var(--muted-dark);opacity:.75}
+/* Edukacije: list in the style of "Ostale usluge" */
+.edu2 .t{font-family:"Overused",system-ui,sans-serif;font-size:var(--fs-h3);letter-spacing:var(--ls-h3);line-height:1.15}
+.edu2 .t span{font-family:"Switzer",system-ui,sans-serif;letter-spacing:-.02em}
+.edu2 li{padding:var(--s-6) 0}
+/* Gallery heading on O nama: a size smaller, on two lines */
+.gal2:not(.gal2-bare) .sec-head .h2{font-size:var(--fs-lead)}
+/* One continuous line down the page (after tyshahello.win), with a small marker where each section starts */
+.o-axis{position:relative}
+.o-axis>section{position:relative}
+.o-axis-line{position:absolute;top:0;bottom:0;left:calc(var(--pad) * .5);width:1px;background:var(--gold);opacity:.6;z-index:5;pointer-events:none;transform-origin:top}
+.o-axis>section::after{content:"";position:absolute;left:calc(var(--pad) * .5 - 4px);top:calc(var(--section) + 2px);width:8px;height:8px;border:1px solid var(--gold);background:var(--bg);transform:rotate(45deg);z-index:6}
+.o-axis>section.about::after,.o-axis>section.gal2::after{background:var(--ink);top:calc(var(--section-lg) + 2px)}
+.o-axis>section.gal2::after{top:calc(var(--section) + 2px)}
+@media (max-width:640px){.o-axis-line,.o-axis>section::after{display:none}}

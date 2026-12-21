@@ -23,25 +23,27 @@ const personFull = { ...person(), hasCredential: edu.map(([y, t, s]) => ({ '@typ
 <Layout {title} {description} page="o-nama" image="/images/about-hero-p-1080.webp" preload="/images/about-hero-p-1600.webp"
   schema={[webpage({ type: 'AboutPage', path: '/o-nama', name: title, description, mainEntity: { '@id': ids.doctor }, image: '/images/about-hero-p-1080.webp' }), personFull, breadcrumb([['Naslovna', '/'], ['O nama', '/o-nama']])]}>
   <section class="ahero">
-    <h1 class="atitle"><span class="ln"><span>Arhitektura</span></span> <span class="ln"><span>osmijeha</span></span></h1>
+    <h1 class="wordmark awm">Arhitektura osmijeha</h1>
     <div class="ahero-line" aria-hidden="true"></div>
     <blockquote>„Kada voliš ono što radiš, to više nije samo tvoj posao – to je tvoj život.“<cite>{doctor.name}, {doctor.title}</cite><img class="sig" src="/images/signature-black.svg" alt={`Potpis: ${doctor.name}`} width="78" height="30" loading="eager" /></blockquote>
     <div class="hero-media" style="--pos:50% 44%"><Img name="about-hero" alt={`${doctor.name}, ${doctor.title} — Dental Haring Osijek`} eager sizes="100vw" /></div>
   </section>
 
-  <!-- 28 godina: same layout as Ordinacija on the homepage (heading left, rows right), on the dark band -->
-  <section class="exp" aria-labelledby="ab-h">
-    <div class="exp-l">
-      <div class="label reveal-label">O nama</div>
-      <h2 class="h2" id="ab-h">28 godina iskustva, <br /><span class="tone">predanosti i povjerenja.</span></h2>
-      <p class="exp-lead fade-up">Dugogodišnje iskustvo, kontinuirano stručno usavršavanje i ljubav prema dentalnoj medicini temelj su na kojem je izgrađen Dental Haring.</p>
-      <div class="exp-btn fade-up"><Btn href="/ugovori-termin" variant="light">Ugovori termin</Btn></div>
+  <div class="o-axis">
+  <i class="o-axis-line" aria-hidden="true"></i>
+  <section class="about" aria-label="O nama">
+    <div><div class="label reveal-label">O nama</div></div>
+    <div>
+      <p class="stmt">28 godina iskustva, predanosti i povjerenja. <span class="tone">Dugogodišnje iskustvo, kontinuirano stručno usavršavanje i ljubav prema dentalnoj medicini temelj su na kojem je izgrađen Dental Haring.</span></p>
+      <div class="about-foot one">
+        <div class="fade-up">
+          <p>Vladimir Haring, dr. med. dent., svoj je profesionalni put započeo 1999. godine, diplomiravši na Stomatološkom fakultetu Sveučilišta u Zagrebu.</p>
+          <p>Tijekom svoje karijere kontinuirano se stručno usavršava na domaćim i međunarodnim edukacijama i kongresima, prateći razvoj suvremene dentalne medicine.</p>
+          <p>Njegovu predanost pacijentima potvrđuju i višestruka priznanja Najdoktor, dodijeljena na temelju iskustava i ocjena pacijenata.</p>
+        </div>
+      </div>
     </div>
-    <ol class="exp-rows">
-      <li><small>01</small><p>Vladimir Haring, dr. med. dent., svoj je profesionalni put započeo 1999. godine, diplomiravši na Stomatološkom fakultetu Sveučilišta u Zagrebu.</p></li>
-      <li><small>02</small><p>Tijekom svoje karijere kontinuirano se stručno usavršava na domaćim i međunarodnim edukacijama i kongresima, prateći razvoj suvremene dentalne medicine.</p></li>
-      <li><small>03</small><p>Njegovu predanost pacijentima potvrđuju i višestruka priznanja Najdoktor, dodijeljena na temelju iskustava i ocjena pacijenata.</p></li>
-    </ol>
+    <div class="side"><Btn href="/ugovori-termin" variant="light">Ugovori termin</Btn></div>
   </section>
 
   <section class="sec" id="vladimir-haring" aria-labelledby="bio-h">
@@ -99,4 +101,5 @@ const personFull = { ...person(), hasCredential: edu.map(([y, t, s]) => ({ '@typ
     { img: 'g-7361-cb', caption: 'Radni prostor ordinacije' },
     { img: 'g-7356-logo', caption: 'Logotip Dental Haring na staklu' },
   ]} />
+  </div>
 </Layout>

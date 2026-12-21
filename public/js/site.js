@@ -458,6 +458,10 @@
        .from([$('.meta', l), $('p', l)], { y: 24, opacity: 0, duration: 1, stagger: .08, ease: 'expo.out' }, '<.4');
     });
 
+    // O nama: the long line draws down as the page scrolls
+    const ax = $('.o-axis-line');
+    if (ax) gsap.fromTo(ax, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.o-axis', start: 'top 70%', end: 'bottom bottom', scrub: true } });
+
     // Desktop: cursor badge over cards
     if (desktop) {
       const cur = $('.cursor');
