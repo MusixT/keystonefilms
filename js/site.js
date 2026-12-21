@@ -25,6 +25,39 @@
   }
   const scrollToEl = el => lenis ? lenis.scrollTo(el, { offset: 0, duration: 1.4 }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 
+  /* ---------- booking pop-up: every link to /ugovori-termin opens it ---------- */
+  const bk = $('.bk');
+  if (bk) {
+    const steps = $$('.bk-step', bk), ctrI = $('.bk-i', bk);
+    const go = n => { steps.forEach((s, i) => s.classList.toggle('is-on', i === n)); if (ctrI) ctrI.textContent = '0' + (n + 1); };
+    let cur = 0;
+    const open = () => { cur = 0; go(0); bk.showModal(); document.body.classList.add('bk-open'); lenis && lenis.stop(); };
+    const close = () => bk.close();
+    bk.addEventListener('close', () => { document.body.classList.remove('bk-open'); lenis && lenis.start(); });
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]'); if (!a) return;
+      const h = a.getAttribute('href') || '';
+      if (/(^|\/)ugovori-termin(\.html)?\/?$/.test(h.split('#')[0]) && !(e.metaKey || e.ctrlKey || e.shiftKey)) {
+        e.preventDefault(); e.stopPropagation(); closeMenu && closeMenu(); open();
+      }
+    }, true);
+    $$('.bk-next', bk).forEach(b => b.addEventListener('click', () => { cur = Math.min(steps.length - 1, cur + 1); go(cur); }));
+    $$('.bk-back', bk).forEach(b => b.addEventListener('click', () => { cur = Math.max(0, cur - 1); go(cur); }));
+    $('.bk-x', bk).addEventListener('click', close);
+    bk.addEventListener('click', e => { if (e.target === bk) close(); });
+  }
+
+  /* ---------- other services list: a small photo follows the pointer ---------- */
+  const fl = $('.oth-float');
+  if (fl && matchMedia('(hover: hover)').matches) {
+    const fi = $('img', fl);
+    $$('.oth-row').forEach(r => {
+      r.addEventListener('mouseenter', () => { fi.src = r.dataset.img; fl.classList.add('on'); });
+      r.addEventListener('mouseleave', () => fl.classList.remove('on'));
+      r.addEventListener('mousemove', e => { fl.style.left = (e.clientX + 24) + 'px'; fl.style.top = (e.clientY - 100) + 'px'; });
+    });
+  }
+
   /* ---------- page transitions ---------- */
   const wipe = $('.wipe');
   const norm = p => p.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '');
@@ -54,8 +87,15 @@
 
   /* ---------- header (original design + centre menu) ---------- */
   const mbar = $('.mbar'), prog = $('.progress');
+  const navEl = $('#site-header'); let lastY = scrollY;
   const onScroll = () => {
     const y = scrollY;
+    if (navEl) {
+      const menuOpen = document.body.classList.contains('menu-open');
+      if (menuOpen || y < 160 || y < lastY - 4) navEl.classList.remove('nav-hide');
+      else if (y > lastY + 4) navEl.classList.add('nav-hide');
+      lastY = y;
+    }
     if (mbar) mbar.classList.toggle('show', y > innerHeight * .5);
     const max = document.documentElement.scrollHeight - innerHeight;
     if (prog) prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
