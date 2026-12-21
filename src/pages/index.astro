@@ -13,6 +13,7 @@ const description = 'Dental Haring, stomatološka ordinacija u Osijeku (Vukovars
   schema={[webpage({ path: '/', name: title, description, image: '/images/cekaonica-165974-p-1086.webp' }), person()]}>
   <section class="section hero-orig">
       <div class="hero-container is__home">
+        <div class="hero-meta"><p class="hero-claim">Arhitektura <br />osmijeha.</p><div class="est"><span>Est</span><i></i><span>2012</span></div></div>
         <div class="display-text-container is__home">
           <h1 class="text-size-display">Dental Haring</h1>
         </div>
@@ -25,7 +26,7 @@ const description = 'Dental Haring, stomatološka ordinacija u Osijeku (Vukovars
     <div class="stm-in">
       <div class="stm-axis" aria-hidden="true"></div>
       <div class="label reveal-label">O nama</div>
-      <h2 class="h2 stm-h" id="about-h">Svaki osmijeh <span class="pill" aria-hidden="true"><Img name="g-7363-ogledalo" sizes="200px" max={800} /></span> ima svoju <span class="pill pill-x" aria-hidden="true"><Img name="5p2a5802" sizes="200px" max={800} /></span> priču.</h2>
+      <h2 class="h2 stm-h" id="about-h">Svaki osmijeh ima svoju <span class="pill pill-x" aria-hidden="true"><Img name="5p2a5802" sizes="200px" max={800} /></span> priču.</h2>
       <div class="stm-foot"><Btn href="/o-nama">Više o nama</Btn></div>
       <div class="stm-layer">
         <Img name="5p2a5802" alt="Pacijentica gleda svoj novi osmijeh u ogledalu, uz dr. Vladimira Haringa" sizes="100vw" max={1600} />
@@ -52,26 +53,24 @@ const description = 'Dental Haring, stomatološka ordinacija u Osijeku (Vukovars
     </div>
   </section>
 
-  <section class="clinic bt" id="ordinacija" aria-labelledby="clinic-h">
+  <section class="clin" id="ordinacija" aria-labelledby="clinic-h">
     <div class="sec-head">
       <div><div class="label reveal-label">Ordinacija</div></div>
       <h2 class="h2 split" id="clinic-h">Uklanjamo neugodnost <br />učestalih posjeta</h2>
       <div></div>
     </div>
-    <div class="clinic-grid">
-      <div class="long"><Img name="home-image-3" class="par" alt="Operacijska dvorana ordinacije Dental Haring" sizes="(max-width: 991px) 100vw, 50vw" /></div>
-      <div class="right">
-        <div class="short"><Img name="g-6995-vlado" class="par" alt="Vladimir Haring, dr. med. dent., uz dentalnu stolicu" sizes="(max-width: 991px) 100vw, 50vw" /></div>
-        <p class="fade-up">Operacijska dvorana u našoj klinici opremljena je najsuvremenijom opremom kao i modernim aparatima za anesteziju.</p>
-        <ol class="feat">
-          <li><small>01</small>Bez ponavljanih injekcija ili privremenih rješenja.</li>
-          <li><small>02</small>Više od 28 godina iskustva</li>
-          <li><small>03</small>Najkvalitetnija i najsuvremenija tehnologija</li>
+    <div class="clin-grid">
+      <div class="clin-ph"><Img name="home-image-3" class="par" alt="Operacijska dvorana ordinacije Dental Haring" sizes="(max-width: 991px) 100vw, 55vw" /></div>
+      <div class="clin-r">
+        <p class="clin-lead fade-up">Operacijska dvorana u našoj klinici opremljena je najsuvremenijom opremom kao i modernim aparatima za anesteziju.</p>
+        <ol class="clin-rows">
+          <li><small>01</small><span>Bez ponavljanih injekcija ili privremenih rješenja.</span></li>
+          <li><small>02</small><span>Više od 28 godina iskustva</span></li>
+          <li><small>03</small><span>Najkvalitetnija i najsuvremenija tehnologija</span></li>
         </ol>
       </div>
     </div>
   </section>
-
 
   <Reviews />
 </Layout>

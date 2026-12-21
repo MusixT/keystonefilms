@@ -5,6 +5,7 @@
    3. Components (layout and look of the approved design)
    ===================================================================== */
 @font-face{font-family:"Overused";src:url(/fonts/overused-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Switzer";src:url(/fonts/switzer-variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
 /* ---------- 1. TOKENS ---------- */
 :root{
@@ -16,7 +17,8 @@
   --brown-line:#927e70;    /* original header / title rule */
   --bronze:#7d6a42;        /* gold for small text on light backgrounds (AA contrast) */
   --brown:#6e5f53;         /* warm secondary text on light */
-  --stone:#ece7e0;         /* warm alternate surface (statement, reviews, closing band) */
+  --stone:#ece7e0;         /* warm alternate surface (statement, closing band) */
+  --mist:#e3e7f1;          /* reviews band (earlier colour) */
   --muted:#565d63;         /* secondary text on light (AA) */
   --muted-dark:#b9bcbf;    /* secondary text on dark (AA) */
   --line:rgba(180,159,114,.6);
@@ -58,7 +60,7 @@ html{-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
-body{background:var(--bg);color:var(--ink);font-family:"Overused",system-ui,sans-serif;font-size:var(--fs-body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:"Switzer",system-ui,sans-serif;letter-spacing:-.02em;font-size:var(--fs-body);line-height:var(--lh-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -70,6 +72,8 @@ address{font-style:normal}
 .skip:focus{top:12px}
 
 h1,h2,h3,h4,h5,h6{font-weight:400}
+/* Headlines and display text keep Overused Grotesk; everything else is Switzer */
+h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.stmt,.quote,.big,.ptitle,.atitle,.wordmark,.f-word,.hero-claim,.text-size-display,.text-size-h1,.text-size-h2,.text-size-h3,.text-size-h4{font-family:"Overused",system-ui,sans-serif}
 .h1{font-size:var(--fs-h1);line-height:.98;letter-spacing:var(--ls-h1)}
 .h2{font-size:var(--fs-h2);line-height:var(--lh-tight);letter-spacing:var(--ls-h2)}
 .h3{font-size:var(--fs-h3);line-height:var(--lh-heading);letter-spacing:var(--ls-h3)}
@@ -273,7 +277,7 @@ html.js .svc .ph img{transform:scale(1.25)}
 .gal-bar i{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0)}
 
 /* Reviews */
-.rev{padding:var(--section) var(--pad);background:var(--stone)}
+.rev{padding:var(--section) var(--pad);background:var(--mist)}
 .rev-grid{display:grid;grid-template-columns:1fr 2.2fr 1fr;gap:var(--col-gap)}
 .rev-stage{position:relative;display:grid}
 .quote{grid-area:1/1;font-size:var(--fs-lead);line-height:1.2;letter-spacing:var(--ls-h3)}
@@ -648,9 +652,10 @@ legend{font-size:var(--fs-h6);letter-spacing:var(--ls-caps);text-transform:upper
 .layers .sec-head .aside{color:var(--muted-dark)}
 .layers-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:start}
 .layer{display:block}
-.layer.l1{grid-column:1/6}
-.layer.l2{grid-column:6/10;margin-top:clamp(60px,12vw,200px)}
-.layer.l3{grid-column:10/13;margin-top:clamp(120px,24vw,400px)}
+/* three equal cards, each one step lower */
+.layer.l1{grid-column:1/5}
+.layer.l2{grid-column:5/9;margin-top:clamp(48px,7vw,110px)}
+.layer.l3{grid-column:9/13;margin-top:clamp(96px,14vw,220px)}
 .layer .ph{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:2px}
 .layer .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease-out)}
 .layer:hover .ph img{transform:scale(1.05)}
@@ -660,6 +665,26 @@ legend{font-size:var(--fs-h6);letter-spacing:var(--ls-caps);text-transform:upper
 .layer small{font-size:var(--fs-h6);color:var(--gold);letter-spacing:.1em}
 .layer h3{font-size:var(--fs-h3);letter-spacing:var(--ls-h3);line-height:1.1}
 .layer p{margin-top:var(--s-3);color:var(--muted-dark);max-width:26em}
-@media (max-width:991px){.layer.l1{grid-column:1/8}.layer.l2{grid-column:8/13;margin-top:clamp(60px,14vw,160px)}.layer.l3{grid-column:3/10;margin-top:var(--s-8)}}
+@media (max-width:991px){.layer.l1{grid-column:1/7}.layer.l2{grid-column:7/13;margin-top:clamp(48px,10vw,110px)}.layer.l3{grid-column:1/7;margin-top:var(--s-6)}}
 @media (max-width:640px){.layers-grid{grid-template-columns:1fr;gap:var(--s-8)}.layer.l1,.layer.l2,.layer.l3{grid-column:1;margin-top:0}.stm-axis{display:none}}
 @media (max-width:991px){.stm.is-pinned .stm-in{padding-bottom:110px}.stm-over{padding-bottom:120px}}
+
+/* Home hero: claim and year sit just above the wordmark */
+.hero-meta{display:flex;justify-content:space-between;align-items:flex-end;width:100%;padding:0 var(--pad);margin-bottom:var(--s-4);box-sizing:border-box}
+.hero-claim{font-size:var(--fs-h4);line-height:1.1;letter-spacing:var(--ls-h3);color:var(--ink)}
+/* Statement photo: centred between the doctor and the patient, on the smile */
+.pill img{object-position:58% 52%}
+.stm-layer>img{object-position:58% 50%}
+/* Ordinacija: one photo, a lead paragraph and three rows */
+.clin{padding:var(--section) var(--pad)}
+.clin-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:end}
+.clin-ph{aspect-ratio:4/3;overflow:hidden;border-radius:2px}
+.clin-ph img{width:100%;height:112%;object-fit:cover}
+.clin-lead{font-size:var(--fs-h5);line-height:1.5;color:var(--ink);max-width:30em}
+.clin-rows{list-style:none;margin-top:var(--s-7);border-top:1px solid var(--line-dark)}
+.clin-rows li{display:grid;grid-template-columns:48px 1fr;align-items:baseline;padding:var(--s-5) 0;border-bottom:1px solid var(--line-dark);font-size:var(--fs-h5);line-height:1.4}
+.clin-rows small{font-size:var(--fs-h6);letter-spacing:.12em;color:var(--bronze)}
+@media (max-width:991px){.clin-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.hero-claim{font-size:var(--fs-h5)}}
+/* Statement line: the one very large sentence (96px at 1440, as set on the canvas) */
+.stm-h.h2{font-size:clamp(2.75rem,6.667vw,7.5rem);line-height:1.02;letter-spacing:-.045em}

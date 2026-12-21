@@ -306,10 +306,6 @@
     }
 
     // Full-width hero images: parallax only
-    // Home hero: the photo is taller than its frame; scrolling slides it up from the logo to the sofa and table
-    $$('.hero-orig .hero-image-container').forEach(m => { const img = $('img', m);
-      gsap.fromTo(img, { y: 0 }, { y: () => -Math.max(0, img.offsetHeight - m.clientHeight), ease: 'none',
-        scrollTrigger: { trigger: m, start: 0, end: 'bottom top', scrub: true, invalidateOnRefresh: true } }); });
     $$('.hero-media').forEach(m => gsap.fromTo($('img', m), { yPercent: 0 }, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: m, start: 'top top', end: 'bottom top', scrub: true } }));
 
     // Inner page hero: title letters + image curtain
