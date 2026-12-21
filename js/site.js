@@ -92,7 +92,7 @@
     const y = scrollY;
     if (navEl) {
       const menuOpen = document.body.classList.contains('menu-open');
-      if (menuOpen || y < 160 || y < lastY - 4) navEl.classList.remove('nav-hide');
+      if (menuOpen || y < 80 || y < lastY - 4) navEl.classList.remove('nav-hide');
       else if (y > lastY + 4) navEl.classList.add('nav-hide');
       lastY = y;
     }
@@ -201,8 +201,7 @@
   });
 
   /* ---------- clinic gallery: arrows + lightbox ---------- */
-  const initGallery = () => {
-    const g = $('.gal2'); if (!g) return;
+  const initGallery = () => $$('.gal2').forEach(g => {
     const track = $('.gal2-track', g), items = $$('.gal2-item', g), ctr = $('.gal2-i', g);
     const prev = $('.gal2-ctrl .prev', g), next = $('.gal2-ctrl .next', g);
     const pad = n => String(n).padStart(2, '0');
@@ -229,7 +228,7 @@
     $('.lb-next', lb).onclick = () => show(cur + 1);
     lb.addEventListener('click', e => { if (e.target === lb) close(); });
     lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
-  };
+  });
   initGallery();
 
   /* ---------- reviews slider ---------- */
@@ -262,8 +261,8 @@
       bars.forEach((d, i) => gsap.set(d, { scaleX: i < qi ? 1 : 0 }));
       gsap.fromTo(bars[qi], { scaleX: 0 }, { scaleX: 1, duration: 7, ease: 'none', onComplete: () => show(qi + 1) });
     }
-    $('.rbtn.next').onclick = () => show(qi + 1);
-    $('.rbtn.prev').onclick = () => show(qi - 1);
+    $('.rev .rbtn.next').onclick = () => show(qi + 1);
+    $('.rev .rbtn.prev').onclick = () => show(qi - 1);
     if (animate) ScrollTrigger.create({ trigger: '.rev', start: 'top 70%', once: true, onEnter: run });
     else run();
   };
