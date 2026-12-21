@@ -848,3 +848,14 @@ body.bk-open{overflow:hidden}
 .tim-sec>*:not(.layers-lines){position:relative;z-index:1}
 .layers-lines.dark i{background:var(--line-dark)}
 @media (max-width:991px){.tim-sec .layers-lines{display:none}}
+/* O nama: one line from under the hero photo down through "Osnivač ordinacije", ending at Edukacije.
+   It runs over the section colours but under photos and text. */
+.o-axis{position:relative}
+.o-axis>section{position:static}
+.o-axis>section>*{position:relative;z-index:2}
+.o-axis-line{position:absolute;top:0;bottom:0;z-index:1;width:1px;background:var(--gold);opacity:.55;pointer-events:none;transform-origin:top;
+  left:calc(var(--pad) + (100% - 2 * var(--pad) - 2 * var(--col-gap)) / 4.2 + var(--col-gap) / 2)}
+@media (max-width:991px){.o-axis-line{display:none}}
+/* Edukacije: row lines run the full width of the page */
+.edu2{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad))}
+.edu2 li{padding-left:var(--pad);padding-right:var(--pad)}
