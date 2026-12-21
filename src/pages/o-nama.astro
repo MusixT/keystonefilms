@@ -29,8 +29,6 @@ const personFull = { ...person(), hasCredential: edu.map(([y, t, s]) => ({ '@typ
     <div class="hero-media" style="--pos:50% 44%"><Img name="about-hero" alt={`${doctor.name}, ${doctor.title} — Dental Haring Osijek`} eager sizes="100vw" /></div>
   </section>
 
-  <div class="o-axis">
-  <i class="o-axis-line" aria-hidden="true"></i>
   <section class="about" aria-label="O nama">
     <div><div class="label reveal-label">O nama</div></div>
     <div>
@@ -62,7 +60,8 @@ const personFull = { ...person(), hasCredential: edu.map(([y, t, s]) => ({ '@typ
     </div>
   </section>
 
-  <section class="sec bt" aria-labelledby="edu-h">
+  <div class="rule" aria-hidden="true"></div>
+  <section class="sec" aria-labelledby="edu-h">
     <div class="sec-head">
       <div><div class="label reveal-label">Stručno usavršavanje</div></div>
       <h2 class="h2 split" id="edu-h">Edukacije <br />i certifikati</h2>
@@ -75,7 +74,9 @@ const personFull = { ...person(), hasCredential: edu.map(([y, t, s]) => ({ '@typ
     </ol>
   </section>
 
-  <section class="sec bt" id="tim" aria-labelledby="tim-h">
+  <div class="rule" aria-hidden="true"></div>
+  <section class="sec tim-sec" id="tim" aria-labelledby="tim-h">
+    <div class="layers-lines dark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="sec-head">
       <div><div class="label reveal-label">Tim</div></div>
       <h2 class="h2 split" id="tim-h">Tim stručnjaka</h2>
@@ -90,8 +91,6 @@ const personFull = { ...person(), hasCredential: edu.map(([y, t, s]) => ({ '@typ
       ))}
     </ul>
   </section>
-
-  </div>
 
   <Gallery id="galerija" label="Naša ordinacija" title="Spoj suvremene tehnologije <br>i ugodnog ambijenta" items={[
     { img: 'cekaonica-165974', caption: 'Čekaonica' },

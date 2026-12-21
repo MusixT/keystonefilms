@@ -836,14 +836,6 @@ body.bk-open{overflow:hidden}
 .edu2 .t{font-family:"Overused",system-ui,sans-serif;font-size:var(--fs-h3);letter-spacing:var(--ls-h3);line-height:1.15}
 .edu2 .t span{font-family:"Switzer",system-ui,sans-serif;letter-spacing:-.02em}
 .edu2 li{padding:var(--s-6) 0}
-/* One continuous line down the page, on the edge of the label column (after tyshahello.win).
-   It runs over the section colours but under photos and text, so it disappears behind them. */
-.o-axis{position:relative}
-.o-axis>section{position:static}
-.o-axis>section>*{position:relative;z-index:2}
-.o-axis-line{position:absolute;top:0;bottom:0;z-index:1;width:1px;background:var(--gold);opacity:.55;pointer-events:none;transform-origin:top;
-  left:calc(var(--pad) + (100% - 2 * var(--pad) - 2 * var(--col-gap)) / 4.2 + var(--col-gap) / 2)}
-@media (max-width:991px){.o-axis-line{display:none}}
 /* Tim: three cards stepping down, as Usluge on the homepage */
 @media (min-width:992px){.team li:nth-child(2){margin-top:clamp(40px,6vw,96px)}.team li:nth-child(3){margin-top:clamp(80px,12vw,192px)}}
 /* Gallery (O nama): heading at the H2 size on two lines, arrows on their own row, three column lines as in Usluge */
@@ -851,3 +843,8 @@ body.bk-open{overflow:hidden}
 .gal2>*:not(.layers-lines):not(.lb){position:relative;z-index:1}
 .gal2:not(.gal2-bare) .sec-head{grid-template-columns:1fr 3.2fr}
 .gal2:not(.gal2-bare) .gal2-ctrl{grid-column:1/-1;flex-direction:row;justify-content:flex-end;align-items:center;gap:var(--s-5)}
+/* Tim: three column lines (as Usluge), dark on light */
+.tim-sec{position:relative}
+.tim-sec>*:not(.layers-lines){position:relative;z-index:1}
+.layers-lines.dark i{background:var(--line-dark)}
+@media (max-width:991px){.tim-sec .layers-lines{display:none}}
