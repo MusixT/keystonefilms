@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Img from '../components/Img.astro';
 import Btn from '../components/Btn.astro';
 import Reviews from '../components/Reviews.astro';
+import Gallery from '../components/Gallery.astro';
 import { services } from '../data/site';
 import { webpage, person } from '../lib/schema';
 
@@ -67,13 +68,13 @@ const description = 'Dental Haring, stomatološka ordinacija u Osijeku (Vukovars
         <li><span>Najkvalitetnija i najsuvremenija tehnologija</span><b>03</b></li>
       </ol>
     </div>
-    <div class="collage">
-      <figure class="c1"><Img name="cekaonica-165974" alt="Čekaonica ordinacije Dental Haring" sizes="(max-width: 767px) 50vw, 40vw" /></figure>
-      <figure class="c2"><Img name="g-7363-ogledalo" alt="Dentalna stolica u ogledalu" sizes="(max-width: 767px) 50vw, 30vw" /></figure>
-      <figure class="c3"><Img name="g-164941-fotelja" alt="Fotelja, ogledalo i biljka u čekaonici" sizes="(max-width: 767px) 50vw, 25vw" /></figure>
-      <figure class="c4"><Img name="g-164942-prozor" alt="Fotelja uz prozor i komoda" sizes="(max-width: 767px) 50vw, 35vw" /></figure>
-      <figure class="c5"><Img name="g-7361-cb" alt="Radni prostor ordinacije" sizes="(max-width: 767px) 50vw, 25vw" /></figure>
-    </div>
+    <Gallery bare id="ordinacija-galerija" items={[
+      { img: 'cekaonica-165974', caption: 'Čekaonica' },
+      { img: 'g-7363-ogledalo', caption: 'Dentalna stolica u ogledalu' },
+      { img: 'g-164941-fotelja', caption: 'Fotelja, ogledalo i biljka u čekaonici' },
+      { img: 'g-164942-prozor', caption: 'Fotelja uz prozor i komoda' },
+      { img: 'g-7361-cb', caption: 'Radni prostor ordinacije' },
+    ]} />
   </section>
 
   <Reviews />

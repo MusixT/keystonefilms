@@ -4,8 +4,9 @@ import fs from 'node:fs';
 import Img from './Img.astro';
 import Arrow from './Arrow.astro';
 interface Item { img: string; caption: string }
-interface Props { label: string; title: string; items: Item[]; id?: string }
-const { label, title, items, id = 'galerija' } = Astro.props;
+interface Props { label?: string; title?: string; items: Item[]; id?: string; bare?: boolean }
+// bare: no heading of its own (sits inside another section), four photos in view, light colours
+const { label = '', title = '', items, id = 'galerija', bare = false } = Astro.props;
 const files = fs.readdirSync('public/images');
 const full = (name: string) => {
   const w = files.map(f => f.match(new RegExp('^' + name + '-p-(\\d+)\\.webp$'))).filter(Boolean).map(m => +m![1]).sort((a, b) => a - b);
@@ -13,10 +14,10 @@ const full = (name: string) => {
 };
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
-<section class="gal2" id={id} aria-labelledby={id + '-h'}>
-  <div class="sec-head">
-    <div><div class="label reveal-label">{label}</div></div>
-    <h2 class="h2 split" id={id + '-h'} set:html={title} />
+<section class={`gal2${bare ? ' gal2-bare' : ''}`} id={id} aria-labelledby={bare ? undefined : id + '-h'} aria-label={bare ? 'Galerija ordinacije' : undefined}>
+  <div class={bare ? 'gal2-barhead' : 'sec-head'}>
+    {!bare && <div><div class="label reveal-label">{label}</div></div>}
+    {!bare && <h2 class="h2 split" id={id + '-h'} set:html={title} />}
     <div class="gal2-ctrl">
       <span class="gal2-ctr" aria-hidden="true"><span class="gal2-i">01</span> / {pad(items.length)}</span>
       <div class="rev-btns">
