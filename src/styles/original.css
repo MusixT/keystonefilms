@@ -262,3 +262,5 @@ body.overflow__hidden{overflow:hidden}
 .hero-orig .text-size-display{white-space:nowrap}
 /* Home hero: waiting room (165974), framed on the vase in the middle; no strong parallax */
 .hero-orig .parallax-image{aspect-ratio:auto;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+/* Desktop/tablet hero: the wide waiting-room photo with the lit logo; phones keep the tall photo */
+@media (min-width:768px){.hero-orig .parallax-image{object-position:50% 42%}}
