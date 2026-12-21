@@ -881,3 +881,10 @@ body.bk-open{overflow:hidden}
 .shero-ph img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
 .shero-intro{grid-column:9/13;font-size:var(--fs-h5);line-height:1.4;color:var(--ink)}
 @media (max-width:767px){.shero-ph,.shero-intro{grid-column:1/-1}.shero-intro{order:-1}}
+/* Split page tops (services, kontakt, termin): one title size for all of them, set so the longest word fits half the screen */
+.phero .ptitle{font-size:var(--fs-display-half)}
+:root{--fs-display-half:6.1vw}
+@media (max-width:991px){:root{--fs-display-half:11.2vw}}
+/* header is sticky (in the flow), so the split top fills the rest of the screen */
+.phero{padding-top:0;min-height:calc(100svh - 62px)}
+@media (max-width:991px){.phero{min-height:0}}
