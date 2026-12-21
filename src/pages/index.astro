@@ -27,16 +27,17 @@ const description = 'Dental Haring, stomatološka ordinacija u Osijeku (Vukovars
       <div class="stm-axis" aria-hidden="true"></div>
       <div class="label reveal-label">O nama</div>
       <h2 class="h2 stm-h" id="about-h">Svaki osmijeh ima svoju <span class="pill pill-x" aria-hidden="true"><Img name="5p2a5802" sizes="200px" max={800} /></span> priču.</h2>
-      <div class="stm-foot"><Btn href="/o-nama">Više o nama</Btn></div>
+      <div class="stm-foot"><p class="stm-note">Naš je cilj očuvati zdravlje i prirodnu ljepotu vašeg osmijeha, a naša misija vratiti vam samopouzdanje i izgraditi dugoročan odnos povjerenja kroz individualan pristup svakom pacijentu.</p></div>
       <div class="stm-layer">
         <Img name="5p2a5802" alt="Pacijentica gleda svoj novi osmijeh u ogledalu, uz dr. Vladimira Haringa" sizes="100vw" max={1600} />
-        <div class="stm-over"><p class="stmt">Naš je cilj očuvati zdravlje i prirodnu ljepotu vašeg osmijeha, a naša misija vratiti vam samopouzdanje i izgraditi dugoročan odnos povjerenja kroz individualan pristup svakom pacijentu.</p></div>
+        <div class="stm-over"><p class="stmt">Naš je cilj očuvati zdravlje i prirodnu ljepotu vašeg osmijeha, a naša misija vratiti vam samopouzdanje i izgraditi dugoročan odnos povjerenja kroz individualan pristup svakom pacijentu.</p><div class="stm-cta"><Btn href="/o-nama" variant="light">Više o nama</Btn></div></div>
       </div>
     </div>
   </section>
 
   <!-- Usluge: three staggered layers on a dark band -->
   <section class="layers" id="usluge" aria-labelledby="svc-h">
+    <div class="layers-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="sec-head">
       <div><div class="label reveal-label">Usluge</div></div>
       <h2 class="h2 split" id="svc-h">Stomatološke <br />i estetske usluge</h2>
@@ -44,7 +45,7 @@ const description = 'Dental Haring, stomatološka ordinacija u Osijeku (Vukovars
     </div>
     <div class="layers-grid">
       {services.map((sv, i) => (
-        <a class={`layer l${i + 1}`} href={`/${sv.slug}`} data-cursor="Pogledaj">
+        <a class={`layer l${i + 1}`} href={`/${sv.slug}`}>
           <span class="ph"><Img name={sv.img} alt={`${sv.title} — ilustracija`} sizes="(max-width: 767px) 100vw, 40vw" max={1600} /></span>
           <span class="meta"><small>{sv.num}</small><h3>{sv.title}</h3></span>
           <p>{sv.teaser}</p>
@@ -53,23 +54,21 @@ const description = 'Dental Haring, stomatološka ordinacija u Osijeku (Vukovars
     </div>
   </section>
 
+  <!-- Ordinacija: two-tone heading and short text on the left, three numbered rows on the right, a wide photo below -->
   <section class="clin" id="ordinacija" aria-labelledby="clinic-h">
-    <div class="sec-head">
-      <div><div class="label reveal-label">Ordinacija</div></div>
-      <h2 class="h2 split" id="clinic-h">Uklanjamo neugodnost <br />učestalih posjeta</h2>
-      <div></div>
-    </div>
-    <div class="clin-grid">
-      <div class="clin-ph"><Img name="home-image-3" class="par" alt="Operacijska dvorana ordinacije Dental Haring" sizes="(max-width: 991px) 100vw, 55vw" /></div>
-      <div class="clin-r">
+    <div class="clin-top">
+      <div class="clin-l">
+        <div class="label reveal-label">Ordinacija</div>
+        <h2 class="h2" id="clinic-h">Uklanjamo neugodnost <br /><span class="tone">učestalih posjeta</span></h2>
         <p class="clin-lead fade-up">Operacijska dvorana u našoj klinici opremljena je najsuvremenijom opremom kao i modernim aparatima za anesteziju.</p>
-        <ol class="clin-rows">
-          <li><small>01</small><span>Bez ponavljanih injekcija ili privremenih rješenja.</span></li>
-          <li><small>02</small><span>Više od 28 godina iskustva</span></li>
-          <li><small>03</small><span>Najkvalitetnija i najsuvremenija tehnologija</span></li>
-        </ol>
       </div>
+      <ol class="clin-rows">
+        <li><span>Bez ponavljanih injekcija ili privremenih rješenja.</span><b>01</b></li>
+        <li><span>Više od 28 godina iskustva</span><b>02</b></li>
+        <li><span>Najkvalitetnija i najsuvremenija tehnologija</span><b>03</b></li>
+      </ol>
     </div>
+    <div class="clin-ph"><Img name="home-image-3" class="par" alt="Operacijska dvorana ordinacije Dental Haring" sizes="100vw" /></div>
   </section>
 
   <Reviews />

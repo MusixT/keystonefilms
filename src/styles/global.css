@@ -647,7 +647,7 @@ legend{font-size:var(--fs-h6);letter-spacing:var(--ls-caps);text-transform:upper
 .stm-over{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--pad) var(--pad) clamp(48px,7vw,110px)}
 .stm-over .stmt{max-width:17em;color:#fff}
 /* ---------- Homepage services: staggered layers on a dark band ---------- */
-.layers{background:var(--black);color:var(--bg);padding:var(--section) var(--pad)}
+.layers{background:var(--ink);color:var(--bg);padding:var(--section) var(--pad);position:relative}
 .layers .label{color:var(--gold)}
 .layers .sec-head .aside{color:var(--muted-dark)}
 .layers-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:start}
@@ -675,16 +675,42 @@ legend{font-size:var(--fs-h6);letter-spacing:var(--ls-caps);text-transform:upper
 /* Statement photo: centred between the doctor and the patient, on the smile */
 .pill img{object-position:58% 52%}
 .stm-layer>img{object-position:58% 50%}
-/* Ordinacija: one photo, a lead paragraph and three rows */
-.clin{padding:var(--section) var(--pad)}
-.clin-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:end}
-.clin-ph{aspect-ratio:4/3;overflow:hidden;border-radius:2px}
-.clin-ph img{width:100%;height:112%;object-fit:cover}
-.clin-lead{font-size:var(--fs-h5);line-height:1.5;color:var(--ink);max-width:30em}
-.clin-rows{list-style:none;margin-top:var(--s-7);border-top:1px solid var(--line-dark)}
-.clin-rows li{display:grid;grid-template-columns:48px 1fr;align-items:baseline;padding:var(--s-5) 0;border-bottom:1px solid var(--line-dark);font-size:var(--fs-h5);line-height:1.4}
-.clin-rows small{font-size:var(--fs-h6);letter-spacing:.12em;color:var(--bronze)}
-@media (max-width:991px){.clin-grid{grid-template-columns:1fr}}
 @media (max-width:640px){.hero-claim{font-size:var(--fs-h5)}}
 /* Statement line: the one very large sentence (96px at 1440, as set on the canvas) */
 .stm-h.h2{font-size:clamp(2.75rem,6.667vw,7.5rem);line-height:1.02;letter-spacing:-.045em}
+
+/* ---------- v24 ---------- */
+/* Hero: claim and year on one line above the wordmark, aligned with its letters, with a hairline under them */
+.hero-meta{padding:0 .9vw var(--s-3);border-bottom:1px solid var(--line-dark);margin-bottom:var(--s-3)}
+/* Statement: centred line; the mission sits under it on the right of the axis; the button appears with the photo */
+.stm-h{text-align:center;margin-left:auto;margin-right:auto}
+.stm-foot{border-top:1px solid var(--line-dark);padding-top:var(--s-5);display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.stm-note{grid-column:2;font-size:var(--fs-body);line-height:1.5;color:var(--muted);max-width:30em;padding-left:var(--s-5)}
+.stm-cta{margin-top:var(--s-6)}
+/* Services: thin column lines behind the three cards */
+.layers>*:not(.layers-lines){position:relative;z-index:1}
+.layers-lines{position:absolute;inset:0;pointer-events:none;z-index:0}
+.layers-lines i{position:absolute;top:0;bottom:0;width:1px;background:var(--line-light)}
+.layers-lines i:nth-child(1){left:var(--pad)}
+.layers-lines i:nth-child(2){left:calc(var(--pad) + (100% - 2 * var(--pad) + var(--gap)) / 3 - var(--gap) / 2)}
+.layers-lines i:nth-child(3){left:calc(var(--pad) + (100% - 2 * var(--pad) + var(--gap)) * 2 / 3 - var(--gap) / 2)}
+.layers-lines i:nth-child(4){right:var(--pad)}
+/* Ordinacija */
+.clin{padding:var(--section) var(--pad) 0;background:var(--bg)}
+.clin-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:start}
+.clin-l{grid-column:1/7}
+.clin-l .h2{margin-top:var(--s-5)}
+.clin-l .tone{color:var(--muted-dark)}
+.clin-lead{margin-top:var(--s-6);font-size:var(--fs-body);line-height:1.55;color:var(--muted);max-width:26em}
+.clin-rows{grid-column:8/13;list-style:none;margin-top:var(--s-7);border-top:1px solid var(--line-dark)}
+.clin-rows li{display:flex;justify-content:space-between;align-items:center;gap:var(--s-6);padding:var(--s-5) 0;border-bottom:1px solid var(--line-dark)}
+.clin-rows span{font-size:var(--fs-h5);line-height:1.35;max-width:20em}
+.clin-rows b{font-family:"Overused",system-ui,sans-serif;font-weight:300;font-size:var(--fs-h2);line-height:1;letter-spacing:-.04em;color:var(--ink)}
+.clin-ph{margin:clamp(64px,8vw,120px) calc(-1 * var(--pad)) 0;aspect-ratio:21/9;overflow:hidden}
+.clin-ph img{width:100%;height:116%;object-fit:cover;object-position:50% 55%}
+@media (max-width:991px){
+  .clin-l,.clin-rows{grid-column:1/-1}
+  .clin-ph{aspect-ratio:4/3}
+  .stm-foot{grid-template-columns:1fr}.stm-note{grid-column:1;padding-left:0}
+  .layers-lines{display:none}
+}
