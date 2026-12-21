@@ -52,32 +52,29 @@
     gsap.fromTo(wipe, { yPercent: 0 }, { yPercent: -100, duration: .9, ease: 'expo.inOut', delay: .05 });
   };
 
-  /* ---------- header ---------- */
-  const hdr = $('.hdr'), mbar = $('.mbar'), prog = $('.progress');
-  let lastY = scrollY;
+  /* ---------- header (original design + centre menu) ---------- */
+  const mbar = $('.mbar'), prog = $('.progress');
   const onScroll = () => {
     const y = scrollY;
-    hdr.classList.toggle('solid', y > 40);
-    if (!body.classList.contains('menu-open') && !$('.dd.open')) hdr.classList.toggle('hide', y > lastY && y > 300);
-    mbar.classList.toggle('show', y > innerHeight * .5);
-    lastY = y;
+    if (mbar) mbar.classList.toggle('show', y > innerHeight * .5);
     const max = document.documentElement.scrollHeight - innerHeight;
-    prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    if (prog) prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Usluge panel: opens on hover/click; closes only after the pointer has been outside
-  // both the button and the panel for a moment, so a diagonal move into the panel never closes it.
+  // Usluge panel: opens on hover (mouse) or tap/click; stays open while moving into the panel
   const dd = $('.dd'), ddBtn = $('.dd > button');
   let ddTimer;
-  const setDd = o => { clearTimeout(ddTimer); dd.classList.toggle('open', o); ddBtn.setAttribute('aria-expanded', o); };
-  dd.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setDd(true); });
-  dd.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(ddTimer); ddTimer = setTimeout(() => setDd(false), 320); } });
-  ddBtn.addEventListener('click', () => setDd(!dd.classList.contains('open')));
-  document.addEventListener('click', e => { if (!dd.contains(e.target)) setDd(false); });
+  const setDd = o => { if (!dd) return; clearTimeout(ddTimer); dd.classList.toggle('open', o); ddBtn.setAttribute('aria-expanded', o); };
+  if (dd) {
+    dd.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setDd(true); });
+    dd.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(ddTimer); ddTimer = setTimeout(() => setDd(false), 320); } });
+    ddBtn.addEventListener('click', e => { e.preventDefault(); setDd(!dd.classList.contains('open')); });
+    document.addEventListener('click', e => { if (!dd.contains(e.target)) setDd(false); });
+  }
 
-  // phone: original full-screen menu with the two-line button
+  // phones: original full-screen menu with the two-line button
   const popup = $('.popup-menu');
   const toggles = $$('.menu-wrapper-mobile');
   const setMenu = open => {
@@ -98,7 +95,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { setDd(false); closeMenu(); } });
 
   // phone number dot: green while the practice is open (Croatian time), grey when closed
-  const tel = $('.hdr .tel');
+  const tel = $('.navbar .tel');
   if (tel) {
     let hours = []; try { hours = JSON.parse(tel.dataset.hours || '[]'); } catch (e) {}
     const dot = $('.open-dot', tel);
@@ -228,7 +225,7 @@
     const loader = $('.loader');
 
     // Home hero
-    const hdr = $('.hdr');
+    const hdr = $('#site-header');
     const word = $('.wordmark, .hero-orig .text-size-display');
     const heroImg = '.hero-media img, .hero-orig .parallax-image';
     if (word) {
