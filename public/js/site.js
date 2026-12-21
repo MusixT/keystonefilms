@@ -160,40 +160,15 @@
     });
   });
 
-  /* ---------- reviews slider ---------- */
-  const initReviews = animate => {
-    const quotes = $$('.quote'); if (!quotes.length) return;
-    let qi = 0;
-    const dots = $('.rev-dots'), counter = $('.rev-i');
-    quotes.forEach((q, i) => {
-      const b = document.createElement('button');
-      b.setAttribute('aria-label', 'Recenzija ' + (i + 1)); b.innerHTML = '<i></i>'; b.onclick = () => show(i); dots.append(b);
-      if (animate) q._s = SplitText.create(q, { type: 'words', wordsClass: 'w' });
-      q.style.visibility = i ? 'hidden' : 'visible';
-    });
-    function show(n) {
-      const cur = quotes[qi], nxt = quotes[(n + quotes.length) % quotes.length];
-      if (cur === nxt) return;
-      qi = quotes.indexOf(nxt);
-      if (animate) {
-        gsap.to(cur._s.words, { opacity: 0, y: -14, stagger: .008, duration: .4, ease: 'power2.in', onComplete: () => { cur.style.visibility = 'hidden'; } });
-        nxt.style.visibility = 'visible';
-        gsap.fromTo(nxt._s.words, { opacity: 0, y: 18 }, { opacity: 1, y: 0, stagger: .015, duration: .8, ease: 'expo.out', delay: .35 });
-      } else { cur.style.visibility = 'hidden'; nxt.style.visibility = 'visible'; }
-      counter.textContent = String(qi + 1).padStart(2, '0');
-      run();
-    }
-    function run() {
-      const bars = $$('.rev-dots i');
-      if (!animate) { bars.forEach((d, i) => d.style.transform = `scaleX(${i <= qi ? 1 : 0})`); return; }
-      gsap.killTweensOf(bars);
-      bars.forEach((d, i) => gsap.set(d, { scaleX: i < qi ? 1 : 0 }));
-      gsap.fromTo(bars[qi], { scaleX: 0 }, { scaleX: 1, duration: 7, ease: 'none', onComplete: () => show(qi + 1) });
-    }
-    $('.rbtn.next').onclick = () => show(qi + 1);
-    $('.rbtn.prev').onclick = () => show(qi - 1);
-    if (animate) ScrollTrigger.create({ trigger: '.rev', start: 'top 70%', once: true, onEnter: run });
-    else run();
+  /* ---------- reviews slider: equal cards, arrows scroll one card ---------- */
+  const initReviews = () => {
+    const track = $('.rev-track'); if (!track) return;
+    const prev = $('.rev .rbtn.prev'), next = $('.rev .rbtn.next');
+    const step = () => { const c = track.children[0]; return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth; };
+    const sync = () => { prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2; };
+    prev.onclick = () => track.scrollBy({ left: -step(), behavior: 'smooth' });
+    next.onclick = () => track.scrollBy({ left: step(), behavior: 'smooth' });
+    track.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
   };
 
   /* ---------- fit huge single-line titles to their box ---------- */
@@ -205,7 +180,7 @@
     const avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     el.style.fontSize = Math.floor(99 * avail / w * 100) / 100 + 'px'; // 1% safety margin
   };
-  const fits = $$('.wordmark, .ptitle, .f-word');
+  const fits = $$('.wordmark, .f-word');
   const refit = () => fits.forEach(fit);
   refit();
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(refit, 120); });
@@ -280,7 +255,7 @@
     // Inner page hero: title letters + image curtain
     const ptitle = $('.ptitle');
     if (ptitle) {
-      const chars = SplitText.create(ptitle, { type: 'chars', charsClass: 'ch' }).chars;
+      const chars = SplitText.create(ptitle, { type: 'words,chars', charsClass: 'ch' }).chars;
       gsap.from(chars, { yPercent: 105, duration: 1.3, stagger: .03, ease: 'expo.out', delay: seen ? .4 : .1 });
       gsap.from('.phero-r', { clipPath: 'inset(0 0 0 100%)', duration: 1.5, ease: 'expo.inOut', delay: seen ? .25 : 0 });
       gsap.from('.phero-r img', { scale: 1.2, duration: 2, ease: 'expo.out', delay: seen ? .35 : .1 });
@@ -365,11 +340,21 @@
     if (desktop) {
       const cur = $('.cursor');
       const xTo = gsap.quickTo(cur, 'x', { duration: .5, ease: 'power3' }), yTo = gsap.quickTo(cur, 'y', { duration: .5, ease: 'power3' });
-      addEventListener('mousemove', e => { xTo(e.clientX); yTo(e.clientY); });
-      $$('[data-cursor]').forEach(el => {
-        el.addEventListener('mouseenter', () => { cur.textContent = el.dataset.cursor; gsap.to(cur, { scale: 1, duration: .5, ease: 'expo.out' }); });
-        el.addEventListener('mouseleave', () => gsap.to(cur, { scale: 0, duration: .4, ease: 'expo.out' }));
-      });
+      // Shown only while the pointer is really over a [data-cursor] element: checked on every move and
+      // on scroll (cards move away under a still pointer), hidden when the pointer leaves the window or the page changes.
+      let px = -1, py = -1, on = null;
+      const setCur = el => {
+        if (el === on) return; on = el;
+        if (el) { cur.textContent = el.dataset.cursor; gsap.to(cur, { scale: 1, duration: .5, ease: 'expo.out', overwrite: true }); }
+        else gsap.to(cur, { scale: 0, duration: .35, ease: 'expo.out', overwrite: true });
+      };
+      const check = t => setCur(t && t.closest ? t.closest('[data-cursor]') : null);
+      addEventListener('mousemove', e => { px = e.clientX; py = e.clientY; xTo(px); yTo(py); check(e.target); }, { passive: true });
+      addEventListener('scroll', () => { if (px >= 0) check(document.elementFromPoint(px, py)); }, { passive: true });
+      document.documentElement.addEventListener('mouseleave', () => setCur(null));
+      addEventListener('blur', () => setCur(null));
+      addEventListener('pagehide', () => { on = null; gsap.set(cur, { scale: 0 }); });
+      addEventListener('pageshow', () => { on = null; gsap.set(cur, { scale: 0 }); });
     }
 
     refit(); // re-measure after titles were split into letters

@@ -260,3 +260,6 @@ body.overflow__hidden{overflow:hidden}
 
 /* hero title stays on one line after it is split into letters for the animation */
 .hero-orig .text-size-display{white-space:nowrap}
+/* New waiting-room photo (165974): keep the lit logo in frame (brief 01) */
+.hero-orig .parallax-image{aspect-ratio:auto;height:118%;object-position:50% 0%}
+@media (max-width:991px){.hero-orig .parallax-image{object-position:50% 20%}}

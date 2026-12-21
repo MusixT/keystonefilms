@@ -19,7 +19,7 @@ export function dentist() {
     name: site.name,
     alternateName: site.alternateName,
     legalName: site.legalName,
-    description: 'Stomatološka ordinacija u Osijeku: protetika (krunice, mostovi, ljuskice), implantologija (Neodent GM, All-on-4, All-on-6) i konzervativna stomatologija. Više od 25 godina iskustva i doživotno jamstvo.',
+    description: 'Stomatološka ordinacija u Osijeku: protetika (krunice, mostovi, ljuskice), implantologija (Neodent GM, All-on-4, All-on-6) i konzervativna stomatologija. Više od 28 godina iskustva.',
     slogan: 'Novi osmijeh, novi ja.',
     url: U('/'),
     logo: U('/logo.png'),

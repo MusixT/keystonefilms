@@ -33,11 +33,11 @@ const description = `Kontakt stomatološke ordinacije Dental Haring: ${address}.
         <a class="ci" href={`mailto:${site.email}`}><span><small>E-mail</small><b>{site.email}</b></span><span class="arr"><Arrow /></span></a>
         <a class="ci" href={site.mapsUrl} target="_blank" rel="noopener"><span><small>Adresa · otvori kartu</small><b>{address}</b></span><span class="arr"><Arrow /></span></a>
         <Social />
-        <div class="cquote fade-up"><p>„Najbolji stomatolog iz dosadašnjeg iskustva. Brzo, bezbolno i kvalitetno, što više nadodati. Rezervirajte svoj termin, nećete požaliti.“</p><span>Pacijentica</span></div>
+        <div class="cquote fade-up"><p>„Niz godina najbolji doktor, profesionalan, gdje je kvalitet ispred kvantiteta usluge. Preporuka svakako“</p><span>Ana</span></div>
       </address>
       <div>
-        <div class="label reveal-label">Pošalji upit</div>
-        <h2 class="h2 split" style="margin:22px 0 40px">Reci „Bok“</h2>
+        <div class="label reveal-label">Pošaljite upit</div>
+        <h2 class="h2 split" style="margin:22px 0 40px">Kontaktirajte nas</h2>
         <form class="form" action="/api/send.php" method="post" novalidate>
           <div class="form-body" style="display:grid;gap:26px">
             <div class="row">
@@ -47,7 +47,7 @@ const description = `Kontakt stomatološke ordinacije Dental Haring: ${address}.
             <Field name="email" label="E-mail" type="email" autocomplete="email" err="Upišite ispravan e-mail" />
             <Field name="poruka" label="Poruka" area />
             <FormExtras form="kontakt" />
-            <div><Btn href="#" type="submit">Pošalji upit</Btn></div>
+            <div><Btn href="#" type="submit">Pošaljite upit</Btn></div>
           </div>
         </form>
         <div class="done" role="status">

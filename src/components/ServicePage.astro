@@ -6,9 +6,10 @@ import Arrow from './Arrow.astro';
 import { services } from '../data/site';
 import { webpage, breadcrumb, procedure } from '../lib/schema';
 
-interface Item { title: string; paras: string[]; logo?: string }
-interface Props { slug: string; title: string; seoTitle: string; heroImg: string; heroPos?: string; description: string; intro: string; stmt: string; paras: string[]; items: Item[] }
-const { slug, title, seoTitle, heroImg, heroPos = '50% 50%', description, intro, stmt, paras, items } = Astro.props;
+interface Item { title: string; paras?: string[]; list?: string[]; logo?: string }
+interface Close { title: string; paras?: string[]; img: string; imgAlt: string }
+interface Props { slug: string; title: string; seoTitle: string; heroImg: string; heroPos?: string; description: string; intro: string; stmt: string; paras: string[]; infoTitle: string; items: Item[]; close: Close; titleHtml?: string }
+const { titleHtml, slug, title, seoTitle, heroImg, heroPos = '50% 50%', description, intro, stmt, paras, infoTitle, items, close } = Astro.props;
 const others = services.filter(s => s.slug !== slug);
 const pad = (n: number) => String(n).padStart(2, '0');
 const crumbs: Array<[string, string]> = [['Naslovna', '/'], ['Usluge', '/#usluge'], [title, `/${slug}`]];
@@ -22,28 +23,28 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
       <nav class="crumbs" aria-label="Putanja"><a href="/">Naslovna</a><span>/</span><a href="/#usluge">Usluge</a><span>/</span><span aria-current="page">{title}</span></nav>
       <div>
         <p class="phero-intro">{intro}</p>
-        <h1 class="ptitle">{title}</h1>
+        <h1 class="ptitle" aria-label={title} set:html={titleHtml || title} />
       </div>
     </div>
-    <div class="phero-r" style={`--pos:${heroPos}`}><Img name={heroImg} alt={`${title} — ordinacija Dental Haring, Osijek`} sizes="(max-width: 991px) 100vw, 50vw" eager /><span class="phero-tag">Dental Haring</span></div>
+    <div class="phero-r" style={`--pos:${heroPos}`}><Img name={heroImg} alt={`${title} — ilustracija`} sizes="(max-width: 991px) 100vw, 50vw" eager /><span class="phero-tag">Dental Haring</span></div>
   </section>
 
   <section class="about" aria-labelledby="def-h">
-    <div><h2 class="label reveal-label" id="def-h">Definicija</h2></div>
+    <div><h2 class="label reveal-label" id="def-h">O usluzi</h2></div>
     <div>
       <p class="stmt">{stmt}</p>
       <div class="about-foot one">
         <div class="fade-up">{paras.map(p => <p>{p}</p>)}</div>
       </div>
     </div>
-    <div class="side"><Btn href="/ugovori-termin" variant="light">Ugovori termin</Btn></div>
+    <div class="side"><Btn href="/ugovori-termin" variant="light">Dogovorite termin</Btn></div>
   </section>
 
   <section class="sec" aria-labelledby="info-h">
     <div class="info">
       <div class="info-side">
-        <div class="label reveal-label">Informacije</div>
-        <h2 class="h3 split" id="info-h">Sve što trebate znati</h2>
+        <div class="label reveal-label">Što nudimo</div>
+        <h2 class="h3 split" id="info-h">{infoTitle}</h2>
       </div>
       <div class="acc">
         {items.map((it, i) => (
@@ -52,7 +53,8 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
               <small>{pad(i + 1)}</small><h3>{it.title}</h3><span class="pm" aria-hidden="true"></span>
             </button>
             <div class="acc-p" id={`acc-${i}`} role="region"><div><div class="in">
-              {it.paras.map(p => <p>{p}</p>)}
+              {it.paras?.map(p => <p>{p}</p>)}
+              {it.list && <ul class="acc-list">{it.list.map(li => <li>{li}</li>)}</ul>}
               {it.logo && <img src={it.logo} alt="Neodent — A Straumann Group Brand" width="160" height="40" loading="lazy" />}
             </div></div></div>
           </div>
@@ -60,6 +62,15 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
       </div>
       <div></div>
     </div>
+  </section>
+
+  <section class="qband" aria-labelledby="close-h">
+    <div>
+      <h2 class="h3 split" id="close-h">{close.title}</h2>
+      {close.paras && <div class="qband-text fade-up">{close.paras.map(p => <p>{p}</p>)}</div>}
+      <div class="fade-up qband-btn"><Btn href="/ugovori-termin">Dogovorite termin</Btn></div>
+    </div>
+    <div class="par-w"><Img name={close.img} class="par" alt={close.imgAlt} sizes="(max-width: 991px) 100vw, 45vw" /></div>
   </section>
 
   <slot />
