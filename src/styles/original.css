@@ -260,6 +260,7 @@ body.overflow__hidden{overflow:hidden}
 
 /* hero title stays on one line after it is split into letters for the animation */
 .hero-orig .text-size-display{white-space:nowrap}
-/* New waiting-room photo (165974): keep the lit logo in frame (brief 01) */
-.hero-orig .parallax-image{aspect-ratio:auto;height:118%;object-position:50% 0%}
-@media (max-width:991px){.hero-orig .parallax-image{object-position:50% 20%}}
+/* New waiting-room photo (165974): the frame keeps nearly the whole portrait photo (logo, sofa, table);
+   the photo is a little taller than the frame and drifts up while scrolling (brief 01) */
+.hero-orig .hero-image-container{height:auto;aspect-ratio:1086/1300}
+.hero-orig .parallax-image{aspect-ratio:auto;width:100%;height:auto;min-height:100%;object-fit:cover;object-position:50% 0%;will-change:transform}

@@ -160,15 +160,72 @@
     });
   });
 
-  /* ---------- reviews slider: equal cards, arrows scroll one card ---------- */
-  const initReviews = () => {
-    const track = $('.rev-track'); if (!track) return;
-    const prev = $('.rev .rbtn.prev'), next = $('.rev .rbtn.next');
-    const step = () => { const c = track.children[0]; return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth; };
-    const sync = () => { prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2; };
+  /* ---------- clinic gallery: arrows + lightbox ---------- */
+  const initGallery = () => {
+    const g = $('.gal2'); if (!g) return;
+    const track = $('.gal2-track', g), items = $$('.gal2-item', g), ctr = $('.gal2-i', g);
+    const prev = $('.gal2-ctrl .prev', g), next = $('.gal2-ctrl .next', g);
+    const pad = n => String(n).padStart(2, '0');
+    const step = () => { const li = track.children[0]; return li ? li.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth; };
+    const sync = () => {
+      prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      if (ctr) ctr.textContent = pad(Math.min(items.length, Math.round(track.scrollLeft / step()) + 1));
+    };
     prev.onclick = () => track.scrollBy({ left: -step(), behavior: 'smooth' });
     next.onclick = () => track.scrollBy({ left: step(), behavior: 'smooth' });
     track.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+    // lightbox
+    const lb = $('.lb', g), img = $('.lb-img', lb), lctr = $('.lb-ctr', lb); let cur = 0;
+    const show = i => {
+      cur = (i + items.length) % items.length; const it = items[cur], th = $('img', it);
+      img.src = it.dataset.full; img.alt = th ? th.alt : '';
+      lctr.textContent = pad(cur + 1) + ' / ' + pad(items.length);
+    };
+    const close = () => { lb.close(); };
+    items.forEach((it, i) => it.addEventListener('click', () => { show(i); lb.showModal(); lenis && lenis.stop(); }));
+    lb.addEventListener('close', () => { lenis && lenis.start(); items[cur].focus({ preventScroll: true }); });
+    $('.lb-x', lb).onclick = close;
+    $('.lb-prev', lb).onclick = () => show(cur - 1);
+    $('.lb-next', lb).onclick = () => show(cur + 1);
+    lb.addEventListener('click', e => { if (e.target === lb) close(); });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+  };
+  initGallery();
+
+  /* ---------- reviews slider ---------- */
+  const initReviews = animate => {
+    const quotes = $$('.quote'); if (!quotes.length) return;
+    let qi = 0;
+    const dots = $('.rev-dots'), counter = $('.rev-i');
+    quotes.forEach((q, i) => {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label', 'Recenzija ' + (i + 1)); b.innerHTML = '<i></i>'; b.onclick = () => show(i); dots.append(b);
+      if (animate) q._s = SplitText.create(q, { type: 'words', wordsClass: 'w' });
+      q.style.visibility = i ? 'hidden' : 'visible';
+    });
+    function show(n) {
+      const cur = quotes[qi], nxt = quotes[(n + quotes.length) % quotes.length];
+      if (cur === nxt) return;
+      qi = quotes.indexOf(nxt);
+      if (animate) {
+        gsap.to(cur._s.words, { opacity: 0, y: -14, stagger: .008, duration: .4, ease: 'power2.in', onComplete: () => { cur.style.visibility = 'hidden'; } });
+        nxt.style.visibility = 'visible';
+        gsap.fromTo(nxt._s.words, { opacity: 0, y: 18 }, { opacity: 1, y: 0, stagger: .015, duration: .8, ease: 'expo.out', delay: .35 });
+      } else { cur.style.visibility = 'hidden'; nxt.style.visibility = 'visible'; }
+      counter.textContent = String(qi + 1).padStart(2, '0');
+      run();
+    }
+    function run() {
+      const bars = $$('.rev-dots i');
+      if (!animate) { bars.forEach((d, i) => d.style.transform = `scaleX(${i <= qi ? 1 : 0})`); return; }
+      gsap.killTweensOf(bars);
+      bars.forEach((d, i) => gsap.set(d, { scaleX: i < qi ? 1 : 0 }));
+      gsap.fromTo(bars[qi], { scaleX: 0 }, { scaleX: 1, duration: 7, ease: 'none', onComplete: () => show(qi + 1) });
+    }
+    $('.rbtn.next').onclick = () => show(qi + 1);
+    $('.rbtn.prev').onclick = () => show(qi - 1);
+    if (animate) ScrollTrigger.create({ trigger: '.rev', start: 'top 70%', once: true, onEnter: run });
+    else run();
   };
 
   /* ---------- fit huge single-line titles to their box ---------- */
@@ -249,7 +306,10 @@
     }
 
     // Full-width hero images: parallax only
-    $$('.hero-orig .hero-image-container').forEach(m => gsap.fromTo($('img', m), { yPercent: 0 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: m, start: 'top top', end: 'bottom top', scrub: true } }));
+    // Home hero: the photo is taller than its frame; scrolling moves it up so the logo shows first, then the sofa and table
+    $$('.hero-orig .hero-image-container').forEach(m => { const img = $('img', m);
+      gsap.fromTo(img, { y: 0 }, { y: () => -Math.max(0, img.offsetHeight - m.clientHeight), ease: 'none',
+        scrollTrigger: { trigger: m, start: 0, end: 'bottom top', scrub: true, invalidateOnRefresh: true } }); });
     $$('.hero-media').forEach(m => gsap.fromTo($('img', m), { yPercent: 0 }, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: m, start: 'top top', end: 'bottom top', scrub: true } }));
 
     // Inner page hero: title letters + image curtain

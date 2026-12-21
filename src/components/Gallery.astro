@@ -1,25 +1,42 @@
 ---
+// Clinic gallery: three photos in view, arrows to move, every photo opens full size in a lightbox.
+import fs from 'node:fs';
 import Img from './Img.astro';
-interface Item { img: string; caption: string; sub?: string }
-interface Props { label: string; title: string; items: Item[]; id?: string; captions?: boolean }
-const { label, title, items, id, captions = true } = Astro.props;
+import Arrow from './Arrow.astro';
+interface Item { img: string; caption: string }
+interface Props { label: string; title: string; items: Item[]; id?: string }
+const { label, title, items, id = 'galerija' } = Astro.props;
+const files = fs.readdirSync('public/images');
+const full = (name: string) => {
+  const w = files.map(f => f.match(new RegExp('^' + name + '-p-(\\d+)\\.webp$'))).filter(Boolean).map(m => +m![1]).sort((a, b) => a - b);
+  return `/images/${name}-p-${w.filter(x => x <= 1600).pop() ?? w[0]}.webp`;
+};
 const pad = (n: number) => String(n).padStart(2, '0');
-const hid = (id || 'gal') + '-h';
 ---
-<section class="gal" id={id} aria-labelledby={hid}>
-  <div class="gal-pin">
-    <div class="gal-head">
-      <div><div class="label reveal-label">{label}</div><h2 class="h2 split" id={hid} set:html={title} /></div>
-      <div class="ctr" aria-hidden="true"><span class="gal-i">01</span> / {pad(items.length)}</div>
+<section class="gal2" id={id} aria-labelledby={id + '-h'}>
+  <div class="sec-head">
+    <div><div class="label reveal-label">{label}</div></div>
+    <h2 class="h2 split" id={id + '-h'} set:html={title} />
+    <div class="gal2-ctrl">
+      <span class="gal2-ctr" aria-hidden="true"><span class="gal2-i">01</span> / {pad(items.length)}</span>
+      <div class="rev-btns">
+        <button class="rbtn prev" aria-label="Prethodne fotografije"><Arrow /></button>
+        <button class="rbtn next" aria-label="Sljedeće fotografije"><Arrow /></button>
+      </div>
     </div>
-    <div class="gal-track">
-      {items.map((it, i) => (
-        <figure>
-          <div class="ph"><Img name={it.img} alt={`${it.caption}${it.sub ? ', ' + it.sub : ''} — Dental Haring Osijek`} sizes="(max-width: 640px) 70vw, 40vw" max={1600} /></div>
-          {captions && <figcaption><span>{it.caption}{it.sub && <small>{it.sub}</small>}</span><b>{pad(i + 1)}</b></figcaption>}
-        </figure>
-      ))}
-    </div>
-    <div class="gal-bar" aria-hidden="true"><i></i></div>
   </div>
+  <ul class="gal2-track">
+    {items.map((it, i) => (
+      <li><button class="gal2-item" data-full={full(it.img)} data-i={i} data-cursor="Otvori" aria-label={`Otvori fotografiju: ${it.caption}`}>
+        <Img name={it.img} alt={`${it.caption} — Dental Haring Osijek`} sizes="(max-width: 640px) 82vw, (max-width: 991px) 48vw, 32vw" max={1600} />
+      </button></li>
+    ))}
+  </ul>
+  <dialog class="lb" aria-label="Fotografija">
+    <img class="lb-img" alt="" />
+    <span class="lb-ctr" aria-hidden="true"></span>
+    <button class="lb-x" aria-label="Zatvori">✕</button>
+    <button class="rbtn prev lb-prev" aria-label="Prethodna fotografija"><Arrow /></button>
+    <button class="rbtn next lb-next" aria-label="Sljedeća fotografija"><Arrow /></button>
+  </dialog>
 </section>
