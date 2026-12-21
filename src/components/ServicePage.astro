@@ -18,16 +18,12 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
 ---
 <Layout title={seoTitle} {description} page={slug} image={shareImg} preload={shareImg}
   schema={[webpage({ type: 'MedicalWebPage', path: `/${slug}`, name: seoTitle, description, about: { '@id': proc['@id'] }, image: shareImg }), proc, breadcrumb(crumbs)]}>
-  <section class="sp-hero">
+  <!-- Top of the page without a photo (the service visuals are illustrations): title, full-width line, short text, as on O nama -->
+  <section class="ahero shero">
     <nav class="crumbs" aria-label="Putanja"><a href="/">Naslovna</a><span>/</span><a href="/#usluge">Usluge</a><span>/</span><span aria-current="page">{title}</span></nav>
-    <div class="sp-top">
-      <h1 class="ptitle" aria-label={title} set:html={titleHtml || title} />
-      <p class="sp-intro">{intro}</p>
-    </div>
-    <div class="sp-imgs">
-      <div class="sp-a" style={`--pos:${heroPos}`}><Img name={heroImg} alt={`${title} — ilustracija`} sizes="(max-width: 767px) 100vw, 60vw" eager /></div>
-      <div class="sp-b" style={`--pos:${img2Pos}`}><Img name={img2} alt={img2Alt} sizes="(max-width: 767px) 100vw, 35vw" /></div>
-    </div>
+    <h1 class="ptitle" aria-label={title} set:html={titleHtml || title} />
+    <div class="ahero-line" aria-hidden="true"></div>
+    <p class="shero-intro">{intro}</p>
   </section>
 
   <div class="o-axis">
@@ -49,24 +45,19 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
       <h2 class="h2 split" id="info-h">{infoTitle}</h2>
       <div></div>
     </div>
-    <div class="info">
-      <div></div>
-      <div class="acc">
-        {items.map((it, i) => (
-          <div class={`acc-i ${i === 0 ? 'open' : ''}`}>
-            <button class="acc-b" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`acc-${i}`}>
-              <small>{pad(i + 1)}</small><h3>{it.title}</h3><span class="pm" aria-hidden="true"></span>
-            </button>
-            <div class="acc-p" id={`acc-${i}`} role="region"><div><div class="in">
-              {it.paras?.map(p => <p>{p}</p>)}
-              {it.list && <ul class="acc-list">{it.list.map(li => <li>{li}</li>)}</ul>}
-              {it.logo && <img src={it.logo} alt="Neodent — A Straumann Group Brand" width="160" height="40" loading="lazy" />}
-            </div></div></div>
+    <!-- all treatments open, in full-width rows (as on the original site and Edukacije on O nama) -->
+    <ol class="trt">
+      {items.map((it, i) => (
+        <li>
+          <div class="trt-h"><small>{pad(i + 1)}</small><h3>{it.title}</h3></div>
+          <div class="trt-b">
+            {it.paras?.map(p => <p>{p}</p>)}
+            {it.list && <ul class="acc-list">{it.list.map(li => <li>{li}</li>)}</ul>}
+            {it.logo && <img src={it.logo} alt="Neodent — A Straumann Group Brand" width="160" height="40" loading="lazy" />}
           </div>
-        ))}
-      </div>
-      <div></div>
-    </div>
+        </li>
+      ))}
+    </ol>
   </section>
 
   </div>

@@ -863,3 +863,18 @@ body.bk-open{overflow:hidden}
 .oth-list{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad))}
 .oth-row{padding-left:var(--pad);padding-right:var(--pad)}
 .o-axis>section.sec{padding-bottom:var(--section)}
+/* Service pages: "Što nudimo" as open rows across the full width, title left, text in the middle column */
+.trt{list-style:none;margin:0 calc(-1 * var(--pad));border-top:1px solid var(--line-dark)}
+.trt>li{display:grid;grid-template-columns:1fr 2.2fr 1fr;gap:var(--col-gap);padding:var(--s-7) var(--pad);border-bottom:1px solid var(--line-dark);align-items:start}
+.trt-h{display:grid;grid-template-columns:40px 1fr;align-items:baseline}
+.trt-h small{font-size:var(--fs-h6);letter-spacing:.12em;color:var(--bronze)}
+.trt-h h3{font-size:var(--fs-h3);letter-spacing:var(--ls-h3);line-height:1.12}
+.trt-b{display:grid;gap:var(--s-4);color:var(--muted);max-width:640px}
+.trt-b img{max-width:160px;margin-top:var(--s-3);opacity:.9}
+@media (max-width:991px){.trt>li{grid-template-columns:1fr;gap:var(--s-4)}}
+/* Service pages: photo-free top */
+.shero{padding-bottom:var(--section)}
+.shero .crumbs{padding:0 var(--pad);margin-bottom:clamp(40px,6vw,96px)}
+.shero .ptitle{padding:.04em var(--pad) 0}
+.shero-intro{width:clamp(260px,26vw,420px);margin:var(--s-6) var(--pad) 0 auto;font-size:var(--fs-h5);line-height:1.4;color:var(--ink)}
+@media (max-width:991px){.shero-intro{width:auto;margin-left:var(--pad)}}
