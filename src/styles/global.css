@@ -859,3 +859,7 @@ body.bk-open{overflow:hidden}
 /* Edukacije: row lines run the full width of the page */
 .edu2{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad))}
 .edu2 li{padding-left:var(--pad);padding-right:var(--pad)}
+/* Service pages: "Ostale usluge" rows run the full width, as Edukacije on O nama */
+.oth-list{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad))}
+.oth-row{padding-left:var(--pad);padding-right:var(--pad)}
+.o-axis>section.sec{padding-bottom:var(--section)}
