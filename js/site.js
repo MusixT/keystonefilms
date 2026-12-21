@@ -350,7 +350,7 @@
     // Inner page hero: title letters + image curtain
     const ptitle = $('.ptitle');
     if (ptitle) {
-      const chars = SplitText.create(ptitle, { type: 'words,chars', charsClass: 'ch' }).chars;
+      const chars = SplitText.create(ptitle, { type: 'words', wordsClass: 'ch', mask: 'words' }).words;
       gsap.from(chars, { yPercent: 105, duration: 1.3, stagger: .03, ease: 'expo.out', delay: seen ? .4 : .1 });
       gsap.from('.phero-r', { clipPath: 'inset(0 0 0 100%)', duration: 1.5, ease: 'expo.inOut', delay: seen ? .25 : 0 });
       gsap.from('.phero-r img', { scale: 1.2, duration: 2, ease: 'expo.out', delay: seen ? .35 : .1 });
