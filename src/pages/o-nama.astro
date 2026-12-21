@@ -23,7 +23,7 @@ const personFull = { ...person(), hasCredential: edu.map(([y, t, s]) => ({ '@typ
 <Layout {title} {description} page="o-nama" image="/images/about-hero-p-1080.webp" preload="/images/about-hero-p-1600.webp"
   schema={[webpage({ type: 'AboutPage', path: '/o-nama', name: title, description, mainEntity: { '@id': ids.doctor }, image: '/images/about-hero-p-1080.webp' }), personFull, breadcrumb([['Naslovna', '/'], ['O nama', '/o-nama']])]}>
   <section class="ahero">
-    <h1 class="wordmark awm">Arhitektura osmijeha</h1>
+    <h1 class="atitle"><span class="ln"><span>Arhitektura</span></span> <span class="ln"><span>osmijeha</span></span></h1>
     <div class="ahero-line" aria-hidden="true"></div>
     <blockquote>„Kada voliš ono što radiš, to više nije samo tvoj posao – to je tvoj život.“<cite>{doctor.name}, {doctor.title}</cite><img class="sig" src="/images/signature-black.svg" alt={`Potpis: ${doctor.name}`} width="78" height="30" loading="eager" /></blockquote>
     <div class="hero-media" style="--pos:50% 44%"><Img name="about-hero" alt={`${doctor.name}, ${doctor.title} — Dental Haring Osijek`} eager sizes="100vw" /></div>
@@ -91,6 +91,8 @@ const personFull = { ...person(), hasCredential: edu.map(([y, t, s]) => ({ '@typ
     </ul>
   </section>
 
+  </div>
+
   <Gallery id="galerija" label="Naša ordinacija" title="Spoj suvremene tehnologije <br>i ugodnog ambijenta" items={[
     { img: 'cekaonica-165974', caption: 'Čekaonica' },
     { img: 'g-7363-ogledalo', caption: 'Dentalna stolica u ogledalu' },
@@ -101,5 +103,4 @@ const personFull = { ...person(), hasCredential: edu.map(([y, t, s]) => ({ '@typ
     { img: 'g-7361-cb', caption: 'Radni prostor ordinacije' },
     { img: 'g-7356-logo', caption: 'Logotip Dental Haring na staklu' },
   ]} />
-  </div>
 </Layout>

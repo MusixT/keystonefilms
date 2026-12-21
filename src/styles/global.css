@@ -828,21 +828,26 @@ body.bk-open{overflow:hidden}
 @media (max-width:991px){.exp-l,.exp-rows{grid-column:1/-1}}
 @media (max-width:640px){.edu2 li{grid-template-columns:36px 1fr auto}.edu2 b{font-size:var(--fs-h4)}}
 
-/* ---------- O nama v33 ---------- */
-/* Hero title: one line across the full width, as the homepage wordmark */
-.ahero .awm{padding:0 var(--pad);line-height:.8}
+/* ---------- O nama v34 ---------- */
+/* Hero: the line under the title runs the full width of the page, as on the homepage */
+.ahero-line{margin-left:0;margin-right:0}
 .about .stmt .tone{color:var(--muted-dark);opacity:.75}
 /* Edukacije: list in the style of "Ostale usluge" */
 .edu2 .t{font-family:"Overused",system-ui,sans-serif;font-size:var(--fs-h3);letter-spacing:var(--ls-h3);line-height:1.15}
 .edu2 .t span{font-family:"Switzer",system-ui,sans-serif;letter-spacing:-.02em}
 .edu2 li{padding:var(--s-6) 0}
-/* Gallery heading on O nama: a size smaller, on two lines */
-.gal2:not(.gal2-bare) .sec-head .h2{font-size:var(--fs-lead)}
-/* One continuous line down the page (after tyshahello.win), with a small marker where each section starts */
+/* One continuous line down the page, on the edge of the label column (after tyshahello.win).
+   It runs over the section colours but under photos and text, so it disappears behind them. */
 .o-axis{position:relative}
-.o-axis>section{position:relative}
-.o-axis-line{position:absolute;top:0;bottom:0;left:calc(var(--pad) * .5);width:1px;background:var(--gold);opacity:.6;z-index:5;pointer-events:none;transform-origin:top}
-.o-axis>section::after{content:"";position:absolute;left:calc(var(--pad) * .5 - 4px);top:calc(var(--section) + 2px);width:8px;height:8px;border:1px solid var(--gold);background:var(--bg);transform:rotate(45deg);z-index:6}
-.o-axis>section.about::after,.o-axis>section.gal2::after{background:var(--ink);top:calc(var(--section-lg) + 2px)}
-.o-axis>section.gal2::after{top:calc(var(--section) + 2px)}
-@media (max-width:640px){.o-axis-line,.o-axis>section::after{display:none}}
+.o-axis>section{position:static}
+.o-axis>section>*{position:relative;z-index:2}
+.o-axis-line{position:absolute;top:0;bottom:0;z-index:1;width:1px;background:var(--gold);opacity:.55;pointer-events:none;transform-origin:top;
+  left:calc(var(--pad) + (100% - 2 * var(--pad) - 2 * var(--col-gap)) / 4.2 + var(--col-gap) / 2)}
+@media (max-width:991px){.o-axis-line{display:none}}
+/* Tim: three cards stepping down, as Usluge on the homepage */
+@media (min-width:992px){.team li:nth-child(2){margin-top:clamp(40px,6vw,96px)}.team li:nth-child(3){margin-top:clamp(80px,12vw,192px)}}
+/* Gallery (O nama): heading at the H2 size on two lines, arrows on their own row, three column lines as in Usluge */
+.gal2{position:relative}
+.gal2>*:not(.layers-lines):not(.lb){position:relative;z-index:1}
+.gal2:not(.gal2-bare) .sec-head{grid-template-columns:1fr 3.2fr}
+.gal2:not(.gal2-bare) .gal2-ctrl{grid-column:1/-1;flex-direction:row;justify-content:flex-end;align-items:center;gap:var(--s-5)}

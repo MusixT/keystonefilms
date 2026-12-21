@@ -15,6 +15,7 @@ const full = (name: string) => {
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <section class={`gal2${bare ? ' gal2-bare' : ''}`} id={id} aria-labelledby={bare ? undefined : id + '-h'} aria-label={bare ? 'Galerija ordinacije' : undefined}>
+  {!bare && <div class="layers-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>}
   <div class={bare ? 'gal2-barhead' : 'sec-head'}>
     {!bare && <div><div class="label reveal-label">{label}</div></div>}
     {!bare && <h2 class="h2 split" id={id + '-h'} set:html={title} />}
