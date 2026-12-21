@@ -802,11 +802,5 @@ body.bk-open{overflow:hidden}
 @media (max-width:991px){.gal2-bare .gal2-track{grid-auto-columns:calc((100% - var(--gap)) / 2)}}
 @media (max-width:640px){.gal2-bare .gal2-track{grid-auto-columns:78%}}
 
-/* Ordinacija: the same thin column lines as Usluge (dark on light); text blocks sit on the page colour so the lines pause behind them */
-.clin{position:relative}
-.clin>*:not(.layers-lines){position:relative;z-index:1}
-.layers-lines.dark i{background:var(--line-dark)}
-.clin .label,.clin .h2,.clin-lead,.gal2-barhead .gal2-ctrl{background:var(--bg)}
-.clin .label{display:inline-flex;padding-right:var(--s-3)}
-.clin .h2{display:inline-block}
-@media (max-width:991px){.clin .layers-lines{display:none}}
+/* Ordinacija: no column lines; one hairline above the gallery, with the counter and arrows under it */
+.gal2-barhead{border-top:1px solid var(--line-dark);padding-top:var(--s-4)}
