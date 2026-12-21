@@ -29,20 +29,19 @@ const personFull = { ...person(), hasCredential: edu.map(([y, t, s]) => ({ '@typ
     <div class="hero-media" style="--pos:50% 44%"><Img name="about-hero" alt={`${doctor.name}, ${doctor.title} — Dental Haring Osijek`} eager sizes="100vw" /></div>
   </section>
 
-  <section class="about" aria-labelledby="ab-h">
-    <div><div class="label reveal-label">O nama</div></div>
-    <div>
-      <h2 class="h2" id="ab-h">28 godina iskustva, predanosti i povjerenja.</h2>
-      <p class="about-text fade-up">Dugogodišnje iskustvo, kontinuirano stručno usavršavanje i ljubav prema dentalnoj medicini temelj su na kojem je izgrađen Dental Haring.</p>
-      <div class="about-foot one">
-        <div class="fade-up">
-          <p>Vladimir Haring, dr. med. dent., svoj je profesionalni put započeo 1999. godine, diplomiravši na Stomatološkom fakultetu Sveučilišta u Zagrebu.</p>
-          <p>Tijekom svoje karijere kontinuirano se stručno usavršava na domaćim i međunarodnim edukacijama i kongresima, prateći razvoj suvremene dentalne medicine.</p>
-          <p>Njegovu predanost pacijentima potvrđuju i višestruka priznanja Najdoktor, dodijeljena na temelju iskustava i ocjena pacijenata.</p>
-        </div>
-      </div>
+  <!-- 28 godina: same layout as Ordinacija on the homepage (heading left, rows right), on the dark band -->
+  <section class="exp" aria-labelledby="ab-h">
+    <div class="exp-l">
+      <div class="label reveal-label">O nama</div>
+      <h2 class="h2" id="ab-h">28 godina iskustva, <br /><span class="tone">predanosti i povjerenja.</span></h2>
+      <p class="exp-lead fade-up">Dugogodišnje iskustvo, kontinuirano stručno usavršavanje i ljubav prema dentalnoj medicini temelj su na kojem je izgrađen Dental Haring.</p>
+      <div class="exp-btn fade-up"><Btn href="/ugovori-termin" variant="light">Ugovori termin</Btn></div>
     </div>
-    <div class="side"><Btn href="/ugovori-termin" variant="light">Ugovori termin</Btn></div>
+    <ol class="exp-rows">
+      <li><small>01</small><p>Vladimir Haring, dr. med. dent., svoj je profesionalni put započeo 1999. godine, diplomiravši na Stomatološkom fakultetu Sveučilišta u Zagrebu.</p></li>
+      <li><small>02</small><p>Tijekom svoje karijere kontinuirano se stručno usavršava na domaćim i međunarodnim edukacijama i kongresima, prateći razvoj suvremene dentalne medicine.</p></li>
+      <li><small>03</small><p>Njegovu predanost pacijentima potvrđuju i višestruka priznanja Najdoktor, dodijeljena na temelju iskustava i ocjena pacijenata.</p></li>
+    </ol>
   </section>
 
   <section class="sec" id="vladimir-haring" aria-labelledby="bio-h">
@@ -67,15 +66,11 @@ const personFull = { ...person(), hasCredential: edu.map(([y, t, s]) => ({ '@typ
       <h2 class="h2 split" id="edu-h">Edukacije <br />i certifikati</h2>
       <div></div>
     </div>
-    <div class="info">
-      <div></div>
-      <ol class="edu">
-        {edu.map(([y, t, sub], i) => (
-          <li><small>{String(i + 1).padStart(2, '0')}</small><span class="y">{y}.</span><span class="t">{t}{sub && <span>{sub}</span>}</span></li>
-        ))}
-      </ol>
-      <div></div>
-    </div>
+    <ol class="edu2">
+      {edu.map(([y, t, sub], i) => (
+        <li><small>{String(i + 1).padStart(2, '0')}</small><span class="t">{t}{sub && <span>{sub}</span>}</span><b>{y}.</b></li>
+      ))}
+    </ol>
   </section>
 
   <section class="sec bt" id="tim" aria-labelledby="tim-h">

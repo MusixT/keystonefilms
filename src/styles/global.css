@@ -804,3 +804,26 @@ body.bk-open{overflow:hidden}
 
 /* Ordinacija: no column lines; one hairline above the gallery, with the counter and arrows under it */
 .gal2-barhead{border-top:1px solid var(--line-dark);padding-top:var(--s-4)}
+
+/* ---------- O nama, homepage style ---------- */
+/* 28 godina: heading + lead left, three rows right, on the dark band */
+.exp{background:var(--ink);color:var(--bg);padding:var(--section-lg) var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:start;margin-top:-1px}
+.exp .label{color:var(--gold)}
+.exp-l{grid-column:1/7}
+.exp-l .h2{margin-top:var(--s-5)}
+.exp-l .tone{color:var(--muted-dark);opacity:.7}
+.exp-lead{margin-top:var(--s-6);font-size:var(--fs-h5);line-height:1.5;color:var(--muted-dark);max-width:28em}
+.exp-btn{margin-top:var(--s-7)}
+.exp-rows{grid-column:8/13;list-style:none;margin-top:var(--s-7);border-top:1px solid var(--line-light)}
+.exp-rows li{display:grid;grid-template-columns:48px 1fr;align-items:baseline;padding:var(--s-6) 0;border-bottom:1px solid var(--line-light)}
+.exp-rows small{font-size:var(--fs-h6);letter-spacing:.12em;color:var(--gold)}
+.exp-rows p{font-size:var(--fs-h5);line-height:1.45;color:var(--bg)}
+/* Edukacije: full-width rows, the year large on the right */
+.edu2{list-style:none;border-top:1px solid var(--line-dark)}
+.edu2 li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:var(--gap);padding:var(--s-5) 0;border-bottom:1px solid var(--line-dark)}
+.edu2 small{font-size:var(--fs-h6);letter-spacing:.12em;color:var(--bronze)}
+.edu2 .t{font-size:var(--fs-h5);line-height:1.35}
+.edu2 .t span{display:block;margin-top:4px;font-size:var(--fs-body);color:var(--muted)}
+.edu2 b{font-family:"Overused",system-ui,sans-serif;font-weight:300;font-size:var(--fs-h3);letter-spacing:-.03em;line-height:1}
+@media (max-width:991px){.exp-l,.exp-rows{grid-column:1/-1}}
+@media (max-width:640px){.edu2 li{grid-template-columns:36px 1fr auto}.edu2 b{font-size:var(--fs-h4)}}
