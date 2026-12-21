@@ -27,7 +27,7 @@
 
   /* ---------- page transitions ---------- */
   const wipe = $('.wipe');
-  const norm = p => p.replace(/(index)?(\.html)?\/?$/, '');
+  const norm = p => p.replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '');
   document.addEventListener('click', e => {
     const a = e.target.closest('a');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank' || a.hasAttribute('download')) return;
