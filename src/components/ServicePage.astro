@@ -6,14 +6,15 @@ import Arrow from './Arrow.astro';
 import { services } from '../data/site';
 import { webpage, breadcrumb, procedure } from '../lib/schema';
 
-interface Item { title: string; paras: string[]; logo?: string }
-interface Props { slug: string; title: string; seoTitle: string; heroImg: string; heroPos?: string; description: string; intro: string; stmt: string; paras: string[]; items: Item[] }
-const { slug, title, seoTitle, heroImg, heroPos = '50% 50%', description, intro, stmt, paras, items } = Astro.props;
+interface Item { title: string; paras?: string[]; list?: string[]; logo?: string }
+interface Close { title: string; paras?: string[]; line?: string }
+interface Props { slug: string; title: string; titleHtml?: string; seoTitle: string; heroImg: string; heroPos?: string; description: string; tagline: string; stmt: string; paras?: string[]; items: Item[]; close: Close }
+const { slug, title, titleHtml, seoTitle, heroImg, heroPos = '50% 50%', description, tagline, stmt, paras = [], items, close } = Astro.props;
 const others = services.filter(s => s.slug !== slug);
 const pad = (n: number) => String(n).padStart(2, '0');
 const crumbs: Array<[string, string]> = [['Naslovna', '/'], ['Usluge', '/#usluge'], [title, `/${slug}`]];
-const proc = procedure(slug, `${stmt} ${paras[0]}`);
-const shareImg = `/images/${heroImg}-p-1080.webp`;
+const proc = procedure(slug, stmt);
+const shareImg = `/images/${heroImg}-p-800.webp`;
 ---
 <Layout title={seoTitle} {description} page={slug} image={shareImg} preload={shareImg}
   schema={[webpage({ type: 'MedicalWebPage', path: `/${slug}`, name: seoTitle, description, about: { '@id': proc['@id'] }, image: shareImg }), proc, breadcrumb(crumbs)]}>
@@ -21,38 +22,34 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
     <div class="phero-l">
       <nav class="crumbs" aria-label="Putanja"><a href="/">Naslovna</a><span>/</span><a href="/#usluge">Usluge</a><span>/</span><span aria-current="page">{title}</span></nav>
       <div>
-        <p class="phero-intro">{intro}</p>
-        <h1 class="ptitle">{title.replace('Implantologija', 'Implanto­logija').replace('Konzervativa', 'Konzer­vativa')}</h1>
+        <p class="phero-intro">{tagline}</p>
+        <h1 class="ptitle" set:html={titleHtml || title} />
       </div>
     </div>
-    <div class="phero-r" style={`--pos:${heroPos}`}><Img name={heroImg} alt={`${title} — ordinacija Dental Haring, Osijek`} sizes="(max-width: 991px) 100vw, 50vw" eager /><span class="phero-tag">Dental Haring</span></div>
+    <div class="phero-r" style={`--pos:${heroPos}`}><Img name={heroImg} alt={`${title} — Dental Haring, Osijek`} sizes="(max-width: 991px) 100vw, 50vw" eager /></div>
   </section>
 
-  <section class="about" aria-labelledby="def-h">
-    <div><h2 class="label reveal-label" id="def-h">Definicija</h2></div>
+  <section class="about svc-intro" aria-label={title}>
+    <div></div>
     <div>
       <p class="stmt">{stmt}</p>
-      <div class="about-foot one">
-        <div class="fade-up">{paras.map(p => <p>{p}</p>)}</div>
-      </div>
+      {paras.length > 0 && <div class="about-foot one"><div class="fade-up">{paras.map(p => <p>{p}</p>)}</div></div>}
     </div>
-    <div class="side"><Btn href="/ugovori-termin" variant="light">Ugovori termin</Btn></div>
+    <div class="side"><Btn href="/kontakt" variant="light">Dogovorite termin</Btn></div>
   </section>
 
-  <section class="sec" aria-labelledby="info-h">
+  <section class="sec" aria-label={`${title} — detalji`}>
     <div class="info">
-      <div class="info-side">
-        <div class="label reveal-label">Informacije</div>
-        <h2 class="h3 split" id="info-h">Sve što trebate znati</h2>
-      </div>
+      <div class="info-side"></div>
       <div class="acc">
         {items.map((it, i) => (
-          <div class={`acc-i ${i === 0 ? 'open' : ''}`}>
-            <button class="acc-b" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`acc-${i}`}>
+          <div class="acc-i open">
+            <button class="acc-b" aria-expanded="true" aria-controls={`acc-${i}`}>
               <small>{pad(i + 1)}</small><h3>{it.title}</h3><span class="pm" aria-hidden="true"></span>
             </button>
             <div class="acc-p" id={`acc-${i}`} role="region"><div><div class="in">
-              {it.paras.map(p => <p>{p}</p>)}
+              {it.paras && it.paras.map(p => <p>{p}</p>)}
+              {it.list && <ul class="acc-list">{it.list.map(li => <li>{li}</li>)}</ul>}
               {it.logo && <img src={it.logo} alt="Neodent — A Straumann Group Brand" width="160" height="40" loading="lazy" />}
             </div></div></div>
           </div>
@@ -62,9 +59,15 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
     </div>
   </section>
 
-  <slot />
+  <section class="svc-close" aria-labelledby="close-h">
+    <div class="svc-close-in">
+      <h2 class="h2 split" id="close-h">{close.title}</h2>
+      {close.paras && close.paras.map(p => <p class="fade-up">{p}</p>)}
+      {close.line && <p class="svc-close-line fade-up">{close.line}</p>}
+      <div class="fade-up"><Btn href="/kontakt">Dogovorite termin</Btn></div>
+    </div>
+  </section>
 
-  <div class="rule" aria-hidden="true"></div>
   <section class="sec" aria-labelledby="oth-h">
     <div class="sec-head">
       <div><div class="label reveal-label">Ostale usluge</div></div>

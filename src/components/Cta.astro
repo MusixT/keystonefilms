@@ -1,24 +1,16 @@
 ---
 import Btn from './Btn.astro';
 import Img from './Img.astro';
-import { site, address } from '../data/site';
 ---
 <section class="cta" id="termin" aria-labelledby="cta-h">
   <div class="cta-bg" aria-hidden="true"><Img name="footer" sizes="100vw" /></div>
   <div class="cta-in">
     <div><div class="label reveal-label">Termin</div></div>
     <div class="cta-body">
-      <h2 class="big split" id="cta-h"><span class="nl">Ugovori termin,</span> <span class="nl">započni transformaciju.</span></h2>
-      <p class="fade-up cta-p">Dajte nam svoje povjerenje i mi ćemo Vam dati potpuno novi osmijeh.</p>
+      <h2 class="big split" id="cta-h">Prvi korak prema zdravom <br />i lijepom osmijehu.</h2>
       <div class="cta-row fade-up">
-        <Btn href="/ugovori-termin" variant="gold">Ugovori termin</Btn>
-        <Btn href={site.phoneHref} variant="light">Nazovi nas</Btn>
+        <Btn href="/kontakt" variant="gold">Dogovorite termin</Btn>
       </div>
-      <address class="cta-info fade-up">
-        <div><small>Adresa</small><a href={site.mapsUrl} target="_blank" rel="noopener">{address}</a></div>
-        <div><small>Telefon</small><a href={site.phoneHref}>{site.phone}</a></div>
-        <div><small>E-mail</small><a href={`mailto:${site.email}`}>{site.email}</a></div>
-      </address>
     </div>
   </div>
 </section>

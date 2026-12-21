@@ -413,3 +413,12 @@
     addEventListener('load', () => ScrollTrigger.refresh());
   }
 })();
+
+/* reviews (patient cards): arrows scroll one card */
+(function () {
+  var t = document.querySelector('.rev2-track'); if (!t) return;
+  var step = function (d) { var c = t.querySelector('.rev2-card'); t.scrollBy({ left: d * (c ? c.getBoundingClientRect().width + 20 : 300), behavior: 'smooth' }); };
+  var p = document.querySelector('.rev2-nav .prev'), n = document.querySelector('.rev2-nav .next');
+  if (p) p.addEventListener('click', function () { step(-1); });
+  if (n) n.addEventListener('click', function () { step(1); });
+})();

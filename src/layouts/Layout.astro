@@ -97,7 +97,7 @@ const ld = graph(dentist(), website(), ...schema);
       </nav>
       <div class="hdr-cta">
         <a class="tel" href={site.phoneHref} data-hours={JSON.stringify(site.hours)}><i class="open-dot" aria-hidden="true"></i>{site.phone}</a>
-        <Btn href="/ugovori-termin">Ugovori termin</Btn>
+        <Btn href="/ugovori-termin">Dogovorite termin</Btn>
         <button class="burger" aria-label="Izbornik" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
       </div>
     </div>
@@ -137,16 +137,16 @@ const ld = graph(dentist(), website(), ...schema);
   <footer class="foot">
     <div class="f-top">
       <div><p class="lead">Novi osmijeh, novi ja.<br /><span>Stomatološka ordinacija Dental Haring, Osijek.</span></p></div>
-      <nav aria-labelledby="f1"><h2 id="f1"><small>01</small>Stranica</h2><ul><li><a href="/">Naslovna</a></li><li><a href="/o-nama">O nama</a></li><li><a href="/ugovori-termin">Ugovori termin</a></li><li><a href="/kontakt">Kontakt</a></li></ul></nav>
+      <nav aria-labelledby="f1"><h2 id="f1"><small>01</small>Navigacija</h2><ul><li><a href="/">Naslovna</a></li><li><a href="/o-nama">O nama</a></li><li><a href="/ugovori-termin">Ugovori termin</a></li><li><a href="/kontakt">Kontakt</a></li></ul></nav>
       <nav aria-labelledby="f2"><h2 id="f2"><small>02</small>Usluge</h2><ul>{services.map(s => <li><a href={`/${s.slug}`}>{s.title}</a></li>)}</ul></nav>
       <div><h2><small>03</small>Ordinacija</h2>
         <address><ul><li><a href={site.mapsUrl} target="_blank" rel="noopener">{site.street},<br />{site.postalCode} {site.city}</a></li><li><a href={site.phoneHref}>{site.phone}</a></li><li><a href={`mailto:${site.email}`}>{site.email}</a></li></ul></address>
       </div>
-      <div><nav aria-labelledby="f4"><h2 id="f4"><small>04</small>Pravne</h2><ul><li><a href="/politika-privatnosti">Politika privatnosti</a></li><li><a href="/politika-kolacica">Politika kolačića</a></li><li><a href="/uvjeti-koristenja">Uvjeti korištenja</a></li></ul></nav>
+      <div><nav aria-labelledby="f4"><h2 id="f4"><small>04</small>Pravne informacije</h2><ul><li><a href="/politika-privatnosti">Politika privatnosti</a></li><li><a href="/politika-kolacica">Politika kolačića</a></li><li><a href="/uvjeti-koristenja">Uvjeti korištenja</a></li></ul></nav>
         <h2 class="mt"><small>05</small>Pratite nas</h2><Social /></div>
     </div>
     <p class="f-word" aria-hidden="true">Dental Haring</p>
-    <div class="f-bot"><span>Sva prava pridržana ©{new Date().getFullYear()} Dental Haring, {address}</span><span>Made by Exum</span><a href="#main" class="top-btn">Natrag na vrh ↑</a></div>
+    <div class="f-bot"><span>© {new Date().getFullYear()} Dental Haring. Sva prava pridržana.</span><span>Made by Exum</span><a href="#main" class="top-btn">Natrag na vrh ↑</a></div>
   </footer>
 
   <div class="mbar">
