@@ -23,7 +23,10 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
     <nav class="crumbs" aria-label="Putanja"><a href="/">Naslovna</a><span>/</span><a href="/#usluge">Usluge</a><span>/</span><span aria-current="page">{title}</span></nav>
     <h1 class="ptitle" aria-label={title} set:html={titleHtml || title} />
     <div class="ahero-line" aria-hidden="true"></div>
-    <p class="shero-intro">{intro}</p>
+    <div class="shero-row">
+      <div class="shero-ph" style={`--pos:${heroPos}`}><Img name={heroImg} alt={`${title} — ilustracija`} sizes="(max-width: 767px) 100vw, 30vw" eager /></div>
+      <p class="shero-intro">{intro}</p>
+    </div>
   </section>
 
   <div class="o-axis">

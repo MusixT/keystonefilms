@@ -480,7 +480,7 @@ legend{font-size:var(--fs-h6);letter-spacing:var(--ls-caps);text-transform:upper
   .team{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:991px){
-  :root{--fs-display:14.6vw}
+  :root{--fs-display:11.2vw}
   .nav,.tel{display:none}
   .burger{display:block}
   .hdr-cta .btn{display:none}
@@ -876,5 +876,8 @@ body.bk-open{overflow:hidden}
 .shero{padding-bottom:var(--section)}
 .shero .crumbs{padding:0 var(--pad);margin-bottom:clamp(40px,6vw,96px)}
 .shero .ptitle{padding:.04em var(--pad) 0}
-.shero-intro{width:clamp(260px,26vw,420px);margin:var(--s-6) var(--pad) 0 auto;font-size:var(--fs-h5);line-height:1.4;color:var(--ink)}
-@media (max-width:991px){.shero-intro{width:auto;margin-left:var(--pad)}}
+.shero-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding:0 var(--pad);margin-top:var(--s-6);align-items:start}
+.shero-ph{grid-column:1/5;aspect-ratio:4/3;overflow:hidden;border-radius:2px}
+.shero-ph img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+.shero-intro{grid-column:9/13;font-size:var(--fs-h5);line-height:1.4;color:var(--ink)}
+@media (max-width:767px){.shero-ph,.shero-intro{grid-column:1/-1}.shero-intro{order:-1}}
