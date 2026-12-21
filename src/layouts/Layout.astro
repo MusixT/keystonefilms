@@ -69,37 +69,42 @@ const ld = graph(dentist(), website(), ...schema);
   <div class="wipe" aria-hidden="true"><Logo /></div>
   <div class="progress" aria-hidden="true"></div>
 
-  <header class="navbar" id="site-header">
-      <nav class="navbar-container">
-        <a href="/" class="logo-container w-inline-block" aria-label="Dental Haring — naslovna"><img src="/images/logo-grey.svg" loading="eager" alt="" class="logo-header" width="48" height="54" decoding="async"></a>
-        <div class="est-container">
-          <div class="est-text is__dark">EST</div>
-          <div class="line-gold"></div>
-          <div class="est-year-text is__dark">2012</div>
-        </div>
-        <div class="menu-cta-container">
-          <a href="/ugovori-termin" class="button-link w-inline-block">
-            <div class="primary-button is__black is__header">
-              <div class="text-button-gold is__black">ugovori termin</div>
-              <div class="button-arrow-container"><img src="/images/arrow-black-next.svg" loading="lazy" alt="" class="button-icon-gold" width="18" height="17" decoding="async"><img src="/images/arrow-white.svg" loading="lazy" alt="" class="button-icon-white" width="18" height="17" decoding="async"></div>
-              <div class="button-overlay"></div>
+<header class="hdr">
+    <div class="hdr-in">
+      <a href="/" class="logo" aria-label="Dental Haring — naslovna"><Logo /></a>
+      <nav class="nav" aria-label="Glavna navigacija">
+        <a href="/o-nama" aria-current={page === 'o-nama' ? 'page' : undefined}>O nama</a>
+        <div class="dd">
+          <button aria-expanded="false" aria-haspopup="true" class={services.some(s => s.slug === page) ? 'cur' : ''}>Usluge <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" fill="none" /></svg></button>
+          <div class="mega">
+            <div class="mega-in">
+              {services.map(s => (
+                <a class="card" href={`/${s.slug}`} aria-current={page === s.slug ? 'page' : undefined}>
+                  <div class="ph"><Img name={s.img} sizes="25vw" max={800} /></div>
+                  <div class="t">{s.title} <small>{s.num}</small></div>
+                  <p>{s.short}</p>
+                </a>
+              ))}
+              <div class="mega-side">
+                <p class="h3">Niste sigurni što Vam treba?</p>
+                <p class="small">Prvi pregled i plan terapije — javite nam se i zajedno ćemo pronaći rješenje.</p>
+                <Btn href="/ugovori-termin" variant="light">Ugovori termin</Btn>
+              </div>
             </div>
-          </a>
-          <div class="menu-wrapper">
-            <div class="line"></div>
-            <div class="line bottom-line"></div>
-          </div>
-          <div class="menu-wrapper-mobile">
-            <div class="line"></div>
-            <div class="line bottom-line"></div>
           </div>
         </div>
+        <a href="/#recenzije">Recenzije</a>
+        <a href="/kontakt" aria-current={page === 'kontakt' ? 'page' : undefined}>Kontakt</a>
       </nav>
-      <div class="gold-line is__black"></div>
-      <div class="transition-wrapper">
-        <div class="transition-primary-color"><img src="/images/logo-white.svg" loading="lazy" alt="" class="transition-logo" width="48" height="54" decoding="async"></div>
+      <div class="hdr-cta">
+        <a class="tel" href={site.phoneHref} data-hours='[{"days": ["Mo", "We", "Fr"], "opens": "07:00", "closes": "14:30"}, {"days": ["Tu", "Th"], "opens": "13:00", "closes": "20:30"}]'><i class="open-dot" aria-hidden="true"></i>{site.phone}</a>
+        <Btn href="/ugovori-termin">Ugovori termin</Btn>
+        <div class="menu-wrapper-mobile"><div class="line"></div><div class="line bottom-line"></div></div>
       </div>
-      <div class="popup-menu">
+    </div>
+  </header>
+
+  <div class="popup-menu">
         <div class="menu-items-wrapper">
           <a href="/" class="link-menu w-inline-block">
             <div class="menu-items-trigger">
@@ -174,7 +179,6 @@ const ld = graph(dentist(), website(), ...schema);
           </div>
         </div>
       </div>
-    </header>
 
   <main id="main">
     <slot />

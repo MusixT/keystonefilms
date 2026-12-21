@@ -1,12 +1,8 @@
 ---
-// Original Webflow button (primary-button): outline pill, label + arrow, fill slides down on hover.
-// variant '' = dark on light, 'light' = light on dark, 'gold' = brown outline with brown fill.
+import Arrow from './Arrow.astro';
 interface Props { href: string; variant?: '' | 'light' | 'gold'; type?: 'submit'; class?: string; external?: boolean }
 const { href, variant = '', type, class: cls = '', external } = Astro.props;
-const pb = variant === 'light' ? 'is__white' : variant === 'gold' ? '' : 'is__black';
-const tx = variant === 'light' ? 'is__white' : variant === 'gold' ? '' : 'is__black';
-const ov = variant === 'gold' ? 'is__gold' : '';
 ---
 {type === 'submit'
-  ? <button type="submit" class={`button-link btn-reset ${cls}`}><span class={`primary-button ${pb}`}><span class={`text-button-gold ${tx}`}><slot /></span><span class="button-arrow-container" aria-hidden="true"><img src="/images/arrow-black-next.svg" alt="" class="button-icon-gold" width="18" height="17" /><img src="/images/arrow-white.svg" alt="" class="button-icon-white" width="18" height="17" /></span><span class={`button-overlay ${ov}`}></span></span></button>
-  : <a href={href} class={`button-link w-inline-block ${cls}`} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}><span class={`primary-button ${pb}`}><span class={`text-button-gold ${tx}`}><slot /></span><span class="button-arrow-container" aria-hidden="true"><img src="/images/arrow-black-next.svg" alt="" class="button-icon-gold" width="18" height="17" /><img src="/images/arrow-white.svg" alt="" class="button-icon-white" width="18" height="17" /></span><span class={`button-overlay ${ov}`}></span></span></a>}
+  ? <button type="submit" class={`btn ${variant} ${cls}`}><span class="btn-t"><slot /></span><span class="arr"><Arrow /><Arrow /></span></button>
+  : <a href={href} class={`btn ${variant} ${cls}`} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}><span class="btn-t"><slot /></span><span class="arr"><Arrow /><Arrow /></span></a>}
