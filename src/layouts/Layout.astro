@@ -5,6 +5,7 @@ import Logo from '../components/Logo.astro';
 import Btn from '../components/Btn.astro';
 import Social from '../components/Social.astro';
 import Cta from '../components/Cta.astro';
+import BookingModal from '../components/BookingModal.astro';
 import { site, services, address } from '../data/site';
 import { graph, dentist, website } from '../lib/schema';
 
@@ -197,6 +198,7 @@ const ld = graph(dentist(), website(), ...schema);
     <a class="call" href={site.phoneHref}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" /></svg>Nazovi</a>
     <a class="book" href="/ugovori-termin">Ugovori termin</a>
   </div>
+  <BookingModal />
   <div class="cursor" aria-hidden="true">Pogledaj</div>
 
   <script is:inline src="/js/gsap.min.js" defer></script>

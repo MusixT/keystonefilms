@@ -1,7 +1,7 @@
 ---
-interface Props { name: string; label: string; type?: string; required?: boolean; area?: boolean; autocomplete?: string; inputmode?: string; err?: string }
-const { name, label, type = 'text', required = true, area = false, autocomplete, inputmode, err = 'Obavezno polje' } = Astro.props;
-const id = 'f-' + name;
+interface Props { name: string; label: string; type?: string; required?: boolean; area?: boolean; autocomplete?: string; inputmode?: string; err?: string; prefix?: string }
+const { name, label, type = 'text', required = true, area = false, autocomplete, inputmode, err = 'Obavezno polje', prefix = 'f' } = Astro.props;
+const id = prefix + '-' + name;
 ---
 <div class="field">
   {area

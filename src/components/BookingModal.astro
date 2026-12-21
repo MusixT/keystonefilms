@@ -1,0 +1,55 @@
+---
+// "Ugovori termin" as a pop-up (after tyshahello.win's contact): photo on the left, three short steps on the right.
+// Every link to /ugovori-termin opens it; the /ugovori-termin page stays for direct visits and search.
+import Img from './Img.astro';
+import Btn from './Btn.astro';
+import Arrow from './Arrow.astro';
+import Field from './Field.astro';
+import FormExtras from './FormExtras.astro';
+import { site } from '../data/site';
+const chips = (name: string, opts: string[]) => opts.map((o, i) => ({ id: `bk-${name}-${i}`, name, o, checked: i === 0 }));
+---
+<dialog class="bk" aria-labelledby="bk-h">
+  <div class="bk-ph" aria-hidden="true"><Img name="cekaonica-165974" sizes="(max-width: 991px) 1px, 40vw" /></div>
+  <div class="bk-r">
+    <button class="bk-x" type="button" aria-label="Zatvori">✕</button>
+    <div class="bk-top">
+      <div class="label">Ugovori termin</div>
+      <span class="bk-ctr" aria-hidden="true"><span class="bk-i">01</span> / 03</span>
+    </div>
+    <h2 class="bk-h" id="bk-h">Prvi korak prema zdravom i lijepom osmijehu.</h2>
+    <form class="form bk-form" action="/api/send.php" method="post" novalidate>
+      <div class="form-body">
+        <div class="bk-step is-on" data-step="1">
+          <fieldset><legend>Što Vas dovodi k nama?</legend><div class="chips">
+            {chips('tip-pregleda', ['Prvi pregled', 'Kontrolni pregled', 'Bol / hitan slučaj', 'Konzultacije za implantate']).map(c => <><input type="radio" id={c.id} name={c.name} value={c.o} checked={c.checked} /><label for={c.id}>{c.o}</label></>)}
+          </div></fieldset>
+          <div class="bk-nav"><button type="button" class="bk-next btn"><span class="btn-t">Dalje</span><span class="arr"><Arrow /><Arrow /></span></button></div>
+        </div>
+        <div class="bk-step" data-step="2">
+          <fieldset><legend>Jeste li već naš pacijent?</legend><div class="chips">
+            {chips('tip-pacijenta', ['Novi pacijent', 'Postojeći pacijent']).map(c => <><input type="radio" id={c.id} name={c.name} value={c.o} checked={c.checked} /><label for={c.id}>{c.o}</label></>)}
+          </div></fieldset>
+          <fieldset><legend>Kada Vam najviše odgovara?</legend><div class="chips">
+            {chips('termin', ['Svejedno', 'Prijepodne', 'Poslijepodne']).map(c => <><input type="radio" id={c.id} name={c.name} value={c.o} checked={c.checked} /><label for={c.id}>{c.o}</label></>)}
+          </div></fieldset>
+          <div class="bk-nav"><button type="button" class="bk-back">← Natrag</button><button type="button" class="bk-next btn"><span class="btn-t">Dalje</span><span class="arr"><Arrow /><Arrow /></span></button></div>
+        </div>
+        <div class="bk-step" data-step="3">
+          <div class="row">
+            <Field prefix="bk" name="ime" label="Ime i prezime" autocomplete="name" />
+            <Field prefix="bk" name="telefon" label="Telefon" type="tel" autocomplete="tel" inputmode="tel" />
+          </div>
+          <Field prefix="bk" name="email" label="E-mail" type="email" autocomplete="email" required={false} err="Upišite ispravan e-mail" />
+          <FormExtras form="termin-popup" />
+          <div class="bk-nav"><button type="button" class="bk-back">← Natrag</button><Btn href="#" type="submit">Pošaljite upit</Btn></div>
+        </div>
+      </div>
+    </form>
+    <div class="done" role="status">
+      <h3 class="bk-h">Hvala!</h3>
+      <p>Uspješno zaprimljeno! Povratno ćemo Vas kontaktirati u najkraćem roku.</p>
+    </div>
+    <p class="bk-tel">Radije telefonom? <a href={site.phoneHref}>{site.phone}</a></p>
+  </div>
+</dialog>

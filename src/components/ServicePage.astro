@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Img from './Img.astro';
 import Btn from './Btn.astro';
+import Arrow from './Arrow.astro';
 import { services, site } from '../data/site';
 import { webpage, breadcrumb, procedure } from '../lib/schema';
 
@@ -76,21 +77,19 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
 
   <slot />
 
-  <section class="layers" aria-labelledby="oth-h">
-    <div class="layers-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <section class="oth" aria-labelledby="oth-h">
     <div class="sec-head">
       <div><div class="label reveal-label">Ostale usluge</div></div>
       <h2 class="h2 split" id="oth-h">Pogledajte i ostale <br />naše usluge</h2>
       <div></div>
     </div>
-    <div class="layers-grid two">
-      {others.map((sv, i) => (
-        <a class={`layer l${i + 1}`} href={`/${sv.slug}`}>
-          <span class="ph" data-cursor="Pogledaj"><Img name={sv.img} alt={`${sv.title} — ilustracija`} sizes="(max-width: 767px) 100vw, 40vw" max={1600} /></span>
-          <span class="meta"><small>{sv.num}</small><h3>{sv.title}</h3></span>
-          <p>{sv.teaser}</p>
-        </a>
+    <ul class="oth-list">
+      {others.map(sv => (
+        <li><a class="oth-row" href={`/${sv.slug}`} data-img={`/images/${sv.img}-p-800.webp`}>
+          <small>{sv.num}</small><span class="oth-t">{sv.title}</span><span class="oth-d">{sv.teaser}</span><span class="oth-a" aria-hidden="true"><Arrow /></span>
+        </a></li>
       ))}
-    </div>
+    </ul>
+    <div class="oth-float" aria-hidden="true"><img alt="" /></div>
   </section>
 </Layout>
