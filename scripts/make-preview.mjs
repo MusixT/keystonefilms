@@ -17,7 +17,7 @@ const fixUrl = u => {
 };
 for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html'))) {
   let s = fs.readFileSync(path.join(dir, f), 'utf8');
-  s = s.replace(/\b(href|src)=("|')(\/[^"']*)\2/g, (m, a, q, u) => `${a}=${q}${fixUrl(u)}${q}`);
+  s = s.replace(/\b(href|src|data-img|data-full)=("|')(\/[^"']*)\2/g, (m, a, q, u) => `${a}=${q}${fixUrl(u)}${q}`);
   s = s.replace(/\bsrcset=("|')([^"']*)\1/g, (m, q, v) => `srcset=${q}${v.replace(/(^|,\s*)\//g, '$1')}${q}`);
   // browsers block font files over file:// (CORS), so embed the font in the preview only
   s = s.replace(/url\(\/fonts\/overused-grotesk\.woff2\)/g, `url(data:font/woff2;base64,${font})`);
