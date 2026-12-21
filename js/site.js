@@ -393,6 +393,33 @@
     }
     $$('.rule').forEach(r => gsap.fromTo(r, { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: r, start: 'top 92%' } }));
 
+    // Homepage statement: photos in the line open from the centre; then the second photo grows to fill the screen
+    const stm = $('.stm');
+    if (stm) {
+      gsap.from($$('.pill', stm), { clipPath: 'inset(0% 50% 0% 50% round 999px)', duration: 1.3, stagger: .15, ease: 'expo.inOut', scrollTrigger: { trigger: '.stm-h', start: 'top 80%' } });
+      gsap.fromTo('.stm-axis', { scaleY: 0, transformOrigin: 'top' }, { scaleY: 1, duration: 1.8, ease: 'expo.inOut', scrollTrigger: { trigger: stm, start: 'top 75%' } });
+      const inner = $('.stm-in', stm), layer = $('.stm-layer', stm), px = $('.pill-x', stm), over = $('.stm-over', stm);
+      const clip = () => {
+        const a = inner.getBoundingClientRect(), b = px.getBoundingClientRect();
+        return `inset(${b.top - a.top}px ${a.right - b.right}px ${a.bottom - b.bottom}px ${b.left - a.left}px round ${b.height / 2}px)`;
+      };
+      stm.classList.add('is-pinned');
+      const tl = gsap.timeline({ scrollTrigger: { trigger: stm, start: 'top top', end: '+=200%', pin: true, scrub: .8, invalidateOnRefresh: true } });
+      tl.to({}, { duration: .3 })
+        .set(layer, { visibility: 'visible' }, .3)
+        .fromTo(layer, { clipPath: clip }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: 1, ease: 'power3.inOut', immediateRender: false }, .3)
+        .fromTo($('img', layer), { scale: 1.3 }, { scale: 1, duration: 1, ease: 'power3.inOut', immediateRender: false }, .3)
+        .from(over.children, { yPercent: 40, opacity: 0, duration: .45, ease: 'power2.out' }, 1.05)
+        .to({}, { duration: .5 });
+    }
+    // Services layers: photos wipe up, copy follows
+    $$('.layer').forEach(l => {
+      const t = gsap.timeline({ scrollTrigger: { trigger: l, start: 'top 88%' } });
+      t.from($('.ph', l), { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' })
+       .from($('.ph img', l), { scale: 1.2, duration: 1.8, ease: 'expo.out' }, '<.1')
+       .from([$('.meta', l), $('p', l)], { y: 24, opacity: 0, duration: 1, stagger: .08, ease: 'expo.out' }, '<.4');
+    });
+
     // Desktop: cursor badge over cards
     if (desktop) {
       const cur = $('.cursor');
