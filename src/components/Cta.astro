@@ -1,6 +1,7 @@
 ---
 import Btn from './Btn.astro';
 import Img from './Img.astro';
+import { site } from '../data/site';
 ---
 <section class="cta" id="termin" aria-labelledby="cta-h">
   <div class="cta-bg" aria-hidden="true"><Img name="footer" sizes="100vw" /></div>
@@ -9,7 +10,8 @@ import Img from './Img.astro';
     <div>
       <h2 class="big split" id="cta-h">Prvi korak prema zdravom <br />i lijepom osmijehu.</h2>
       <div class="cta-row fade-up">
-        <Btn href="/ugovori-termin" variant="gold">Dogovorite termin</Btn>
+        <Btn href="/ugovori-termin" variant="gold">Ugovori termin</Btn>
+        <Btn href={site.phoneHref} variant="light">Nazovi nas</Btn>
       </div>
     </div>
   </div>

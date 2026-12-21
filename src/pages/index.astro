@@ -45,7 +45,7 @@ const description = 'Dental Haring, stomatološka ordinacija u Osijeku (Vukovars
     <div class="layers-grid">
       {services.map((sv, i) => (
         <a class={`layer l${i + 1}`} href={`/${sv.slug}`}>
-          <span class="ph"><Img name={sv.img} alt={`${sv.title} — ilustracija`} sizes="(max-width: 767px) 100vw, 40vw" max={1600} /></span>
+          <span class="ph" data-cursor="Pogledaj"><Img name={sv.img} alt={`${sv.title} — ilustracija`} sizes="(max-width: 767px) 100vw, 40vw" max={1600} /></span>
           <span class="meta"><small>{sv.num}</small><h3>{sv.title}</h3></span>
           <p>{sv.teaser}</p>
         </a>
@@ -67,7 +67,7 @@ const description = 'Dental Haring, stomatološka ordinacija u Osijeku (Vukovars
         <li><span>Najkvalitetnija i najsuvremenija tehnologija</span><b>03</b></li>
       </ol>
     </div>
-    <div class="clin-ph"><Img name="home-image-3" class="par" alt="Operacijska dvorana ordinacije Dental Haring" sizes="100vw" /></div>
+    <div class="clin-ph"><Img name="g-6995-vlado" class="par" alt="Vladimir Haring, dr. med. dent., u ordinaciji Dental Haring" sizes="100vw" /></div>
   </section>
 
   <Reviews />

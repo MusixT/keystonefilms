@@ -6,7 +6,7 @@
 .est-text{color: var(--grey-blue-text); font-variation-settings: "wght" 300; font-family: "Overused", system-ui, sans-serif; font-size: .9rem; font-weight: 300;}
 .est-text.is__dark{color: var(--secondary-brown); font-variation-settings: "wght" 400;}
 .logo-container{z-index: 10; text-decoration: none; position: relative;}
-.text-button-gold{z-index: 1; color: var(--secondary-brown); font-variation-settings: "wght" 400; -webkit-text-stroke-color: var(--secondary-brown); margin-top: 0; margin-bottom: 0; font-family: "Switzer", system-ui, sans-serif; font-size: 1rem; line-height: 100%; text-decoration: none; position: relative;}
+.text-button-gold{z-index: 1; color: var(--secondary-brown); font-variation-settings: "wght" 400; -webkit-text-stroke-color: var(--secondary-brown); margin-top: 0; margin-bottom: 0; font-family: "Overused", system-ui, sans-serif; font-size: 1rem; line-height: 100%; text-decoration: none; position: relative;}
 .text-button-gold.is__white{color: var(--background);}
 .text-button-gold.is__black{color: var(--primary-grey); font-variation-settings: "wght" 450;}
 .navbar-container{justify-content: space-between; align-items: center; width: 100%; height: 60px; padding: 0 2em; display: flex; position: relative;}
@@ -230,7 +230,7 @@ body.overflow__hidden{overflow:hidden}
 .menu-open .menu-wrapper,.menu-open .menu-wrapper-mobile{position:relative;z-index:61}
 .menu-wrapper.is-open .line:not(.bottom-line),.menu-wrapper-mobile.is-open .line:not(.bottom-line){transform:translateY(3px) rotate(45deg)}
 .menu-wrapper.is-open .bottom-line,.menu-wrapper-mobile.is-open .bottom-line{transform:translateY(-3px) rotate(-45deg)}
-.navbar{position:relative;z-index:20}
+.navbar{position:sticky;top:0;z-index:50}
 .navbar .logo-header{display:inline-block}
 
 /* buttons: spans instead of divs, and the hover fill */

@@ -2,14 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 import Img from './Img.astro';
 import Btn from './Btn.astro';
-import Arrow from './Arrow.astro';
-import { services } from '../data/site';
+import { services, site } from '../data/site';
 import { webpage, breadcrumb, procedure } from '../lib/schema';
 
 interface Item { title: string; paras?: string[]; list?: string[]; logo?: string }
-interface Close { title: string; paras?: string[]; img: string; imgAlt: string }
-interface Props { slug: string; title: string; seoTitle: string; heroImg: string; heroPos?: string; description: string; intro: string; stmt: string; paras: string[]; infoTitle: string; items: Item[]; close: Close; titleHtml?: string }
-const { titleHtml, slug, title, seoTitle, heroImg, heroPos = '50% 50%', description, intro, stmt, paras, infoTitle, items, close } = Astro.props;
+interface Close { title: string; paras?: string[]; img?: string; imgAlt?: string }
+interface Props { slug: string; title: string; seoTitle: string; heroImg: string; heroPos?: string; description: string; intro: string; stmt: string; paras: string[]; infoTitle: string; items: Item[]; close: Close; titleHtml?: string; img2: string; img2Alt: string; img2Pos?: string }
+const { titleHtml, img2, img2Alt, img2Pos = '50% 40%', slug, title, seoTitle, heroImg, heroPos = '50% 50%', description, intro, stmt, paras, infoTitle, items, close } = Astro.props;
 const others = services.filter(s => s.slug !== slug);
 const pad = (n: number) => String(n).padStart(2, '0');
 const crumbs: Array<[string, string]> = [['Naslovna', '/'], ['Usluge', '/#usluge'], [title, `/${slug}`]];
@@ -18,15 +17,16 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
 ---
 <Layout title={seoTitle} {description} page={slug} image={shareImg} preload={shareImg}
   schema={[webpage({ type: 'MedicalWebPage', path: `/${slug}`, name: seoTitle, description, about: { '@id': proc['@id'] }, image: shareImg }), proc, breadcrumb(crumbs)]}>
-  <section class="phero">
-    <div class="phero-l">
-      <nav class="crumbs" aria-label="Putanja"><a href="/">Naslovna</a><span>/</span><a href="/#usluge">Usluge</a><span>/</span><span aria-current="page">{title}</span></nav>
-      <div>
-        <p class="phero-intro">{intro}</p>
-        <h1 class="ptitle" aria-label={title} set:html={titleHtml || title} />
-      </div>
+  <section class="sp-hero">
+    <nav class="crumbs" aria-label="Putanja"><a href="/">Naslovna</a><span>/</span><a href="/#usluge">Usluge</a><span>/</span><span aria-current="page">{title}</span></nav>
+    <div class="sp-top">
+      <h1 class="ptitle" aria-label={title} set:html={titleHtml || title} />
+      <p class="sp-intro">{intro}</p>
     </div>
-    <div class="phero-r" style={`--pos:${heroPos}`}><Img name={heroImg} alt={`${title} — ilustracija`} sizes="(max-width: 991px) 100vw, 50vw" eager /><span class="phero-tag">Dental Haring</span></div>
+    <div class="sp-imgs">
+      <div class="sp-a" style={`--pos:${heroPos}`}><Img name={heroImg} alt={`${title} — ilustracija`} sizes="(max-width: 767px) 100vw, 60vw" eager /></div>
+      <div class="sp-b" style={`--pos:${img2Pos}`}><Img name={img2} alt={img2Alt} sizes="(max-width: 767px) 100vw, 35vw" /></div>
+    </div>
   </section>
 
   <section class="about" aria-label="O usluzi">
@@ -37,7 +37,7 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
         <div class="fade-up">{paras.map(p => <p>{p}</p>)}</div>
       </div>
     </div>
-    <div class="side"><Btn href="/ugovori-termin" variant="light">Dogovorite termin</Btn></div>
+    <div class="side"><Btn href="/ugovori-termin" variant="light">Ugovori termin</Btn></div>
   </section>
 
   <section class="sec" aria-labelledby="info-h">
@@ -66,29 +66,29 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
     </div>
   </section>
 
-  <section class="qband" aria-labelledby="close-h">
+  <section class="qband qband-solo" aria-labelledby="close-h">
     <div>
       <h2 class="h2 split" id="close-h">{close.title}</h2>
       {close.paras && <div class="qband-text fade-up">{close.paras.map(p => <p>{p}</p>)}</div>}
-      <div class="fade-up qband-btn"><Btn href="/ugovori-termin">Dogovorite termin</Btn></div>
+      <div class="fade-up qband-btn"><Btn href="/ugovori-termin">Ugovori termin</Btn><Btn href={site.phoneHref}>Nazovi nas</Btn></div>
     </div>
-    <div class="par-w"><Img name={close.img} class="par" alt={close.imgAlt} sizes="(max-width: 991px) 100vw, 45vw" /></div>
   </section>
 
   <slot />
 
-  <section class="sec bt" aria-labelledby="oth-h">
+  <section class="layers" aria-labelledby="oth-h">
+    <div class="layers-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="sec-head">
       <div><div class="label reveal-label">Ostale usluge</div></div>
       <h2 class="h2 split" id="oth-h">Pogledajte i ostale <br />naše usluge</h2>
       <div></div>
     </div>
-    <div class="svc two">
-      {others.map(s => (
-        <a href={`/${s.slug}`} data-cursor="Pogledaj">
-          <div class="ph"><Img name={s.img} alt={`${s.title} — Dental Haring Osijek`} sizes="(max-width: 640px) 100vw, 50vw" max={1600} /><span class="go">Saznaj više <Arrow /></span></div>
-          <div class="meta"><h3>{s.title}</h3><small>{s.num}</small></div>
-          <p>{s.teaser}</p>
+    <div class="layers-grid two">
+      {others.map((sv, i) => (
+        <a class={`layer l${i + 1}`} href={`/${sv.slug}`}>
+          <span class="ph" data-cursor="Pogledaj"><Img name={sv.img} alt={`${sv.title} — ilustracija`} sizes="(max-width: 767px) 100vw, 40vw" max={1600} /></span>
+          <span class="meta"><small>{sv.num}</small><h3>{sv.title}</h3></span>
+          <p>{sv.teaser}</p>
         </a>
       ))}
     </div>
