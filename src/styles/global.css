@@ -925,3 +925,9 @@ body.bk-open{overflow:hidden}
   .gal2-item{aspect-ratio:auto;height:70svh}
 }
 @media (max-width:991px){.mnav li>a{font-family:"Overused",system-ui,sans-serif}}
+/* header: same side padding as every section (logo and menu icon line up with the headings) */
+.navbar-container{padding-left:var(--pad)!important;padding-right:var(--pad)!important}
+@media (max-width:991px){
+  .mnav{clip-path:circle(0% at calc(100% - var(--pad) - 14px) 32px)}
+  .menu-open .mnav{clip-path:circle(150% at calc(100% - var(--pad) - 14px) 32px)}
+}

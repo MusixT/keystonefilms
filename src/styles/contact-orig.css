@@ -359,3 +359,4 @@ html.js .oc-ph img{transform:scale(1.15)}
 @media (max-width:991px){.oc .funny-text-container{position:static;order:0;width:auto;justify-content:flex-start}.oc .contact-form-wrapper{order:1}.oc .image-quote-container{order:2}}
 .oc .done{padding:var(--s-7) 0 0}
 @media (prefers-reduced-motion:reduce){html.js .oc-ph{clip-path:none}html.js .oc-ph img{transform:none}}
+.oc .container{padding-left:var(--pad)!important;padding-right:var(--pad)!important}.oc .content-wrapper,.oc .contact-content-wrapper{padding-left:0!important;padding-right:0!important;margin-left:0;margin-right:0}
