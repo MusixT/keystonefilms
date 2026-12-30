@@ -392,6 +392,11 @@
         .to($('img', p), { scale: 1, duration: 1.8, ease: 'expo.out' }, '<.2');
     }));
 
+    // Kontakt / Ugovori termin photos: wipe up, settle
+    $$('.oc-ph').forEach(p => gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 85%' } })
+      .to(p, { clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: 'expo.inOut' })
+      .to($('img', p), { scale: 1, duration: 1.8, ease: 'expo.out' }, '<.2'));
+
     // Parallax, lists, counters
     $$('.par').forEach(img => gsap.fromTo(img, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
     $$('.feat').forEach(f => gsap.from($$('li', f), { '--s': 0, opacity: 0, x: -10, duration: 1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: f, start: 'top 88%' } }));
