@@ -359,7 +359,8 @@
     }
     // About hero title
     if ($('.atitle')) {
-      gsap.from('.atitle .ln > span', { yPercent: 105, duration: 1.3, stagger: .12, ease: 'expo.out', delay: seen ? .4 : .1 });
+      const ach = $$('.atitle .ln > span').flatMap(w => SplitText.create(w, { type: 'chars', charsClass: 'ch', mask: 'chars' }).chars);
+      gsap.from(ach, { yPercent: 105, duration: 1.3, stagger: .035, ease: 'expo.out', delay: seen ? .4 : .1 });
       gsap.from('.ahero blockquote', { y: 30, opacity: 0, duration: 1.2, ease: 'expo.out', delay: seen ? .7 : .4 });
       gsap.from('.ahero .hero-media img', { scale: 1.1, duration: 1.8, ease: 'expo.out', delay: seen ? .5 : .2 });
     }
@@ -396,6 +397,9 @@
     $$('.oc-ph').forEach(p => gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 85%' } })
       .to(p, { clipPath: 'inset(0% 0 0 0)', duration: 1.4, ease: 'expo.inOut' })
       .to($('img', p), { scale: 1, duration: 1.8, ease: 'expo.out' }, '<.2'));
+
+    // Column lines draw in from the top
+    $$('.layers-lines').forEach(g => gsap.fromTo($$('i', g), { scaleY: 0 }, { scaleY: 1, transformOrigin: 'top', duration: 1.8, stagger: .12, ease: 'expo.inOut', scrollTrigger: { trigger: g.parentElement, start: 'top 80%' } }));
 
     // Parallax, lists, counters
     $$('.par').forEach(img => gsap.fromTo(img, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
@@ -476,8 +480,8 @@
       let px = -1, py = -1, on = null;
       const setCur = el => {
         if (el === on) return; on = el;
-        if (el) { cur.textContent = el.dataset.cursor; gsap.to(cur, { scale: 1, duration: .5, ease: 'expo.out', overwrite: true }); }
-        else gsap.to(cur, { scale: 0, duration: .35, ease: 'expo.out', overwrite: true });
+        if (el) { cur.textContent = el.dataset.cursor; gsap.to(cur, { scale: 1, duration: .5, ease: 'expo.out', overwrite: 'auto' }); }
+        else gsap.to(cur, { scale: 0, duration: .35, ease: 'expo.out', overwrite: 'auto' });
       };
       const check = t => setCur(t && t.closest ? t.closest('[data-cursor]') : null);
       addEventListener('mousemove', e => { px = e.clientX; py = e.clientY; xTo(px); yTo(py); check(e.target); }, { passive: true });
