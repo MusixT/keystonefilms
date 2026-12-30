@@ -61,7 +61,6 @@ $lines = [
 if ($form === 'termin') {
     $lines[] = 'Tip pacijenta: ' . field('tip-pacijenta', 60);
     $lines[] = 'Tip pregleda: ' . field('tip-pregleda', 60);
-    $lines[] = 'Željeni termin: ' . field('termin', 60);
 }
 $lines[] = '';
 $lines[] = 'Poruka:';
