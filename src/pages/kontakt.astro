@@ -18,16 +18,16 @@ const description = `Kontakt stomatološke ordinacije Dental Haring: ${address}.
           <div class="image-quote-container"><Img name="5p2a5907" alt="Interijer ordinacije Dental Haring, Osijek" class="contact-image" eager sizes="(max-width: 767px) 90vw, 35vw" />
           <figure class="quote-container"><img src="/images/quote-mark.svg" alt="" class="quote-vector" width="24" height="24" loading="lazy" /><blockquote class="is__quote-text-container"><p class="text-size-body-large is__quote is__contact">„{reviews.find(r => r.who === 'Ana')!.text}“</p></blockquote></figure>
           </div>
-          <div class="funny-text-container"><div class="quote-container"><div class="dot is__contact"></div><div class="is__quote-text-container"><div class="text-size-body-normal">Reci „Bok“</div></div></div></div>
+          <div class="funny-text-container"><div class="quote-container"><div class="dot is__contact"></div><div class="is__quote-text-container"><div class="text-size-body-normal">Kontaktirajte nas</div></div></div></div>
           <div class="contact-form-wrapper">
             <h1 class="text-size-h2">Pošaljite upit</h1>
             <form class="form" action="/api/send.php" method="post" novalidate>
           <div class="field"><label class="contact-label" for="f-ime">Ime i prezime</label><input class="contact-field" id="f-ime" name="ime" type="text" maxlength="256" required autocomplete="name" /><span class="err">Obavezno polje</span></div>
-          <div class="field"><label class="contact-label" for="f-email">Email</label><input class="contact-field" id="f-email" name="email" type="email" maxlength="256" required autocomplete="email" /><span class="err">Upišite ispravan e-mail</span></div>
+          <div class="field"><label class="contact-label" for="f-email">E-mail</label><input class="contact-field" id="f-email" name="email" type="email" maxlength="256" required autocomplete="email" /><span class="err">Upišite ispravan e-mail</span></div>
           <div class="field"><label class="contact-label" for="f-telefon">Telefon</label><input class="contact-field" id="f-telefon" name="telefon" type="tel" maxlength="256" required autocomplete="tel" inputmode="tel" /><span class="err">Obavezno polje</span></div>
           <div class="field"><label class="contact-label" for="f-poruka">Poruka</label><textarea class="contact-field" id="f-poruka" name="poruka" maxlength="5000" placeholder="Tekst Vaše poruke..." required></textarea><span class="err">Obavezno polje</span></div>
           <FormExtras form="kontakt" />
-          <button type="submit" class="contact-button">Pošalji upit</button>
+          <button type="submit" class="contact-button">Pošaljite upit</button>
             </form>
             <div class="done" role="status">
               <h2 class="text-size-h2">Hvala!</h2>

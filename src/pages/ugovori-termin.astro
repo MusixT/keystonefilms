@@ -22,10 +22,10 @@ const description = 'Naručite se na stomatološki pregled u ordinaciji Dental H
           </div>
           <div class="funny-text-container"><div class="quote-container"><div class="dot is__contact"></div><div class="is__quote-text-container"><div class="text-size-body-normal">Novi osmijeh, novi ja</div></div></div></div>
           <div class="contact-form-wrapper">
-            <h1 class="text-size-h2">Započni transformaciju</h1>
+            <h1 class="text-size-h2">Prvi korak prema zdravom i lijepom osmijehu.</h1>
             <form class="form" action="/api/send.php" method="post" novalidate>
           <div class="field"><label class="contact-label" for="t-ime">Ime i prezime</label><input class="contact-field" id="t-ime" name="ime" type="text" maxlength="256" required autocomplete="name" /><span class="err">Obavezno polje</span></div>
-          <div class="field"><label class="contact-label" for="t-email">Email</label><input class="contact-field" id="t-email" name="email" type="email" maxlength="256" required autocomplete="email" /><span class="err">Upišite ispravan e-mail</span></div>
+          <div class="field"><label class="contact-label" for="t-email">E-mail</label><input class="contact-field" id="t-email" name="email" type="email" maxlength="256" required autocomplete="email" /><span class="err">Upišite ispravan e-mail</span></div>
           <div class="field"><label class="contact-label" for="t-telefon">Telefon</label><input class="contact-field" id="t-telefon" name="telefon" type="tel" maxlength="256" required autocomplete="tel" inputmode="tel" /><span class="err">Obavezno polje</span></div>
           <fieldset class="radio-group"><legend>Tip pacijenta</legend><div class="type-container">
             <label class="radio-field"><input type="radio" name="tip-pacijenta" value="Novi pacijent" checked /><span class="radio-button-label">Novi pacijent</span></label>
@@ -36,7 +36,7 @@ const description = 'Naručite se na stomatološki pregled u ordinaciji Dental H
           </div></fieldset>
           <div class="field"><label class="contact-label" for="t-poruka">Poruka</label><textarea class="contact-field" id="t-poruka" name="poruka" maxlength="5000" placeholder="Tekst Vaše poruke..." required></textarea><span class="err">Obavezno polje</span></div>
           <FormExtras form="termin" />
-          <button type="submit" class="contact-button">Pošalji upit</button>
+          <button type="submit" class="contact-button">Pošaljite upit</button>
             </form>
             <div class="done" role="status">
               <h2 class="text-size-h2">Hvala!</h2>
