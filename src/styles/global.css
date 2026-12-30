@@ -888,3 +888,8 @@ body.bk-open{overflow:hidden}
 /* header is sticky (in the flow), so the split top fills the rest of the screen */
 .phero{padding-top:0;min-height:calc(100svh - 62px)}
 @media (max-width:991px){.phero{min-height:0}}
+/* reviews never wider than the screen (long words on small phones) */
+.rev-grid>*{min-width:0}
+.rev .quote{overflow-wrap:break-word;hyphens:manual}
+.rev{overflow:hidden}
+@media (max-width:767px){.gal2:not(.gal2-bare) .sec-head{grid-template-columns:1fr}}

@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Img from './Img.astro';
-import Btn from './Btn.astro';
 import Arrow from './Arrow.astro';
 import { services, site } from '../data/site';
 import { webpage, breadcrumb, procedure } from '../lib/schema';
@@ -40,7 +39,7 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
         <div class="fade-up">{paras.map(p => <p>{p}</p>)}</div>
       </div>
     </div>
-    <div class="side"><Btn href="/ugovori-termin" variant="light">Ugovori termin</Btn></div>
+    <div class="side"></div>
   </section>
 
   <section class="sec" aria-labelledby="info-h">
@@ -65,14 +64,6 @@ const shareImg = `/images/${heroImg}-p-1080.webp`;
   </section>
 
   </div>
-  <div class="rule" aria-hidden="true"></div>
-  <section class="qband qband-solo" aria-labelledby="close-h">
-    <div>
-      <h2 class="h2 split" id="close-h">{close.title}</h2>
-      {close.paras && <div class="qband-text fade-up">{close.paras.map(p => <p>{p}</p>)}</div>}
-      <div class="fade-up qband-btn"><Btn href="/ugovori-termin">Ugovori termin</Btn><Btn href={site.phoneHref}>Nazovi nas</Btn></div>
-    </div>
-  </section>
 
   <slot />
 
