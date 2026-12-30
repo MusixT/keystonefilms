@@ -114,24 +114,30 @@
     document.addEventListener('click', e => { if (!dd.contains(e.target)) setDd(false); });
   }
 
-  // phones: original full-screen menu with the two-line button
-  const popup = $('.popup-menu');
+  // phones: full-screen dark menu (v1), opened by the two-line button
+  const mnav = $('.mnav');
   const toggles = $$('.menu-wrapper-mobile');
+  const isOpen = () => body.classList.contains('menu-open');
   const setMenu = open => {
-    if (!popup) return;
-    popup.classList.toggle('menu-open', open);
+    if (!mnav) return;
     body.classList.toggle('menu-open', open);
-    body.classList.toggle('overflow__hidden', open);
+    mnav.setAttribute('aria-hidden', String(!open));
     toggles.forEach(t => { t.setAttribute('aria-expanded', String(open)); t.classList.toggle('is-open', open); });
-    if (open) { lenis && lenis.stop(); if (hasGsap && !reduce) gsap.from($$('.link-menu, .popup-menu .gold-line', popup), { y: 24, opacity: 0, duration: .8, stagger: .04, ease: 'expo.out' }); }
-    else lenis && lenis.start();
+    if (open) {
+      lenis && lenis.stop();
+      if (hasGsap && !reduce) {
+        gsap.fromTo('.mnav li>a', { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: .06, ease: 'expo.out', delay: .25 });
+        gsap.fromTo('.mnav .sub, .mnav-foot', { opacity: 0 }, { opacity: 1, duration: .8, delay: .6 });
+      }
+    } else lenis && lenis.start();
   };
-  function closeMenu() { if (popup && popup.classList.contains('menu-open')) setMenu(false); }
+  function closeMenu() { if (isOpen()) setMenu(false); }
   toggles.forEach(t => {
-    t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-label', 'Izbornik'); t.setAttribute('aria-expanded', 'false');
-    t.addEventListener('click', () => setMenu(!popup.classList.contains('menu-open')));
+    t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0'); t.setAttribute('aria-label', 'Izbornik'); t.setAttribute('aria-expanded', 'false'); t.setAttribute('aria-controls', 'mnav');
+    t.addEventListener('click', () => setMenu(!isOpen()));
     t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t.click(); } });
   });
+  if (mnav) $$('a', mnav).forEach(a => a.addEventListener('click', () => setTimeout(closeMenu, 50)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { setDd(false); closeMenu(); } });
 
   // phone number dot: green while the practice is open (Croatian time), grey when closed

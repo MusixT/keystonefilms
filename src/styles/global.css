@@ -893,3 +893,35 @@ body.bk-open{overflow:hidden}
 .rev .quote{overflow-wrap:break-word;hyphens:manual}
 .rev{overflow:hidden}
 @media (max-width:767px){.gal2:not(.gal2-bare) .sec-head{grid-template-columns:1fr}}
+
+/* ---------- phones: v1 dark full-screen menu ---------- */
+.mnav{display:none}
+@media (max-width:991px){
+  .mnav{position:fixed;inset:0;z-index:45;background:var(--ink);color:var(--bg);padding:110px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;clip-path:circle(0% at calc(100% - 40px) 32px);transition:clip-path .9s var(--ease),visibility 0s .9s;visibility:hidden;overflow-y:auto}
+  .menu-open .mnav{clip-path:circle(150% at calc(100% - 40px) 32px);visibility:visible;transition:clip-path .9s var(--ease)}
+  body.menu-open{overflow:hidden}
+  .menu-open .navbar{background:transparent!important;transform:none!important;box-shadow:none}
+  .menu-open .navbar .gold-line{opacity:0}
+  .menu-open .navbar .logo-header{filter:brightness(0) invert(1)}
+  .menu-open .menu-wrapper-mobile .line{background-color:var(--bg)}
+  .mnav ol{list-style:none}
+  .mnav li{border-bottom:1px solid var(--line-light);overflow:hidden}
+  .mnav li>a{display:flex;align-items:baseline;gap:var(--s-4);padding:14px 0;font-size:clamp(32px,9vw,56px);letter-spacing:var(--ls-h2);line-height:1.05}
+  .mnav li small{font-size:var(--fs-h6);color:var(--gold);letter-spacing:.1em}
+  .mnav .sub{display:flex;flex-wrap:wrap;gap:var(--s-2) 18px;padding:0 0 14px 30px;font-size:15px;color:var(--muted-dark)}
+  .mnav-foot{display:flex;justify-content:space-between;align-items:end;gap:20px;font-size:var(--fs-small);margin-top:30px;color:var(--muted-dark)}
+  .mnav-foot .r{text-align:right}
+  .mnav-foot .social{justify-content:flex-end;margin-top:14px}
+  .mnav li>a{overflow:hidden}
+  .mnav a[aria-current="page"],.mnav li>a.cur{color:var(--gold)}
+  .mnav .sub a{transition:color .3s}
+  .mnav-foot{flex-direction:column;align-items:flex-start}
+  .mnav-foot .r{text-align:left}
+  .mnav-foot .social{justify-content:flex-start}
+}
+/* phones: gallery photos large (about 70% of the screen height), the next one only just peeking in */
+@media (max-width:767px){
+  .gal2-track,.gal2-bare .gal2-track{grid-auto-columns:calc(100% - 28px);gap:12px}
+  .gal2-item{aspect-ratio:auto;height:70svh}
+}
+@media (max-width:991px){.mnav li>a{font-family:"Overused",system-ui,sans-serif}}
