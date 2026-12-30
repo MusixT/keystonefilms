@@ -337,33 +337,25 @@
   margin-left: -20px;}
 .oc .w-radio-input{margin-top: 3px;}
 
-/* --- additions: variables, current form logic, radios --- */
-.oc{--black:#1b1f24;font-size:1vw;line-height:20px;color:#333}
-.oc .text-size-h2{font-family:"Overused",system-ui,sans-serif}
-.oc .text-size-body-normal,.oc .text-size-body-large,.oc .contact-label,.oc .contact-field,.oc .radio-button-label{font-family:"Switzer",system-ui,sans-serif;letter-spacing:-.02em}
-.oc .contact-button{font-family:"Overused",system-ui,sans-serif;cursor:pointer;transition:background-color .4s,color .4s}
-.oc .contact-button:hover{background-color:var(--primary-grey);color:var(--background);background-image:url('/images/arrow-white.svg')}
-.oc .contact-button:disabled{opacity:.5}
-.oc .form{gap:0}
-.oc .form > *{width:100%}
-.oc .form > .contact-button{width:auto}
-.oc .field{position:relative}
-.oc .field::after{display:none}
-.oc .field .contact-label{position:static;display:block;transform:none;pointer-events:auto;color:inherit;transition:none}
-.oc .field .contact-field{display:block;width:100%;font-family:"Switzer",system-ui,sans-serif;color:inherit;border-radius:0;outline:none;padding:2rem 1rem;border-width:0 0 1px;border-style:solid;border-color:var(--secondary-brown);background:transparent}
-.oc .field textarea.contact-field{min-height:8rem;resize:vertical;padding:1rem}
-.oc .field .contact-field:focus{border-color:var(--primary-grey)}
-.oc .field.bad .contact-field{border-color:var(--error,#b4402a)}
-.oc .field .err{position:absolute;right:0;top:0;font-size:.8rem}
-.oc .radio-group{border:0;margin:0;padding:0;min-width:0}
-.oc .radio-group legend{font-family:"Switzer",system-ui,sans-serif;font-size:.9rem;font-weight:500;letter-spacing:0;text-transform:none;color:inherit;margin:0}
-.oc .type-container{flex-wrap:wrap}
-.oc .radio-field{cursor:pointer;margin:0;position:relative}
-.oc .radio-field input{appearance:none;-webkit-appearance:none;width:12px;height:12px;margin:0;border:1px solid #ccc;border-radius:50%;flex:none;transition:border .2s}
-.oc .radio-field input:checked{border:4px solid var(--secondary-brown)}
-.oc .radio-field input:focus-visible{outline:2px solid var(--secondary-brown);outline-offset:3px}
-.oc .radio-field:has(input:checked){border-color:var(--secondary-brown)}
-.oc .consent{margin-top:1.5rem;font-size:.8rem;line-height:1.4}
-.oc .form-msg{margin-top:1em}
-.oc .done{padding:2em 0 0}
-.oc .done .text-size-h2{margin-bottom:.5em}
+/* --- site design system on the original layout --- */
+.oc{--black:#1b1f24;font-size:1vw}
+.oc .container{padding:clamp(120px,9vw,150px) var(--pad) var(--s-9)}
+.oc .content-wrapper.is__contact{gap:var(--s-8)}
+.oc-ph{overflow:hidden;border-radius:2px}
+.oc-ph img{display:block;width:100%}
+html.js .oc-ph{clip-path:inset(100% 0 0 0)}
+html.js .oc-ph img{transform:scale(1.15)}
+.oc-q{margin:0;max-width:min(100%,26rem);display:grid;gap:var(--s-3)}
+.oc-q.is-right{margin-left:auto}
+.oc-qm{font-family:"Overused",system-ui,sans-serif;font-size:3rem;line-height:.6;color:var(--gold);height:.45em}
+.oc-q blockquote{margin:0}
+.oc-q p{font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink)}
+.oc-q figcaption{font-size:var(--fs-h6);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--bronze)}
+.oc-dot{display:inline-flex;align-items:center;gap:var(--s-3);font-size:var(--fs-h6);letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--muted)}
+.oc-dot i{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+.oc .contact-form-wrapper h1{max-width:11em}
+.oc .oc-form{margin-top:var(--s-7);display:grid;gap:26px;align-items:stretch;width:100%}
+.oc .oc-form .field{width:100%}
+@media (max-width:991px){.oc .funny-text-container{position:static;order:0;width:auto;justify-content:flex-start}.oc .contact-form-wrapper{order:1}.oc .image-quote-container{order:2}}
+.oc .done{padding:var(--s-7) 0 0}
+@media (prefers-reduced-motion:reduce){html.js .oc-ph{clip-path:none}html.js .oc-ph img{transform:none}}

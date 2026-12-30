@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Img from '../components/Img.astro';
+import Btn from '../components/Btn.astro';
+import Field from '../components/Field.astro';
 import FormExtras from '../components/FormExtras.astro';
 import { site, address, reviews } from '../data/site';
 import { webpage, breadcrumb } from '../lib/schema';
@@ -13,36 +15,38 @@ const description = 'Naručite se na stomatološki pregled u ordinaciji Dental H
   <section class="oc section">
     <div class="container">
       <div class="content-wrapper is__contact">
-        <div class="subtitle-container"><div class="subtitle-line"></div><div class="text-size-subtitle">ugovori termin</div></div>
+        <div class="label reveal-label">Ugovori termin</div>
         <div class="contact-content-wrapper">
-          <div class="image-quote-container"><Img name="5p2a5802" alt="Pacijentica u ordinaciji Dental Haring" class="contact-image" eager sizes="(max-width: 767px) 90vw, 35vw" />
-          {reviews.slice(1).map((r, i) => (
-            <figure class={i % 2 ? 'quote-container is__right' : 'quote-container'}><img src="/images/quote-mark.svg" alt="" class="quote-vector" width="24" height="24" loading="lazy" /><blockquote class="is__quote-text-container"><p class="text-size-body-large is__quote is__contact">„{r.text}“</p></blockquote></figure>
-          ))}
+          <div class="image-quote-container">
+            <div class="oc-ph"><Img name="5p2a5802" alt="Pacijentica u ordinaciji Dental Haring" class="contact-image" eager sizes="(max-width: 767px) 90vw, 35vw" /></div>
+            {reviews.slice(1).map((r, i) => <figure class={"oc-q fade-up" + (i % 2 === 1 ? " is-right" : "")}><span class="oc-qm" aria-hidden="true">“</span><blockquote><p>{r.text}</p></blockquote><figcaption>{r.who}</figcaption></figure>)}
           </div>
-          <div class="funny-text-container"><div class="quote-container"><div class="dot is__contact"></div><div class="is__quote-text-container"><div class="text-size-body-normal">Novi osmijeh, novi ja</div></div></div></div>
+          <div class="funny-text-container"><div class="oc-dot fade-up"><i></i><span>Novi osmijeh, novi ja</span></div></div>
           <div class="contact-form-wrapper">
-            <h1 class="text-size-h2">Prvi korak prema zdravom i lijepom osmijehu.</h1>
-            <form class="form" action="/api/send.php" method="post" novalidate>
-          <div class="field"><label class="contact-label" for="t-ime">Ime i prezime</label><input class="contact-field" id="t-ime" name="ime" type="text" maxlength="256" required autocomplete="name" /><span class="err">Obavezno polje</span></div>
-          <div class="field"><label class="contact-label" for="t-email">E-mail</label><input class="contact-field" id="t-email" name="email" type="email" maxlength="256" required autocomplete="email" /><span class="err">Upišite ispravan e-mail</span></div>
-          <div class="field"><label class="contact-label" for="t-telefon">Telefon</label><input class="contact-field" id="t-telefon" name="telefon" type="tel" maxlength="256" required autocomplete="tel" inputmode="tel" /><span class="err">Obavezno polje</span></div>
-          <fieldset class="radio-group"><legend>Tip pacijenta</legend><div class="type-container">
-            <label class="radio-field"><input type="radio" name="tip-pacijenta" value="Novi pacijent" checked /><span class="radio-button-label">Novi pacijent</span></label>
-            <label class="radio-field"><input type="radio" name="tip-pacijenta" value="Postojeći pacijent" /><span class="radio-button-label">Postojeći pacijent</span></label>
-          </div></fieldset>
-          <fieldset class="radio-group"><legend>Tip pregleda</legend><div class="type-container">
-            <label class="radio-field"><input type="radio" name="tip-pregleda" value="Prvi pregled" checked /><span class="radio-button-label">Prvi pregled</span></label>
-          </div></fieldset>
-          <div class="field"><label class="contact-label" for="t-poruka">Poruka</label><textarea class="contact-field" id="t-poruka" name="poruka" maxlength="5000" placeholder="Tekst Vaše poruke..." required></textarea><span class="err">Obavezno polje</span></div>
-          <FormExtras form="termin" />
-          <button type="submit" class="contact-button">Pošaljite upit</button>
-            </form>
-            <div class="done" role="status">
-              <h2 class="text-size-h2">Hvala!</h2>
-              <p class="text-size-body-normal">Uspješno zaprimljeno! Povratno ćemo Vas kontaktirati u najkraćem roku.</p>
+            <div>
+              <h1 class="h2 split">Prvi korak prema zdravom i lijepom osmijehu.</h1>
+              <form class="form oc-form fade-up" action="/api/send.php" method="post" novalidate>
+              <Field name="ime" label="Ime i prezime" autocomplete="name" prefix="t" />
+              <Field name="email" label="E-mail" type="email" autocomplete="email" err="Upišite ispravan e-mail" prefix="t" />
+              <Field name="telefon" label="Telefon" type="tel" autocomplete="tel" inputmode="tel" prefix="t" />
+              <fieldset><legend>Tip pacijenta</legend><div class="chips">
+                <input type="radio" id="t-tip-pacijenta-0" name="tip-pacijenta" value="Novi pacijent" checked /><label for="t-tip-pacijenta-0">Novi pacijent</label>
+                <input type="radio" id="t-tip-pacijenta-1" name="tip-pacijenta" value="Postojeći pacijent" /><label for="t-tip-pacijenta-1">Postojeći pacijent</label>
+              </div></fieldset>
+              <fieldset><legend>Tip pregleda</legend><div class="chips">
+                <input type="radio" id="t-tip-pregleda-0" name="tip-pregleda" value="Prvi pregled" checked /><label for="t-tip-pregleda-0">Prvi pregled</label>
+              </div></fieldset>
+              <Field name="poruka" label="Poruka" area prefix="t" />
+              <FormExtras form="termin" />
+                <div><Btn href="#" type="submit">Pošaljite upit</Btn></div>
+              </form>
+              <div class="done" role="status">
+                <div class="label">Poslano</div>
+                <h2 class="h2">Hvala!</h2>
+                <p>Uspješno zaprimljeno! Povratno ćemo Vas kontaktirati u najkraćem roku.</p>
+              </div>
             </div>
-            <Img name="5p2a5905" alt="Čekaonica ordinacije Dental Haring" class="contact-image-2" sizes="(max-width: 767px) 90vw, 35vw" />
+            <div class="oc-ph oc-ph2"><Img name="5p2a5905" alt="Čekaonica ordinacije Dental Haring" class="contact-image-2" sizes="(max-width: 767px) 90vw, 35vw" /></div>
           </div>
         </div>
       </div>
