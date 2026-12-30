@@ -102,9 +102,8 @@ const ld = graph(dentist(), website(), ...schema);
       <ol>
         <li><a href="/" aria-current={page === 'home' ? 'page' : undefined}><small>01</small>Naslovna</a></li>
         <li><a href="/o-nama" aria-current={page === 'o-nama' ? 'page' : undefined}><small>02</small>O nama</a></li>
-        <li><a href="/#usluge" class={services.some(x => x.slug === page) ? 'cur' : undefined}><small>03</small>Usluge</a><div class="sub">{services.map(x => <a href={`/${x.slug}`} aria-current={page === x.slug ? 'page' : undefined}>{x.title}</a>)}</div></li>
-        <li><a href="/ugovori-termin" aria-current={page === 'ugovori-termin' ? 'page' : undefined}><small>04</small>Ugovori termin</a></li>
-        <li><a href="/kontakt" aria-current={page === 'kontakt' ? 'page' : undefined}><small>05</small>Kontakt</a></li>
+        {services.map((x, i) => <li><a href={`/${x.slug}`} aria-current={page === x.slug ? 'page' : undefined}><small>{String(i + 3).padStart(2, '0')}</small>{x.title}</a></li>)}
+        <li><a href="/ugovori-termin" aria-current={page === 'ugovori-termin' ? 'page' : undefined}><small>06</small>Ugovori termin</a></li>
       </ol>
     </nav>
     <div class="mnav-foot">
